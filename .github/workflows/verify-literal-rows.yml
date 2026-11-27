@@ -1,4 +1,4 @@
-name: Verify literal-row counting
+name: Verify selector bounds
 
 on:
   push:
@@ -33,13 +33,13 @@ jobs:
         working-directory: lean
         run: |
           lake exe cache get
-          lake build PEqualNP.Outside.L_meta_25500 PEqualNP.Outside.L_meta_25489
+          lake build PEqualNP.Defs checklemma PEqualNP.Outside.L_meta_25500 PEqualNP.Outside.L_meta_25489
 
-      - name: Compile the literal-row counting and circuit bound
+      - name: Compile the literal-row and pair-selector bounds
         working-directory: lean
         run: |
           set -o pipefail
-          if lake build PEqualNP.Research.LiteralRows 2>&1 | tee "$RUNNER_TEMP/literal-rows.log"; then
+          if lake build PEqualNP.Research.LiteralRows PEqualNP.Research.PairSelector 2>&1 | tee "$RUNNER_TEMP/literal-rows.log"; then
             exit 0
           fi
           python3 - <<'PY'
@@ -52,3 +52,12 @@ jobs:
           print('::error title=Lean proof diagnostics::' + message)
           PY
           exit 1
+
+      - name: Check the negation of the published eight-gate statement in the kernel
+        working-directory: lean
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/selector-unit.json" \
+            https://data.pequalnp.com/data/lemma/L-meta-25584.f303f1cfbbb0.json
+          echo "f303f1cfbbb0b476bac551ed89b819730e2502c68788b6f9d6214271c89b75a0  $RUNNER_TEMP/selector-unit.json" | sha256sum --check
+          jq -er 'select(.id == "L-meta-25584") | .formal_statement' "$RUNNER_TEMP/selector-unit.json" > "$RUNNER_TEMP/selector-statement.txt"
+          lake env .lake/build/bin/checklemma PEqualNP.Research.PairSelector "$RUNNER_TEMP/selector-statement.txt" refute
