@@ -1514,6 +1514,7 @@ theorem weight_bound (p r c h : ℕ) (rankBound : h ≤ r) :
           rw [pow_add (p+1) (a+2) (c+1), pow_add (p+1) a 2, pow_succ (p+1) c]
           ring
 
+set_option maxHeartbeats 900000 in
 theorem total_weight {ι : Type*} [DecidableEq ι] (D : Finset ι)
     (rankOf : ι → ι → ℕ) (p r c : ℕ)
     (rankBound : ∀ a ∈ D, ∀ b ∈ D, rankOf a b ≤ r)
@@ -1523,7 +1524,7 @@ theorem total_weight {ι : Type*} [DecidableEq ι] (D : Finset ι)
         (D.card^2*(p^2+3*p+1) +
           (((D.product D).filter (fun v => rankOf v.1 v.2 = 1)).card + D.card*(p+2))*p^2) := by
   classical
-  let pairs := D.product D
+  let pairs := D ×ˢ D
   have diag : pairs.filter (fun v => rankOf v.1 v.2 = 0) = D.diag := by
     apply Finset.ext
     rintro ⟨a,b⟩
@@ -1542,12 +1543,12 @@ theorem total_weight {ι : Type*} [DecidableEq ι] (D : Finset ι)
       ((pairs.filter (fun v => rankOf v.1 v.2 = 1)).card + D.card*(p+2))*p^2 := by
     simp only [coef, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
     rw [sumOne, sumOne, diag, Finset.diag_card]
-    simp only [pairs, Finset.card_product, Nat.cast_id]
+    simp only [pairs, Finset.card_product]
     ring
   calc
     _ = ∑ v ∈ pairs, weight (p+1) r (c+1) (rankOf v.1 v.2) * (p+1)^3 := by
       rw [← Finset.sum_mul]
-      exact congrArg (fun n : ℕ => n * (p+1)^3) (Finset.sum_product D D _).symm
+      exact congrArg (fun n : ℕ => n * (p+1)^3) (Finset.sum_product D D (fun v => weight (p+1) r (c+1) (rankOf v.1 v.2))).symm
     _ ≤ ∑ v ∈ pairs, (p+1)^(r+(c+1)) * coef v := by
       refine Finset.sum_le_sum (fun v hv => ?_)
       have hmem := Finset.mem_product.mp (show v ∈ D.product D from hv)
