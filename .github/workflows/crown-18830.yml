@@ -36,16 +36,17 @@ jobs:
       - name: Build and kernel-check the witness and size bound
         working-directory: lean
         run: |
-          lake exe cache get
           set -o pipefail
-          if ! { lake build checklemma "PEqualNP.Outside.$PROOF_NAME" && lake env .lake/build/bin/checklemma "PEqualNP.Outside.$PROOF_NAME" "$RUNNER_TEMP/crown-statement" check; } 2>&1 | tee "$RUNNER_TEMP/crown.log"; then
-            python3 - <<'ENDLOG'
-            import os
-            from pathlib import Path
-            s=(Path(os.environ["RUNNER_TEMP"])/"crown.log").read_text()
-            lines=[line for line in s.splitlines() if "error" in line.lower() or "failed" in line.lower()]
-            text="\n".join((lines or s.splitlines())[-30:])[:3500]
-            print("::error title=Crown Lean diagnostics::"+text.replace("%","%25").replace("\n","%0A"))
-            ENDLOG
-            exit 1
-          fi
+          { lake exe cache get && lake build checklemma "PEqualNP.Outside.$PROOF_NAME" && lake env .lake/build/bin/checklemma "PEqualNP.Outside.$PROOF_NAME" "$RUNNER_TEMP/crown-statement" check; } 2>&1 | tee "$RUNNER_TEMP/crown.log"
+      - name: Report the checker diagnostic
+        if: failure()
+        run: |
+          python3 - <<'ENDLOG'
+          import os
+          from pathlib import Path
+          file = Path(os.environ["RUNNER_TEMP"]) / "crown.log"
+          lines = file.read_text().splitlines() if file.exists() else ["The earlier workflow step failed."]
+          errors = [line for line in lines if "error" in line.lower() or "failed" in line.lower()]
+          message = "\n".join((errors or lines)[-20:])[:3000]
+          print("::error title=Crown Lean diagnostics::" + message.replace("%", "%25").replace("\n", "%0A"))
+          ENDLOG
