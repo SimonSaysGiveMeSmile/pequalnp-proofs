@@ -20,12 +20,22 @@ qual = "PEqualNP.CircuitLowerBounds.GateOp."
 pretty = ",\n      ".join("{ op := " + qual + ("or" if op=="|" else "and") +
                         f", inputs := [{a}, {b}]" + " }" for op,a,b in gates)
 file = outside / f"{name}.lean"
-file.write_text("import PEqualNP.Defs\n\n"
-                "/-- Constructed by restricting the public circuit of L-meta-18822 and resynthesizing on one-hot inputs. -/\n"
+aux = f"PEqualNP.Outside.{name}_aux"
+file.write_text("import Mathlib\nimport PEqualNP.Defs\n\n"
+                f"namespace {aux}\n\n"
+                "open PEqualNP.CircuitLowerBounds\n\n"
+                "/-- Restriction of the circuit in L-meta-18822, followed by gate resynthesis. -/\n"
+                f"def gates : List Gate := [\n      {pretty}\n    ]\n\n"
+                f"def witness : Circuit := ⟨gates, {15 + size}⟩\n\n"
+                "theorem basis : PEqualNP.MetaComplexity.Monotone2 witness := by\n"
+                "  intro g hg\n"
+                "  change g ∈ gates at hg\n"
+                "  simp only [gates, List.mem_cons, List.not_mem_nil, or_false] at hg\n"
+                "  rcases hg with " + " | ".join(["rfl"] * size) + " <;> decide\n\n"
+                f"end {aux}\n\nopen {aux}\n\n"
                 "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 4000000 in\n"
                 f"theorem PEqualNP.Outside.{name} : {statement} := by\n"
-                f"  exact ⟨({{ gates := [\n      {pretty}\n    ], output := {15 + size} }} : PEqualNP.CircuitLowerBounds.Circuit),\n"
-                "    by simp [PEqualNP.MetaComplexity.Monotone2], by decide, by decide +kernel⟩\n")
+                "  refine ⟨witness, basis, by decide, ?_⟩\n  decide +kernel\n")
 Path(os.environ["RUNNER_TEMP"],"crown-statement").write_text(statement+"\n")
 with Path(os.environ["GITHUB_ENV"]).open("a") as env:
     env.write(f"PROOF_NAME={name}\n")

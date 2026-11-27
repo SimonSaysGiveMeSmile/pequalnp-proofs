@@ -16,10 +16,9 @@ jobs:
           git init -q .
           git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
-      - name: Restrict the public 26-crown and resynthesize on the 64 promised inputs
+      - name: Recover the best circuit from the completed synthesis run
         run: |
-          g++ -O3 -std=c++17 methods/crown18830/search.cpp -o "$RUNNER_TEMP/crown"
-          "$RUNNER_TEMP/crown" 225 18830
+          cp methods/crown18830/observed.gates best.gates
           python3 methods/crown18830/emit.py
       - name: Check format and allowed imports
         run: |
@@ -38,5 +37,15 @@ jobs:
         working-directory: lean
         run: |
           lake exe cache get
-          lake build checklemma "PEqualNP.Outside.$PROOF_NAME"
-          lake env .lake/build/bin/checklemma "PEqualNP.Outside.$PROOF_NAME" "$RUNNER_TEMP/crown-statement" check
+          set -o pipefail
+          if ! { lake build checklemma "PEqualNP.Outside.$PROOF_NAME" && lake env .lake/build/bin/checklemma "PEqualNP.Outside.$PROOF_NAME" "$RUNNER_TEMP/crown-statement" check; } 2>&1 | tee "$RUNNER_TEMP/crown.log"; then
+            python3 - <<'ENDLOG'
+            import os
+            from pathlib import Path
+            s=(Path(os.environ["RUNNER_TEMP"])/"crown.log").read_text()
+            lines=[line for line in s.splitlines() if "error" in line.lower() or "failed" in line.lower()]
+            text="\n".join((lines or s.splitlines())[-30:])[:3500]
+            print("::error title=Crown Lean diagnostics::"+text.replace("%","%25").replace("\n","%0A"))
+            ENDLOG
+            exit 1
+          fi
