@@ -22,7 +22,7 @@ jobs:
 
       - name: Check the proof format and its imports
         run: |
-          file=lean/PEqualNP/Outside/L_matrix_32033_bridge.lean
+          file=lean/PEqualNP/Outside/L_matrix_32033_energy.lean
           printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/allowed.json"
           node .github/scripts/outside-guard.mjs imports "$file" "$RUNNER_TEMP/allowed.json" "$file" check
 
@@ -35,12 +35,12 @@ jobs:
           echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
           echo "$elan_dir/bin" >> "$GITHUB_PATH"
 
-      - name: Build the conditional matrix theorem and the project checker
+      - name: Build the field collision theorem and the project checker
         working-directory: lean
         run: |
           lake exe cache get
           set -o pipefail
-          if lake build checklemma PEqualNP.Outside.L_matrix_32033_bridge 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+          if lake build checklemma PEqualNP.Outside.L_matrix_32033_energy 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
           fi
           python3 - <<'PYERROR'
