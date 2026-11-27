@@ -20,6 +20,12 @@ jobs:
           git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
 
+      - name: Check the single-file refutation against the published import allowance
+        run: |
+          file=lean/PEqualNP/Outside/L_pair_selector_bound.lean
+          printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/selector-imports.json"
+          node .github/scripts/outside-guard.mjs imports "$file" "$RUNNER_TEMP/selector-imports.json" "$file" refute
+
       - name: Install the repository's pinned Lean toolchain
         run: |
           elan_dir="$RUNNER_TEMP/proof-elan"
@@ -39,7 +45,7 @@ jobs:
         working-directory: lean
         run: |
           set -o pipefail
-          if lake build PEqualNP.Research.LiteralRows PEqualNP.Research.PairSelector 2>&1 | tee "$RUNNER_TEMP/literal-rows.log"; then
+          if lake build PEqualNP.Research.LiteralRows PEqualNP.Outside.L_pair_selector_bound 2>&1 | tee "$RUNNER_TEMP/literal-rows.log"; then
             exit 0
           fi
           python3 - <<'PY'
@@ -60,4 +66,4 @@ jobs:
             https://data.pequalnp.com/data/lemma/L-meta-25584.f303f1cfbbb0.json
           echo "f303f1cfbbb0b476bac551ed89b819730e2502c68788b6f9d6214271c89b75a0  $RUNNER_TEMP/selector-unit.json" | sha256sum --check
           jq -er 'select(.id == "L-meta-25584") | .formal_statement' "$RUNNER_TEMP/selector-unit.json" > "$RUNNER_TEMP/selector-statement.txt"
-          lake env .lake/build/bin/checklemma PEqualNP.Research.PairSelector "$RUNNER_TEMP/selector-statement.txt" refute
+          lake env .lake/build/bin/checklemma PEqualNP.Outside.L_pair_selector_bound "$RUNNER_TEMP/selector-statement.txt" refute
