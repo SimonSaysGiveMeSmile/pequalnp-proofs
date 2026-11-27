@@ -1,0 +1,42 @@
+name: Construct and check an eight-by-eight crown circuit
+on:
+  push:
+    branches:
+      - ci/crown-18830-search-20261127
+permissions:
+  contents: read
+jobs:
+  crown:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Fetch the exact fork commit
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Restrict the public 26-crown and resynthesize on the 64 promised inputs
+        run: |
+          g++ -O3 -std=c++17 methods/crown18830/search.cpp -o "$RUNNER_TEMP/crown"
+          "$RUNNER_TEMP/crown" 225 18830
+          python3 methods/crown18830/emit.py
+      - name: Check format and allowed imports
+        run: |
+          file="lean/PEqualNP/Outside/$PROOF_NAME.lean"
+          printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/allowed.json"
+          node .github/scripts/outside-guard.mjs imports "$file" "$RUNNER_TEMP/allowed.json" "$file" check
+      - name: Install the pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+      - name: Build and kernel-check the witness and size bound
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build checklemma "PEqualNP.Outside.$PROOF_NAME"
+          lake env .lake/build/bin/checklemma "PEqualNP.Outside.$PROOF_NAME" "$RUNNER_TEMP/crown-statement" check
