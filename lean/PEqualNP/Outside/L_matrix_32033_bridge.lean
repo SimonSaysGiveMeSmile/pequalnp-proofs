@@ -2,7 +2,7 @@ import Mathlib
 import PEqualNP.Defs
 
 /- The circuit normal form below is adapted from L-meta-29768 by smazhara (PR 42077). -/
-namespace PEqualNP.Outside.L_matrix_32033_bridge_helpers
+namespace PEqualNP.Outside.L_matrix_32033_bridge_aux
 
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity.NestedCover PEqualNP.Represents
 
@@ -1678,9 +1678,9 @@ private theorem scalar_mask_sum {K : Type*} [Field K] [Algebra (ZMod 2) K]
     rcases zmod2_cases (bit (v*x*y)) with h'|h' <;>
       rw [h,h'] <;> cases d <;> cases e <;> decide
 
-end PEqualNP.Outside.L_matrix_32033_bridge_helpers
+end PEqualNP.Outside.L_matrix_32033_bridge_aux
 
-open PEqualNP.Outside.L_matrix_32033_bridge_helpers
+open PEqualNP.Outside.L_matrix_32033_bridge_aux
 
 set_option maxHeartbeats 3500000 in
 theorem PEqualNP.Outside.L_matrix_32033_bridge (prior : (
