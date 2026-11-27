@@ -1541,7 +1541,7 @@ theorem total_weight {ι : Type*} [DecidableEq ι] (D : Finset ι)
     (if rankOf v.1 v.2 = 0 then (p+2)*p^2 else 0) + (if rankOf v.1 v.2 = 1 then p^2 else 0)
   have counts : (∑ v ∈ pairs, coef v) = D.card^2*(p^2+3*p+1) +
       ((pairs.filter (fun v => rankOf v.1 v.2 = 1)).card + D.card*(p+2))*p^2 := by
-    simp only [coef, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
+    simp only [coef, Finset.sum_add_distrib, Finset.sum_const, Nat.nsmul_eq_mul]
     rw [sumOne, sumOne, diag, Finset.diag_card]
     simp only [pairs, Finset.card_product]
     ring
@@ -1553,7 +1553,9 @@ theorem total_weight {ι : Type*} [DecidableEq ι] (D : Finset ι)
       refine Finset.sum_le_sum (fun v hv => ?_)
       have hmem := Finset.mem_product.mp (show v ∈ D.product D from hv)
       exact weight_bound p r c (rankOf v.1 v.2) (rankBound v.1 hmem.1 v.2 hmem.2)
-    _ = _ := by rw [← Finset.mul_sum, counts]
+    _ = _ := by
+      rw [← Finset.mul_sum, counts]
+      rfl
 
 /-- The collision bound forces more than half of the field to occur. The field has p+1 elements. -/
 theorem density (p m e H mass imageSize : ℕ) (positive : 0 < H)
