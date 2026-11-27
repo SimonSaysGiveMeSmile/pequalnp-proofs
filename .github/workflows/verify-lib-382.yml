@@ -34,7 +34,7 @@ jobs:
       - name: Install the repository's pinned Lean toolchain
         run: |
           elan_dir="$RUNNER_TEMP/proof-elan"
-          .github/scripts/install-elan.sh v4.4.0 \
+          sh .github/scripts/install-elan.sh v4.4.0 \
             0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
             "$elan_dir" "$(cat lean/lean-toolchain)"
           echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
