@@ -29,14 +29,16 @@ theorem weight_bound (p r c h : ℕ) (rankBound : h ≤ r) :
   | zero =>
     simp only [Nat.sub_zero, if_true, Nat.zero_ne_one, if_false, Nat.add_zero]
     apply le_of_eq
-    rw [pow_add, pow_succ]
+    rw [pow_add (p+1) r (c+1), pow_succ (p+1) c]
     ring
   | succ h =>
     cases h with
     | zero =>
       obtain ⟨a, ha⟩ : ∃ a, r = a+1 := ⟨r-1, by omega⟩
       subst r
-      simp only [Nat.add_sub_cancel, Nat.one_ne_zero, if_false, Nat.add_zero, if_true]
+      change (p+1)^c * ((p+1)^(a+1) + p*(p+1)^((a+1)-1)) * (p+1)^3 ≤
+        (p+1)^((a+1)+(c+1)) * (((p^2+3*p+1)+0)+p^2)
+      rw [Nat.add_sub_cancel]
       apply le_of_eq
       rw [pow_add (p+1) (a+1) (c+1), pow_succ (p+1) a, pow_succ (p+1) c]
       ring
@@ -63,9 +65,14 @@ theorem total_weight {ι : Type*} [DecidableEq ι] (D : Finset ι)
   classical
   let pairs := D.product D
   have diag : pairs.filter (fun v => rankOf v.1 v.2 = 0) = D.diag := by
-    ext v
+    apply Finset.ext
+    rintro ⟨a,b⟩
     simp only [pairs, Finset.mem_filter, Finset.mem_product, Finset.mem_diag, rankZero]
-    grind
+    constructor
+    · rintro ⟨⟨ha, _⟩, hab⟩
+      exact ⟨ha, hab⟩
+    · rintro ⟨ha, rfl⟩
+      exact ⟨⟨ha, ha⟩, rfl⟩
   have sumOne (P : ι × ι → Prop) [DecidablePred P] (u : ℕ) :
       (∑ v ∈ pairs, if P v then u else 0) = (pairs.filter P).card * u := by
     simp [Finset.sum_ite]
@@ -75,11 +82,12 @@ theorem total_weight {ι : Type*} [DecidableEq ι] (D : Finset ι)
       ((pairs.filter (fun v => rankOf v.1 v.2 = 1)).card + D.card*(p+2))*p^2 := by
     simp only [coef, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
     rw [sumOne, sumOne, diag, Finset.diag_card]
-    simp only [pairs, Finset.card_product]
+    simp only [pairs, Finset.card_product, Nat.cast_id]
     ring
   calc
     _ = ∑ v ∈ pairs, weight (p+1) r (c+1) (rankOf v.1 v.2) * (p+1)^3 := by
-      rw [← Finset.sum_mul, Finset.sum_product]
+      rw [← Finset.sum_mul]
+      exact congrArg (fun n : ℕ => n * (p+1)^3) (Finset.sum_product D D _).symm
     _ ≤ ∑ v ∈ pairs, (p+1)^(r+(c+1)) * coef v := by
       refine Finset.sum_le_sum (fun v hv => ?_)
       have hmem := Finset.mem_product.mp (show v ∈ D.product D from hv)
