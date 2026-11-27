@@ -22,7 +22,7 @@ jobs:
 
       - name: Check the proof format and its imports
         run: |
-          file=lean/PEqualNP/Outside/L_matrix_32033_energy.lean
+          file=lean/PEqualNP/Outside/L_meta_32033.lean
           printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/allowed.json"
           node .github/scripts/outside-guard.mjs imports "$file" "$RUNNER_TEMP/allowed.json" "$file" check
 
@@ -35,12 +35,12 @@ jobs:
           echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
           echo "$elan_dir/bin" >> "$GITHUB_PATH"
 
-      - name: Build the field collision theorem and the project checker
+      - name: Build the complete matrix theorem and the project checker
         working-directory: lean
         run: |
           lake exe cache get
           set -o pipefail
-          if lake build checklemma PEqualNP.Outside.L_matrix_32033_energy 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+          if lake build checklemma PEqualNP.Outside.L_meta_32033 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
           fi
           python3 - <<'PYERROR'
@@ -53,10 +53,66 @@ jobs:
           for index, start in enumerate(errors):
               end = min(start + 55, errors[index + 1] if index + 1 < len(errors) else len(lines))
               block = lines[start:end]
-              pieces.append('\n'.join([block[0], *block[1:5], *block[-7:]])[:1300])
+              goals = [i for i,line in enumerate(block) if '⊢' in line]
+              snippets = [block[0], *block[1:9], *(block[goals[-1]:goals[-1]+8] if goals else [])]
+              pieces.append('\n'.join(dict.fromkeys(snippets))[:2000])
           message = '\n\n'.join(pieces)[:14000] or '\n'.join(lines[-18:])
           message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print('::error title=Lean proof diagnostics::' + message)
           PYERROR
           exit 1
 
+      - name: Check the theorem against the exact desk statement
+        working-directory: lean
+        run: |
+          cat > "$RUNNER_TEMP/statement.txt" <<'CLAIM'
+          let nonlinear := fun (g : PEqualNP.CircuitLowerBounds.Gate) =>
+            (g.inputs.length == 2) &&
+            xor (xor (g.op.eval [false, false]) (g.op.eval [false, true]))
+                (xor (g.op.eval [true, false]) (g.op.eval [true, true]))
+          let depths := fun (width : ℕ) (C : PEqualNP.CircuitLowerBounds.Circuit) =>
+            C.gates.foldl (fun (ds : List ℕ) g =>
+              ds ++ [(g.inputs.map (fun a => ds.getD a 0)).foldr max 0 + (nonlinear g).toNat])
+              (List.replicate width 0)
+          let fits := fun (n m q : ℕ) (G : Fin q → Fin n → Fin m → Bool) (t : ℕ) =>
+            ∃ (C : PEqualNP.CircuitLowerBounds.Circuit) (tap : Fin q → ℕ),
+              PEqualNP.MetaComplexity.NestedCover.ReadsBack (n+m) C ∧
+              (∀ g ∈ C.gates, g.inputs.length ≤ 2) ∧ C.gates.countP nonlinear ≤ t ∧
+              ∀ j : Fin q, (depths (n+m) C).getD (tap j) 0 ≤ 1 ∧
+                PEqualNP.Represents.Represents (G j) ⟨C.gates, tap j⟩
+          
+          let F := ZMod 2
+          ∀ (K : Type) [Field K] [DecidableEq K] [Algebra F K] [FiniteDimensional F K]
+              (k : ℕ) (basis : Module.Basis (Fin k) F K) (bit : K →ₗ[F] F), bit ≠ 0 →
+            ∀ (r c : ℕ), 0 < r → 0 < c →
+              let Q := 2^k
+              let Mat := Matrix (Fin r) (Fin c) K
+              let bank : (d : ℕ) → Fin (d*k+1) → Fin d → K := fun d => Fin.cases (0 : Fin d → K)
+                (fun idx : Fin (d*k) => fun j : Fin d =>
+                  if j = (finProdFinEquiv.symm idx : Fin d × Fin k).1 then
+                    basis (finProdFinEquiv.symm idx : Fin d × Fin k).2 else 0)
+              let eval := fun (a : Fin r → K) (b : Fin c → K) (M : Mat) =>
+                ∑ i, ∑ j, a i * M i j * b j
+              let target := fun (M : Mat) (x : Fin (r*k+1)) (y : Fin (c*k+1)) =>
+                decide (bit (eval (bank r x) (bank c y) M) ≠ 0)
+              let point : Fin (k+1) → K := Fin.cases 0 basis
+              let scalar := fun (z : K) (x y : Fin (k+1)) => decide (bit (z * point x * point y) ≠ 0)
+              let readMask := fun {n m g : ℕ} (T : Fin g → Fin n → Fin m → Bool)
+                  (S : Finset (Fin g)) (x : Fin n) (y : Fin m) =>
+                (((S.filter (fun j => T j x y)).card % 2) == 1)
+              ∀ (g s : ℕ) (T : Fin g → Fin (r*k+1) → Fin (c*k+1) → Bool)
+                  (D : Finset Mat) (mask : Mat → Finset (Fin g)) (t : Mat → ℕ),
+                fits (r*k+1) (c*k+1) g T s →
+                (∀ M ∈ D, fits (r*k+1) (c*k+1) 1
+                  (fun _ x y => xor (target M x y) (readMask T (mask M) x y)) (t M)) →
+                let m := D.card
+                let e := ((D.product D).filter (fun pair => (pair.1-pair.2).rank = 1)).card
+                (e + m*(Q+1)) * (Q-1)^2 < m^2 * (Q^2-Q+1) →
+                ∃ (a : Fin r → K) (b : Fin c → K) (V : Fin g → Fin (k+1) → Fin (k+1) → Bool),
+                  fits (k+1) (k+1) g V s ∧
+                  ∀ z : K, ∃ M ∈ D, ∃ N ∈ D, z = eval a b M + eval a b N ∧
+                    fits (k+1) (k+1) 1 (fun _ x y =>
+                      xor (scalar z x y) (xor (readMask V (mask M) x y) (readMask V (mask N) x y)))
+                      (t M + t N)
+          CLAIM
+          lake env .lake/build/bin/checklemma PEqualNP.Outside.L_meta_32033 "$RUNNER_TEMP/statement.txt" check
