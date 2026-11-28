@@ -83,7 +83,7 @@ lemma safeShort {m T : ℕ} {bad : ℕ → Bool} (ht : bad T = true) :
     intro hit
     obtain ⟨fresh, found⟩ := Bool.and_eq_true_iff.mp hit
     rcases hh with old | rest
-    · simp [old] at fresh
+    · exact (show y ∉ S by simpa using fresh) (List.contains_iff_mem.1 old)
     · rw [safeShort ht (k+1) _ rest] at found
       contradiction
 
