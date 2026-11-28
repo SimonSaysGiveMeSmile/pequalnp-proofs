@@ -36,6 +36,8 @@ def metadata(gap):
         raise ValueError("unexpected import list")
     term = gap.get("statement")
     if gap.get("kind") == "value" and isinstance(gap.get("value"), int):
+        if name != "V" + suffix[1:] + "__k" + str(gap["value"]):
+            raise ValueError("the value differs from the module name")
         term = gap["template"].replace("@@VALUE@@", str(gap["value"]))
     if not isinstance(term, str) or not term.strip():
         raise ValueError("the desk has not supplied a proposition")

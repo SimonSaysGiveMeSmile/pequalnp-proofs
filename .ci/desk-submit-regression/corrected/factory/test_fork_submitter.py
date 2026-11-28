@@ -209,7 +209,7 @@ class HostedReceipts(unittest.TestCase):
         result = hosted_check.metadata(row)
         self.assertEqual(result["statement"], "7 = 7")
         self.assertEqual(set(result), {"id", "file", "module", "statement", "imports"})
-        for change in [dict(file="../file"), dict(module="Other.V_meta_123__k7")]:
+        for change in [dict(file="../file"), dict(module="Other.V_meta_123__k7"), dict(value=8)]:
             with self.assertRaises(ValueError):
                 hosted_check.metadata(dict(row, **change))
 

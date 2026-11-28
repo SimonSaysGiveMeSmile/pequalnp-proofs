@@ -12,7 +12,6 @@ sys.path.insert(0, HERE); sys.path.insert(0, PIPE)
 import promise, ledger, racemon, hosted_check
 LOG = os.path.join(HERE, "promise_hunt.log")
 STOP = os.path.join(HERE, "STOP")
-SCR = "/tmp/promise-hunt"
 
 
 def log(**kw):
@@ -87,7 +86,6 @@ def submit(wt, gid):
 
 
 SEEN = os.path.join(HERE, "promise_seen.json")
-TEMPLATE_OK = os.path.join(HERE, "promise_template_ok")  # written once check-lean ACCEPTED a file of this template
 
 
 def is_mono(r):
@@ -95,7 +93,7 @@ def is_mono(r):
 
 
 def fast_submit(wt, gid, r, gates, out):
-    """Watch mode: speed decides races. Guard + pnp check (lake build) only; check-lean once the template is proven."""
+    """Verify a numerical witness on the fork, then submit it under a live assignment."""
     sh("git fetch -q upstream main && git checkout -q --detach upstream/main", wt, 300)
     import racemon
     L = racemon.prs(gid)
