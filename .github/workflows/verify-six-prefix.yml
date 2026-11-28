@@ -39,4 +39,15 @@ jobs:
         run: lake build PEqualNP.Research.SixPrefixCatalogueExample
       - name: Verify the obstruction on five selected prefix rows
         working-directory: lean
-        run: lake build PEqualNP.Research.SixPrefixCatalogueObstruction
+        run: |
+          python3 - <<'CI'
+          import subprocess,sys
+          r=subprocess.run(['lake','build','PEqualNP.Research.SixPrefixCatalogueObstruction'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          print(r.stdout,flush=True)
+          if r.returncode:
+              lines=r.stdout.splitlines()
+              errors=[i for i,l in enumerate(lines) if 'error:' in l or 'error(' in l]
+              diag='\n'.join(lines[errors[0]:] if errors else lines[-50:])[:4200]
+              print('::error title=Restricted prefix proof::'+diag.replace('%','%25').replace('\n','%0A'),flush=True)
+          sys.exit(r.returncode)
+          CI
