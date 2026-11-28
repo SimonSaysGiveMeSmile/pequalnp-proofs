@@ -80,13 +80,12 @@ lemma safeShort {m T : ℕ} {bad : ℕ → Bool} (ht : bad T = true) :
     simp only [shortScan, safeAbsent hw ht, Bool.false_or, List.any_eq_false]
     intro y hy
     have hh := Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy)
+    intro hit
+    obtain ⟨fresh, found⟩ := Bool.and_eq_true_iff.mp hit
     rcases hh with old | rest
-    · change (!S.contains y && shortScan m T (k+1) (y :: (y ^^^ m) :: S)) = false
-      rw [old]
-      rfl
-    · change (!S.contains y && shortScan m T (k+1) (y :: (y ^^^ m) :: S)) = false
-      rw [safeShort ht (k+1) _ rest]
-      exact Bool.and_false _
+    · simp [old] at fresh
+    · rw [safeShort ht (k+1) _ rest] at found
+      contradiction
 
 lemma cutSafe {m k : ℕ} {bad : ℕ → Bool} {S cover : List ℕ}
     (hw : (S.all fun w => !(bad w)) = true)
