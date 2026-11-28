@@ -96,6 +96,13 @@ def branches():
 def publish(step, retired):
     if STOP.exists() or racemon.pause_left():
         return "submission paused"
+    with racemon.publication(step) as reservation:
+        if reservation is None:
+            return "another worker already owns or published this pull request"
+        return publish_reserved(step, retired, reservation)
+
+
+def publish_reserved(step, retired, reservation):
     form = prepared(step)
     if form is None:
         return "waiting for prepared lease"
@@ -130,6 +137,7 @@ def publish(step, retired):
         # The next attempt always checks the exact upstream head again.
         log(step=step, event="pr_create", rc=rc, out=result.replace(lease, "[private]")[-300:])
         return "GitHub PR creation deferred"
+    racemon.remember_pr(reservation, rc, result)
     log(step=step, event="pr_create", rc=0, out=result[-300:])
     return "published"
 

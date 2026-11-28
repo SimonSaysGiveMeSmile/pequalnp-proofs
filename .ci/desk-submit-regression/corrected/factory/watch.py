@@ -935,12 +935,7 @@ def work(wt, t, b, row, dry):
                 record(gid, "lost", verdict="lost", reason=f"PR {[p['number'] for p in prs]} before our submit", row=row)
                 back_off(gid, "final", "PR exists before submit")
                 return log(id=gid, outcome="lost_race_released", prs=[p["number"] for p in prs])
-            reason = racemon.before_worktree_pr(wt, gid)
-            if reason:
-                holding = False
-                release(wt, gid, "other", reason, row)
-                return log(id=gid, outcome="withheld_before_submit", why=reason)
-            rc, out = pnp(wt, ["submit", gid], timeout=300)
+            rc, out = racemon.submit_from_worktree(wt, gid, lambda: pnp(wt, ["submit", gid], timeout=300))
         finally:
             stop.set()
         m = re.search(r"https://github.com/open-goat/pequalnp-proofs/pull/(\d+)", out)

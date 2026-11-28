@@ -120,10 +120,7 @@ def check_submit(wt, gid, g, text):
         stop.set()
     if rc:
         return "check_failed: " + o[-200:]
-    reason = racemon.before_worktree_pr(wt, gid)
-    if reason:
-        return "withheld before submit: " + reason
-    rc, o = ph.sh(f"tools/pnp.sh submit {gid}", wt, 300)
+    rc, o = racemon.submit_from_worktree(wt, gid, lambda: ph.sh(f"tools/pnp.sh submit {gid}", wt, 300))
     pr = re.search(r"https://github.com/open-goat/pequalnp-proofs/pull/\d+", o)
     if rc == 0 and pr:
         ledger.append({"step": gid, "actor": "desk-poll", "action": "submitted", "verdict": "submitted",

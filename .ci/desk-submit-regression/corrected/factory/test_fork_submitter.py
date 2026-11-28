@@ -39,6 +39,7 @@ class Submissions(unittest.TestCase):
         self.patch(relay, "LOG", self.root / "events")
         self.patch(relay, "STOP", self.root / "stop")
         self.patch(racemon, "DESK_PAUSE", self.root / "pause")
+        self.patch(racemon, "PUBLICATIONS", self.root / "receipts")
 
     def patch(self, obj, attr, *args, **kwargs):
         manager = patch.object(obj, attr, *args, **kwargs)
@@ -153,7 +154,28 @@ class Submissions(unittest.TestCase):
         github.side_effect = send
         self.assertEqual(relay.publish(STEP, after_restart), "published")
         self.assertIn(STEP, relay.history()[0])
+        self.assertIn("already", relay.publish(STEP, set()))
         self.assertEqual(sum(c.args[:2] == ("pr", "create") for c in github.call_args_list), 1)
+
+    def test_native_worker_and_relay_share_one_publication(self):
+        prepared = self.patch(relay, "prepared")
+        self.patch(racemon, "before_worktree_pr", return_value=None)
+        url = "https://github.com/open-goat/pequalnp-proofs/pull/555"
+        with racemon.publication(STEP) as in_flight:
+            self.assertIsNotNone(in_flight)
+            self.assertIn("already", relay.publish(STEP, set()))
+        self.assertEqual(racemon.submit_from_worktree(self.root, STEP, lambda: (0, url)), (0, url))
+        self.assertIn("already", relay.publish(STEP, set()))
+        self.assertEqual((racemon.PUBLICATIONS / STEP).read_text().strip(), url)
+        prepared.assert_not_called()
+
+    def test_failed_command_with_existing_pr_url_is_not_a_receipt(self):
+        self.patch(racemon, "before_worktree_pr", return_value=None)
+        url = "https://github.com/open-goat/pequalnp-proofs/pull/234"
+        rc, output = racemon.submit_from_worktree(self.root, STEP, lambda: (1, "existing pull request " + url))
+        self.assertEqual(rc, 1)
+        self.assertIn(url, output)
+        self.assertEqual((racemon.PUBLICATIONS / STEP).read_text(), "")
 
 
 if __name__ == "__main__":

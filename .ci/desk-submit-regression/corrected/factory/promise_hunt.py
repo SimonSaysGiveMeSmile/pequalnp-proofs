@@ -74,13 +74,10 @@ def submit(wt, gid):
     if rc:
         sh(f"tools/pnp.sh release {gid} other", wt)
         return None, "check: " + o[-300:]
-    reason = racemon.before_worktree_pr(wt, gid)
-    if reason:
-        sh(f"tools/pnp.sh release {gid} other", wt, 60)
-        return None, "withheld before submit: " + reason
-    rc, o = sh(f"tools/pnp.sh submit {gid}", wt, 300)
+    rc, o = racemon.submit_from_worktree(wt, gid, lambda: sh(f"tools/pnp.sh submit {gid}", wt, 300))
     m = re.search(r"https://github.com/open-goat/pequalnp-proofs/pull/\d+", o)
     if rc or not m:
+        sh(f"tools/pnp.sh release {gid} other", wt, 60)
         return None, "submit: " + o[-300:]
     ledger.append({"step": gid, "actor": "promise-hunt", "action": "submitted", "verdict": "submitted",
                    "evidence": {"pr": m.group(0)}})

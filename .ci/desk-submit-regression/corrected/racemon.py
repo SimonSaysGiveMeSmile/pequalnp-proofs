@@ -13,6 +13,7 @@ Never touches a step for which WE already have a PR.  Stop: touch pipeline/RACEM
 import glob, json, os, re, subprocess, sys, time
 import fcntl
 import math
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -29,6 +30,7 @@ STOP = os.path.join(HERE, "RACEMON_STOP")
 LOG = os.path.join(HERE, "racemon.log")
 RACED = os.path.join(HERE, "raced")
 DESK_PAUSE = Path(HERE) / "desk_retry_until"
+PUBLICATIONS = Path(HERE) / "publication_receipts"
 CHECKOUTS = [os.path.join(ROOT, "pequalnp-proofs"), os.path.join(ROOT, "pequalnp-proofs-codex")] + \
     sorted(glob.glob(os.path.join(ROOT, "wt[0-9]*")))
 ACTIVE = {"triaged", "leased", "built", "checked"}
@@ -185,6 +187,46 @@ def before_worktree_pr(wt, step):
     except (OSError, ValueError, KeyError, TypeError):
         return "desk receipt unavailable"
     return before_pr(step, lease)
+
+
+@contextmanager
+def publication(step):
+    """Serialize all local paths to an upstream PR and keep its receipt across restarts."""
+    if not re.fullmatch(r"L-[a-z]+-\d+", step):
+        yield None
+        return
+    PUBLICATIONS.mkdir(exist_ok=True)
+    with (PUBLICATIONS / step).open("a+") as receipt:
+        try:
+            fcntl.flock(receipt, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield None
+            return
+        receipt.seek(0)
+        if receipt.read().strip():
+            yield None
+            return
+        yield receipt
+
+
+def remember_pr(receipt, rc, output):
+    match = re.search(r"https://github\.com/open-goat/pequalnp-proofs/pull/\d+\b", output)
+    if rc == 0 and match:
+        receipt.write(match.group() + "\n")
+        receipt.flush()
+        os.fsync(receipt.fileno())
+
+
+def submit_from_worktree(wt, step, send):
+    with publication(step) as receipt:
+        if receipt is None:
+            return 75, "another worker already owns or published this pull request"
+        reason = before_worktree_pr(wt, step)
+        if reason:
+            return 75, reason
+        rc, out = send()
+        remember_pr(receipt, rc, out)
+        return rc, out
 
 
 def drop(step, why, co):
