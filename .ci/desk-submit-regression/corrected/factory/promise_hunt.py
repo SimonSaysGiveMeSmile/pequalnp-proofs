@@ -1,5 +1,5 @@
-"""Hunt the hard one-a-side promise rows (bar one below the AND/OR cost) with long SAT runs; on a witness,
-build, guard, check-lean, gate --have-proof, lease --proof-of, check (with heartbeat), submit at once.
+"""Find circuits for one-a-side promise rows using SAT. GitHub Actions checks each witness.
+The submission uses the returned native receipt and a renewed desk assignment.
 
     nohup python3 promise_hunt.py --wt wt3 --timeout 3600 L-meta-19043 ... &
 Log: factory/promise_hunt.log   Stop: touch factory/STOP

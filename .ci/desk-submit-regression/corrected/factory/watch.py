@@ -2,7 +2,7 @@
 
     python3 watch.py [--once] [--dry] [--interval 60] [--best PATH] [--max-rows 6] [--select]
         --once      one cycle, then exit
-        --dry       emit, build, guard, then delete the file (no gate, so no 'triaged' claim; no lease, no desk)
+        --dry       preview the generated proof without taking a lease or pushing a branch
         --select    print the certifiable rows in order and exit (no gate, no build, no desk)
         --best      best-circuit store (default factory/best.json, or env FACTORY_BEST)
         --no-refresh  do not touch gaps.json
@@ -15,9 +15,9 @@ Each cycle
   3. certifiable = bound >= size of our verified circuit for the row's fkey, row file not on upstream/main,
      not backed off. Order: weight desc, then bound asc.
   4. up to 2 rows in parallel, worktrees wt6 / wt7: reset to upstream main -> ledger gate (--have-proof --actor
-     factory) -> emit(target, circuit) -> write file -> nice'd lake build (25 min) -> guard.mjs -> [dry: stop]
-     -> gate again + limits -> pnp next --proof-of -> heartbeat thread -> pnp check -> pnp submit -> gh pr comment
-     (credit) -> reset. Every outcome goes to ledger.jsonl (actor factory) and factory/watch.log.jsonl.
+     factory) -> emit(target, circuit) -> write file -> hosted build and statement check
+     -> gate again + limits -> pnp next --proof-of -> heartbeat -> install the native hosted receipt
+     -> commit the proof and its credit -> pnp submit -> reset. Outcomes go to the ledger and watch log.
 Every exit after the lease releases or submits it (also on an exception); pnp.sh exit 120 (STOPPED) or SIGTERM halts:
 no new lease, the leased row is finished or handed back. Right before submit the open PRs are searched again.
 Desk limits kept: <=5 held steps for the handle (counted from the ledger), <=2 releases/hour from this loop
@@ -25,7 +25,7 @@ Desk limits kept: <=5 held steps for the handle (counted from the ledger), <=2 r
 
 Kinds besides dnf/negdnf/count:
   expr   any HasCircuitSize EXPR row with n <= 14 (targets.py kind "expr", emit.py sound_tab). Its truth table comes
-         from the Lean cache tt_cache.json; each cycle at most LEANEVAL_PER_CYCLE uncached rows (not on main, no PR,
+         from the Lean cache tt_cache.json. With --local-expr-tables at most LEANEVAL_PER_CYCLE uncached rows (not on main, no PR,
          not backed off) are evaluated with leaneval (one Lean run each, LEANEVAL_TIMEOUT s); a failure is not retried
          for LEANEVAL_RETRY s. Never in --select.
   value  desk rows "kind": "value" (value.py: least k, k-gate witness + LRAT certificate of enc2 at k-1). A row with no
@@ -757,7 +757,6 @@ def work(wt, t, b, row, dry):
     gid, path, module = t["id"], t["file"], t["module"]
     is_value = t.get("kind") == "value"
     full = os.path.join(wt, path)
-    lean = os.path.join(wt, "lean")
 
     def drop():
         if os.path.exists(full):
@@ -792,6 +791,10 @@ def work(wt, t, b, row, dry):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)  # as emitted: the guard allows comments and the credit header must stay in the file
+        if dry:
+            drop()
+            _dry_done.add(gid)
+            return log(id=gid, outcome="dry_prepared", bytes=len(text.encode("utf-8")))
         t0 = time.time()
         proposal = dict(row or {}, id=gid, file=path, module=module)
         if is_value:
@@ -805,10 +808,6 @@ def work(wt, t, b, row, dry):
             back_off(gid, "broken", "build failed", b["size"])
             return log(id=gid, outcome="build_failed", secs=secs, err=err or out[-400:])
         log(id=gid, outcome="built", secs=secs, size=b["size"], bound=t["bound"], dry=dry)
-        if dry:
-            drop()
-            _dry_done.add(gid)  # do not rebuild the same row every cycle of a --dry loop
-            return log(id=gid, outcome="dry_ok")
         record(gid, "built", "winnable", f"circuit {b['size']} gates <= {t['bound']}", row=row)
 
         # ---- lease: re-check everything right before, one worker at a time (so two workers cannot both take the 5th)
@@ -926,7 +925,16 @@ def work(wt, t, b, row, dry):
                 record(gid, "lost", verdict="lost", reason=f"PR {[p['number'] for p in prs]} before our submit", row=row)
                 back_off(gid, "final", "PR exists before submit")
                 return log(id=gid, outcome="lost_race_released", prs=[p["number"] for p in prs])
-            rc, out = racemon.submit_from_worktree(wt, gid, lambda: pnp(wt, ["submit", gid], timeout=300))
+            def send():
+                rc, detail = run(["git", "add", "--", path], cwd=wt)
+                if rc:
+                    return rc, detail
+                rc, detail = run(["git", "commit", "--only", "-m", gid, "-m", credit(t, b, b["size"]), "--", path], cwd=wt)
+                if rc:
+                    return rc, detail
+                return pnp(wt, ["submit", gid], timeout=300)
+
+            rc, out = racemon.submit_from_worktree(wt, gid, send)
         finally:
             stop.set()
         m = re.search(r"https://github.com/open-goat/pequalnp-proofs/pull/(\d+)", out)
@@ -941,10 +949,8 @@ def work(wt, t, b, row, dry):
         record(gid, "submitted", evidence={"pr": pr, "size": b["size"]}, row=row)
         if "submitted; the verdict" not in out:  # the PR exists but submit's own release did not go through
             pnp(wt, ["release", gid, "submitted"], timeout=60)
-        rc, o2 = run(["gh", "pr", "comment", str(pr), "--repo", "open-goat/pequalnp-proofs",
-                      "--body", credit(t, b, b["size"])], cwd=wt, timeout=120)
         back_off(gid, "final", f"submitted PR {pr}")
-        return log(id=gid, outcome="submitted", pr=pr, credit_rc=rc)
+        return log(id=gid, outcome="submitted", pr=pr)
     except BaseException as e:
         if holding:  # an unexpected error with the lease held: hand it back now, never leave it to expire
             holding = False

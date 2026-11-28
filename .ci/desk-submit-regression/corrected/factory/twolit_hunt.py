@@ -1,6 +1,6 @@
 """Watch the two-lit family ('The two-lit function of the graph H on n points with mask M ...') and submit each
-SAT row at once. Reuses promise_hunt's fast_submit (race check, guard, check-lean once per template, gate,
-lease, pnp check with heartbeat, submit).
+SAT row at once. The shared promise submitter runs the exact proposition checker on GitHub Actions
+and publishes the verified circuit under its live assignment.
 
     nohup python3 twolit_hunt.py --wt wt1 --watch &      Log: factory/twolit_hunt.log   Stop: touch factory/STOP
 """
