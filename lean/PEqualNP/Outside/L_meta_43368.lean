@@ -3998,274 +3998,265 @@ lemma ir : ∀ e ∈ rt, Imp [] e.1 e.2 := fun e he => (apI (apI i1 i2) i3) e (L
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem root_p : pOk 0 rt = true := by decide +kernel
+-- Precomputed initial values for the unrestricted root search. The equalities below
+-- check the constants against the original definitions before the root cases use them.
+
+def rootInputs : List W := [⟨0x7ffbffdffebffdffeb6fffffc00000000000000000000000000000000000000000000000000000000000000000000000008002000e8003b0004001980018003f80004001b00030007f00008003fc0fe000180020001f8000fc0007e0001f800003f000000000000000001fc0fe07f02fe07f02dbfffc07fff03fffe01f00fffe0fffe047fff07c03fff83fff811fffc1fffe04fffe0fffe01fffe03ffefffbbffeefffdfff77fff7ffefffffdfff6fffefffdfffffbffefffbfffff7ffe000000000000000000000000000000ffffffff00000000, 0x2000000, 0x21004000000000000, 0x21004000002000000, 0x3⟩,
+  ⟨0x7ffbffdffe800000000000001ffffeffffff7ffbffffbffffddffffc0000000000000000000000000000000000000000007c01f00c7c032f803e01d7e017c03c7f003e000f800f8070fc007c03830e1f8007c01f009c7e00e3f0071e1b1c7e00038c00000000000000001e38f1c78e2c1c60e003fc03c7f80f3fe01f18f8ff01cff01e77f80e43c3fc073fc0709fe039fe01c0ff01cff01c1fe01e3ffefffbbffeefffdfff77fff7ffefffffc0000000000000000000000000000000000fffb7ffffbffffdfff6c0000000000ffff0000ffff0000, 0x100000, 0x200000000000, 0x200000100000, 0x3⟩,
+  ⟨0x7ff80000003ffdffe80000001ffffe00000000000000000000000001ffeffffefffff77ffff0000000000000000000000043810e0a4382a87021c0041c04382340f021c1a87828704e83e0438260899078043810e05341e09a0f04d1805341e0c26200000000000000001d3c89e44f0b9e5cf203c3c3e7878fbc1e1e84f4f0f1ef0f1d27878f33f3c3c7bc3c7dde1e3de1e1e0f0f1ef0f1e1e1e1f3ffefffbbffeefffc000000000000000001fff6fffefffdfffff80000000000000000fffb7ffffbffffdfff017ffffb0000ff00ff00ff00ff00, 0x8000, 0x10000000000, 0x10000008000, 0x3⟩,
+  ⟨0x3ffc0003ffc0003000000000000ffffff7ffbffff800000000001ffeffffe000000000007ffffdbffff8000000000003260c9863260064c1931539303261238cc19312666064c287318326153c54e6703260c98ca399851ccc28d184a3998194e000000000000000010e4e722390b721390d3333b26666cb399d993cccccdacccd906666d2f333336b333681999b5999db6cccdacccda1999d93ffefffb800000001fff77fff0000000001fff6fffe0000000003ffefffbfffff0000fffb7ffff800000000617ffff86000f0f0f0f0f0f0f0f0, 0x20000000000000400, 0x800000000, 0x20000000800000400, 0x3⟩,
+  ⟨0x1ffe0001ffe0600000000000ffffff000000003ffffc00000000000000fffff0000007ffffc000003ffffc0000002950a5402951852a14a8c24a929509242a14a88515252a1448942950aa42891492950a540524542922a1481205245490a90000000000000000089644b725824b5a589aaab6b5555aab55b5c22eaaab6aaab715555b08baaaadaaaadc55556d555b72aaab6aaab75555b5bffe00003ffee0001fff700007ffe000001fff60000fffc000003ffefff8000007ffefff8000003ffffc0006d7ffffb6fffcccccccccccccccc, 0x1000000000000020, 0x0, 0x1000000000000020, 0x3⟩,
+  ⟨0xfffffc000000000007ff80000000001c00001ffe000000000070000000000180000000001000000800200008000100040000900080000928040001040100001224080000580244208002000c09100048800278940910048168000000000000000074a3a51d2a5a52d2a4bffec57fff13eff635d9afffe0fffe277fff0766bfff83fff85dfffc1fff616fffe0fffe15fff62bffefff83ffe0fffdfff07fff7ffefffffdfff0fffefffdfffffbffe0003fffff7ffe000300000000001fff6d0000036fffaaaaaaaaaaaaaaaa, 0x1, 0x40000000, 0x40000001, 0x3⟩]
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c0 : chk [] rt 0 11 0 (0x10204081) 0 = false := by decide +kernel
+theorem rootInputs_eq : avl (PZ rt) (mz 0) (rawL []) = rootInputs := by rfl
+
+def rootLive : ℕ := 0x1ffefff7ffafff7ffadbfffff7ffffbfffffdffeffffefffff77ffff7ffbffffbffffddffffdfffff6ffffefffff5fffffbffefffbbffeefffdfff77fff7ffefffffdfff6fffefffdfffffbffefffbfffff7ffefffb7ffffbffffdfff6d7ffffb6fff0000000000000000
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c1 : chk [] rt 0 11 0 (0x20408102) 0 = false := by decide +kernel
+theorem rootLive_eq : lz 0 = rootLive := by rfl
+
+def rootMask : ℕ := 0x7ffbffdffebffdffeb6fffffdffffeffffff7ffbffffbffffddffffdffeffffefffff77ffff7ffffdbffffbffffd7ffffefffbffeefffbbfff7ffddfffdfffbfffff7ffdbfffbfff7ffffefffbffefffffdfffbffedffffefffff7ffdb5ffffedbffc0000000000000001ffefff7ffafff7ffadbfffff7ffffbfffffdffeffffefffff77ffff7ffbffffbffffddffffdfffff6ffffefffff5fffffbffefffbbffeefffdfff77fff7ffefffffdfff6fffefffdfffffbffefffbfffff7ffefffb7ffffbffffdfff6d7ffffb6fffffffffffffffffff
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c2 : chk [] rt 0 11 0 (0x40810204) 0 = false := by decide +kernel
+theorem rootMask_eq : mz 0 = rootMask := by rfl
+
+def rootFlags : ℕ := 0x210842108421084210
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c3 : chk [] rt 0 11 0 (0x81020408) 0 = false := by decide +kernel
+theorem rootFlags_eq : pL (rt.map fun _ => 16) = rootFlags := by rfl
+
+theorem rootExtras_eq : pwr [] 0 = 0 := rfl
+
+def rootBudget11 : ℕ := 0x2b594a74a5693a4e94
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c4 : chk [] rt 0 11 0 (0x102040810) 0 = false := by decide +kernel
+theorem rootBudget11_eq : pL (rt.map fun e => 16 + (11 - e.2)) = rootBudget11 := by rfl
+
+noncomputable def rootSearch11 (t H ph : ℕ) : Bool :=
+  frc rootInputs (fun v => st rootLive fun l => st rootMask fun m => st rootFlags fun g => st rootBudget11 fun B => st 0 fun p =>
+    anySub (pos t) l v 0 (fun r => startv l m g B 11 t p H ph r))
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c5 : chk [] rt 0 11 0 (0x204081020) 0 = false := by decide +kernel
+theorem rootSearch11_eq (t H ph : ℕ) : chk [] rt 0 11 t H ph = rootSearch11 t H ph := by
+  simp only [chk, rootSearch11, rootInputs_eq, rootLive_eq, rootMask_eq, rootFlags_eq, rootBudget11_eq, rootExtras_eq]
+
+def rootBudget12 : ℕ := 0x2d69ce95adab4ad2b5
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c6 : chk [] rt 0 11 0 (0x408102040) 0 = false := by decide +kernel
+theorem rootBudget12_eq : pL (rt.map fun e => 16 + (12 - e.2)) = rootBudget12 := by rfl
+
+noncomputable def rootSearch12 (t H ph : ℕ) : Bool :=
+  frc rootInputs (fun v => st rootLive fun l => st rootMask fun m => st rootFlags fun g => st rootBudget12 fun B => st 0 fun p =>
+    anySub (pos t) l v 0 (fun r => startv l m g B 12 t p H ph r))
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0c7 : chk [] rt 0 11 0 (0x0) 1 = false := by decide +kernel
+theorem rootSearch12_eq (t H ph : ℕ) : chk [] rt 0 12 t H ph = rootSearch12 t H ph := by
+  simp only [chk, rootSearch12, rootInputs_eq, rootLive_eq, rootMask_eq, rootFlags_eq, rootBudget12_eq, rootExtras_eq]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t0full : mFull [((0x10204081), 0), ((0x20408102), 0), ((0x40810204), 0), ((0x81020408), 0), ((0x102040810), 0), ((0x204081020), 0), ((0x408102040), 0), ((0x0), 1)] = true := by decide +kernel
+theorem k11t0c0 : chk [] rt 0 11 0 (0x555555555) 0 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem k11t0c1 : chk [] rt 0 11 0 (0x2aaaaaaaa) 0 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem k11t0c2 : chk [] rt 0 11 0 (0x0) 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem k11t0full : mFull [((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)] = true := by decide +kernel
 lemma k11t0 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 0 p.1 p.2 = false := by
-  refine ⟨[((0x10204081), 0), ((0x20408102), 0), ((0x40810204), 0), ((0x81020408), 0), ((0x102040810), 0), ((0x204081020), 0), ((0x408102040), 0), ((0x0), 1)], k11t0full, fun p hp => ?_⟩
+  refine ⟨[((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)], k11t0full, fun p hp => ?_⟩
   simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
-  rcases hp with h | h | h | h | h | h | h | h
+  rcases hp with h | h | h
   · subst h; exact k11t0c0
   · subst h; exact k11t0c1
   · subst h; exact k11t0c2
-  · subst h; exact k11t0c3
-  · subst h; exact k11t0c4
-  · subst h; exact k11t0c5
-  · subst h; exact k11t0c6
-  · subst h; exact k11t0c7
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t1c0 : chk [] rt 0 11 1 (0x10204081) 0 = false := by decide +kernel
+theorem k11t1c0 : chk [] rt 0 11 1 (0x555555555) 0 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t1c1 : chk [] rt 0 11 1 (0x20408102) 0 = false := by decide +kernel
+theorem k11t1c1 : chk [] rt 0 11 1 (0x2aaaaaaaa) 0 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t1c2 : chk [] rt 0 11 1 (0x40810204) 0 = false := by decide +kernel
+theorem k11t1c2 : chk [] rt 0 11 1 (0x0) 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t1c3 : chk [] rt 0 11 1 (0x81020408) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t1c4 : chk [] rt 0 11 1 (0x102040810) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t1c5 : chk [] rt 0 11 1 (0x204081020) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t1c6 : chk [] rt 0 11 1 (0x408102040) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t1c7 : chk [] rt 0 11 1 (0x0) 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t1full : mFull [((0x10204081), 0), ((0x20408102), 0), ((0x40810204), 0), ((0x81020408), 0), ((0x102040810), 0), ((0x204081020), 0), ((0x408102040), 0), ((0x0), 1)] = true := by decide +kernel
+theorem k11t1full : mFull [((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)] = true := by decide +kernel
 lemma k11t1 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 1 p.1 p.2 = false := by
-  refine ⟨[((0x10204081), 0), ((0x20408102), 0), ((0x40810204), 0), ((0x81020408), 0), ((0x102040810), 0), ((0x204081020), 0), ((0x408102040), 0), ((0x0), 1)], k11t1full, fun p hp => ?_⟩
+  refine ⟨[((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)], k11t1full, fun p hp => ?_⟩
   simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
-  rcases hp with h | h | h | h | h | h | h | h
+  rcases hp with h | h | h
   · subst h; exact k11t1c0
   · subst h; exact k11t1c1
   · subst h; exact k11t1c2
-  · subst h; exact k11t1c3
-  · subst h; exact k11t1c4
-  · subst h; exact k11t1c5
-  · subst h; exact k11t1c6
-  · subst h; exact k11t1c7
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t2c0 : chk [] rt 0 11 2 (0x10204081) 0 = false := by decide +kernel
+theorem k11t2c0 : chk [] rt 0 11 2 (0x555555555) 0 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t2c1 : chk [] rt 0 11 2 (0x20408102) 0 = false := by decide +kernel
+theorem k11t2c1 : chk [] rt 0 11 2 (0x2aaaaaaaa) 0 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t2c2 : chk [] rt 0 11 2 (0x40810204) 0 = false := by decide +kernel
+theorem k11t2c2 : chk [] rt 0 11 2 (0x0) 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t2c3 : chk [] rt 0 11 2 (0x81020408) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t2c4 : chk [] rt 0 11 2 (0x102040810) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t2c5 : chk [] rt 0 11 2 (0x204081020) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t2c6 : chk [] rt 0 11 2 (0x408102040) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t2c7 : chk [] rt 0 11 2 (0x0) 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k11t2full : mFull [((0x10204081), 0), ((0x20408102), 0), ((0x40810204), 0), ((0x81020408), 0), ((0x102040810), 0), ((0x204081020), 0), ((0x408102040), 0), ((0x0), 1)] = true := by decide +kernel
+theorem k11t2full : mFull [((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)] = true := by decide +kernel
 lemma k11t2 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 2 p.1 p.2 = false := by
-  refine ⟨[((0x10204081), 0), ((0x20408102), 0), ((0x40810204), 0), ((0x81020408), 0), ((0x102040810), 0), ((0x204081020), 0), ((0x408102040), 0), ((0x0), 1)], k11t2full, fun p hp => ?_⟩
+  refine ⟨[((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)], k11t2full, fun p hp => ?_⟩
   simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
-  rcases hp with h | h | h | h | h | h | h | h
+  rcases hp with h | h | h
   · subst h; exact k11t2c0
   · subst h; exact k11t2c1
   · subst h; exact k11t2c2
-  · subst h; exact k11t2c3
-  · subst h; exact k11t2c4
-  · subst h; exact k11t2c5
-  · subst h; exact k11t2c6
-  · subst h; exact k11t2c7
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t3ok : chk [] rt 0 11 3 FF 1 = false := by decide +kernel
+theorem k11t3ok : chk [] rt 0 11 3 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t3 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 3 p.1 p.2 = false := one k11t3ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t4ok : chk [] rt 0 11 4 FF 1 = false := by decide +kernel
+theorem k11t4ok : chk [] rt 0 11 4 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t4 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 4 p.1 p.2 = false := one k11t4ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t5ok : chk [] rt 0 11 5 FF 1 = false := by decide +kernel
+theorem k11t5ok : chk [] rt 0 11 5 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t5 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 5 p.1 p.2 = false := one k11t5ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t6ok : chk [] rt 0 11 6 FF 1 = false := by decide +kernel
+theorem k11t6ok : chk [] rt 0 11 6 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t6 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 6 p.1 p.2 = false := one k11t6ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t7ok : chk [] rt 0 11 7 FF 1 = false := by decide +kernel
+theorem k11t7ok : chk [] rt 0 11 7 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t7 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 7 p.1 p.2 = false := one k11t7ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t8ok : chk [] rt 0 11 8 FF 1 = false := by decide +kernel
+theorem k11t8ok : chk [] rt 0 11 8 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t8 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 8 p.1 p.2 = false := one k11t8ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t9ok : chk [] rt 0 11 9 FF 1 = false := by decide +kernel
+theorem k11t9ok : chk [] rt 0 11 9 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t9 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 9 p.1 p.2 = false := one k11t9ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t10ok : chk [] rt 0 11 10 FF 1 = false := by decide +kernel
+theorem k11t10ok : chk [] rt 0 11 10 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t10 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 10 p.1 p.2 = false := one k11t10ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k11t11ok : chk [] rt 0 11 11 FF 1 = false := by decide +kernel
+theorem k11t11ok : chk [] rt 0 11 11 FF 1 = false := by
+  rw [rootSearch11_eq]
+  decide +kernel
 lemma k11t11 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 11 11 p.1 p.2 = false := one k11t11ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c0 : chk [] rt 0 12 1 (0x1) 0 = false := by decide +kernel
+theorem k12t1c0 : chk [] rt 0 12 1 (0x200400801) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c1 : chk [] rt 0 12 1 (0x2) 0 = false := by decide +kernel
+theorem k12t1c1 : chk [] rt 0 12 1 (0x400801002) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c2 : chk [] rt 0 12 1 (0x4) 0 = false := by decide +kernel
+theorem k12t1c2 : chk [] rt 0 12 1 (0x1002004) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c3 : chk [] rt 0 12 1 (0x8) 0 = false := by decide +kernel
+theorem k12t1c3 : chk [] rt 0 12 1 (0x2004008) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c4 : chk [] rt 0 12 1 (0x10) 0 = false := by decide +kernel
+theorem k12t1c4 : chk [] rt 0 12 1 (0x4008010) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c5 : chk [] rt 0 12 1 (0x20) 0 = false := by decide +kernel
+theorem k12t1c5 : chk [] rt 0 12 1 (0x8010020) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c6 : chk [] rt 0 12 1 (0x40) 0 = false := by decide +kernel
+theorem k12t1c6 : chk [] rt 0 12 1 (0x10020040) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c7 : chk [] rt 0 12 1 (0x80) 0 = false := by decide +kernel
+theorem k12t1c7 : chk [] rt 0 12 1 (0x20040080) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c8 : chk [] rt 0 12 1 (0x100) 0 = false := by decide +kernel
+theorem k12t1c8 : chk [] rt 0 12 1 (0x40080100) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c9 : chk [] rt 0 12 1 (0x200) 0 = false := by decide +kernel
+theorem k12t1c9 : chk [] rt 0 12 1 (0x80100200) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c10 : chk [] rt 0 12 1 (0x400) 0 = false := by decide +kernel
+theorem k12t1c10 : chk [] rt 0 12 1 (0x100200400) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c11 : chk [] rt 0 12 1 (0x800) 0 = false := by decide +kernel
+theorem k12t1c11 : chk [] rt 0 12 1 (0x0) 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t1c12 : chk [] rt 0 12 1 (0x1000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c13 : chk [] rt 0 12 1 (0x2000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c14 : chk [] rt 0 12 1 (0x4000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c15 : chk [] rt 0 12 1 (0x8000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c16 : chk [] rt 0 12 1 (0x10000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c17 : chk [] rt 0 12 1 (0x20000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c18 : chk [] rt 0 12 1 (0x40000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c19 : chk [] rt 0 12 1 (0x80000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c20 : chk [] rt 0 12 1 (0x100000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c21 : chk [] rt 0 12 1 (0x200000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c22 : chk [] rt 0 12 1 (0x400000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c23 : chk [] rt 0 12 1 (0x800000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c24 : chk [] rt 0 12 1 (0x1000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c25 : chk [] rt 0 12 1 (0x2000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c26 : chk [] rt 0 12 1 (0x4000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c27 : chk [] rt 0 12 1 (0x8000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c28 : chk [] rt 0 12 1 (0x10000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c29 : chk [] rt 0 12 1 (0x20000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c30 : chk [] rt 0 12 1 (0x40000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c31 : chk [] rt 0 12 1 (0x80000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c32 : chk [] rt 0 12 1 (0x100000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c33 : chk [] rt 0 12 1 (0x200000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c34 : chk [] rt 0 12 1 (0x400000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1c35 : chk [] rt 0 12 1 (0x0) 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t1full : mFull [((0x1), 0), ((0x2), 0), ((0x4), 0), ((0x8), 0), ((0x10), 0), ((0x20), 0), ((0x40), 0), ((0x80), 0), ((0x100), 0), ((0x200), 0), ((0x400), 0), ((0x800), 0), ((0x1000), 0), ((0x2000), 0), ((0x4000), 0), ((0x8000), 0), ((0x10000), 0), ((0x20000), 0), ((0x40000), 0), ((0x80000), 0), ((0x100000), 0), ((0x200000), 0), ((0x400000), 0), ((0x800000), 0), ((0x1000000), 0), ((0x2000000), 0), ((0x4000000), 0), ((0x8000000), 0), ((0x10000000), 0), ((0x20000000), 0), ((0x40000000), 0), ((0x80000000), 0), ((0x100000000), 0), ((0x200000000), 0), ((0x400000000), 0), ((0x0), 1)] = true := by decide +kernel
+theorem k12t1full : mFull [((0x200400801), 0), ((0x400801002), 0), ((0x1002004), 0), ((0x2004008), 0), ((0x4008010), 0), ((0x8010020), 0), ((0x10020040), 0), ((0x20040080), 0), ((0x40080100), 0), ((0x80100200), 0), ((0x100200400), 0), ((0x0), 1)] = true := by decide +kernel
 lemma k12t1 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 1 p.1 p.2 = false := by
-  refine ⟨[((0x1), 0), ((0x2), 0), ((0x4), 0), ((0x8), 0), ((0x10), 0), ((0x20), 0), ((0x40), 0), ((0x80), 0), ((0x100), 0), ((0x200), 0), ((0x400), 0), ((0x800), 0), ((0x1000), 0), ((0x2000), 0), ((0x4000), 0), ((0x8000), 0), ((0x10000), 0), ((0x20000), 0), ((0x40000), 0), ((0x80000), 0), ((0x100000), 0), ((0x200000), 0), ((0x400000), 0), ((0x800000), 0), ((0x1000000), 0), ((0x2000000), 0), ((0x4000000), 0), ((0x8000000), 0), ((0x10000000), 0), ((0x20000000), 0), ((0x40000000), 0), ((0x80000000), 0), ((0x100000000), 0), ((0x200000000), 0), ((0x400000000), 0), ((0x0), 1)], k12t1full, fun p hp => ?_⟩
+  refine ⟨[((0x200400801), 0), ((0x400801002), 0), ((0x1002004), 0), ((0x2004008), 0), ((0x4008010), 0), ((0x8010020), 0), ((0x10020040), 0), ((0x20040080), 0), ((0x40080100), 0), ((0x80100200), 0), ((0x100200400), 0), ((0x0), 1)], k12t1full, fun p hp => ?_⟩
   simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
-  rcases hp with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  rcases hp with h | h | h | h | h | h | h | h | h | h | h | h
   · subst h; exact k12t1c0
   · subst h; exact k12t1c1
   · subst h; exact k12t1c2
@@ -4278,220 +4269,90 @@ lemma k12t1 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] 
   · subst h; exact k12t1c9
   · subst h; exact k12t1c10
   · subst h; exact k12t1c11
-  · subst h; exact k12t1c12
-  · subst h; exact k12t1c13
-  · subst h; exact k12t1c14
-  · subst h; exact k12t1c15
-  · subst h; exact k12t1c16
-  · subst h; exact k12t1c17
-  · subst h; exact k12t1c18
-  · subst h; exact k12t1c19
-  · subst h; exact k12t1c20
-  · subst h; exact k12t1c21
-  · subst h; exact k12t1c22
-  · subst h; exact k12t1c23
-  · subst h; exact k12t1c24
-  · subst h; exact k12t1c25
-  · subst h; exact k12t1c26
-  · subst h; exact k12t1c27
-  · subst h; exact k12t1c28
-  · subst h; exact k12t1c29
-  · subst h; exact k12t1c30
-  · subst h; exact k12t1c31
-  · subst h; exact k12t1c32
-  · subst h; exact k12t1c33
-  · subst h; exact k12t1c34
-  · subst h; exact k12t1c35
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t2c0 : chk [] rt 0 12 2 (0x1) 0 = false := by decide +kernel
+theorem k12t2c0 : chk [] rt 0 12 2 (0x555555555) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t2c1 : chk [] rt 0 12 2 (0x2) 0 = false := by decide +kernel
+theorem k12t2c1 : chk [] rt 0 12 2 (0x2aaaaaaaa) 0 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t2c2 : chk [] rt 0 12 2 (0x4) 0 = false := by decide +kernel
+theorem k12t2c2 : chk [] rt 0 12 2 (0x0) 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t2c3 : chk [] rt 0 12 2 (0x8) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c4 : chk [] rt 0 12 2 (0x10) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c5 : chk [] rt 0 12 2 (0x20) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c6 : chk [] rt 0 12 2 (0x40) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c7 : chk [] rt 0 12 2 (0x80) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c8 : chk [] rt 0 12 2 (0x100) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c9 : chk [] rt 0 12 2 (0x200) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c10 : chk [] rt 0 12 2 (0x400) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c11 : chk [] rt 0 12 2 (0x800) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c12 : chk [] rt 0 12 2 (0x1000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c13 : chk [] rt 0 12 2 (0x2000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c14 : chk [] rt 0 12 2 (0x4000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c15 : chk [] rt 0 12 2 (0x8000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c16 : chk [] rt 0 12 2 (0x10000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c17 : chk [] rt 0 12 2 (0x20000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c18 : chk [] rt 0 12 2 (0x40000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c19 : chk [] rt 0 12 2 (0x80000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c20 : chk [] rt 0 12 2 (0x100000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c21 : chk [] rt 0 12 2 (0x200000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c22 : chk [] rt 0 12 2 (0x400000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c23 : chk [] rt 0 12 2 (0x800000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c24 : chk [] rt 0 12 2 (0x1000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c25 : chk [] rt 0 12 2 (0x2000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c26 : chk [] rt 0 12 2 (0x4000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c27 : chk [] rt 0 12 2 (0x8000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c28 : chk [] rt 0 12 2 (0x10000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c29 : chk [] rt 0 12 2 (0x20000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c30 : chk [] rt 0 12 2 (0x40000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c31 : chk [] rt 0 12 2 (0x80000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c32 : chk [] rt 0 12 2 (0x100000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c33 : chk [] rt 0 12 2 (0x200000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c34 : chk [] rt 0 12 2 (0x400000000) 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2c35 : chk [] rt 0 12 2 (0x0) 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem k12t2full : mFull [((0x1), 0), ((0x2), 0), ((0x4), 0), ((0x8), 0), ((0x10), 0), ((0x20), 0), ((0x40), 0), ((0x80), 0), ((0x100), 0), ((0x200), 0), ((0x400), 0), ((0x800), 0), ((0x1000), 0), ((0x2000), 0), ((0x4000), 0), ((0x8000), 0), ((0x10000), 0), ((0x20000), 0), ((0x40000), 0), ((0x80000), 0), ((0x100000), 0), ((0x200000), 0), ((0x400000), 0), ((0x800000), 0), ((0x1000000), 0), ((0x2000000), 0), ((0x4000000), 0), ((0x8000000), 0), ((0x10000000), 0), ((0x20000000), 0), ((0x40000000), 0), ((0x80000000), 0), ((0x100000000), 0), ((0x200000000), 0), ((0x400000000), 0), ((0x0), 1)] = true := by decide +kernel
+theorem k12t2full : mFull [((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)] = true := by decide +kernel
 lemma k12t2 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 2 p.1 p.2 = false := by
-  refine ⟨[((0x1), 0), ((0x2), 0), ((0x4), 0), ((0x8), 0), ((0x10), 0), ((0x20), 0), ((0x40), 0), ((0x80), 0), ((0x100), 0), ((0x200), 0), ((0x400), 0), ((0x800), 0), ((0x1000), 0), ((0x2000), 0), ((0x4000), 0), ((0x8000), 0), ((0x10000), 0), ((0x20000), 0), ((0x40000), 0), ((0x80000), 0), ((0x100000), 0), ((0x200000), 0), ((0x400000), 0), ((0x800000), 0), ((0x1000000), 0), ((0x2000000), 0), ((0x4000000), 0), ((0x8000000), 0), ((0x10000000), 0), ((0x20000000), 0), ((0x40000000), 0), ((0x80000000), 0), ((0x100000000), 0), ((0x200000000), 0), ((0x400000000), 0), ((0x0), 1)], k12t2full, fun p hp => ?_⟩
+  refine ⟨[((0x555555555), 0), ((0x2aaaaaaaa), 0), ((0x0), 1)], k12t2full, fun p hp => ?_⟩
   simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
-  rcases hp with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  rcases hp with h | h | h
   · subst h; exact k12t2c0
   · subst h; exact k12t2c1
   · subst h; exact k12t2c2
-  · subst h; exact k12t2c3
-  · subst h; exact k12t2c4
-  · subst h; exact k12t2c5
-  · subst h; exact k12t2c6
-  · subst h; exact k12t2c7
-  · subst h; exact k12t2c8
-  · subst h; exact k12t2c9
-  · subst h; exact k12t2c10
-  · subst h; exact k12t2c11
-  · subst h; exact k12t2c12
-  · subst h; exact k12t2c13
-  · subst h; exact k12t2c14
-  · subst h; exact k12t2c15
-  · subst h; exact k12t2c16
-  · subst h; exact k12t2c17
-  · subst h; exact k12t2c18
-  · subst h; exact k12t2c19
-  · subst h; exact k12t2c20
-  · subst h; exact k12t2c21
-  · subst h; exact k12t2c22
-  · subst h; exact k12t2c23
-  · subst h; exact k12t2c24
-  · subst h; exact k12t2c25
-  · subst h; exact k12t2c26
-  · subst h; exact k12t2c27
-  · subst h; exact k12t2c28
-  · subst h; exact k12t2c29
-  · subst h; exact k12t2c30
-  · subst h; exact k12t2c31
-  · subst h; exact k12t2c32
-  · subst h; exact k12t2c33
-  · subst h; exact k12t2c34
-  · subst h; exact k12t2c35
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t3ok : chk [] rt 0 12 3 FF 1 = false := by decide +kernel
+theorem k12t3ok : chk [] rt 0 12 3 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t3 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 3 p.1 p.2 = false := one k12t3ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t4ok : chk [] rt 0 12 4 FF 1 = false := by decide +kernel
+theorem k12t4ok : chk [] rt 0 12 4 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t4 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 4 p.1 p.2 = false := one k12t4ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t5ok : chk [] rt 0 12 5 FF 1 = false := by decide +kernel
+theorem k12t5ok : chk [] rt 0 12 5 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t5 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 5 p.1 p.2 = false := one k12t5ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t6ok : chk [] rt 0 12 6 FF 1 = false := by decide +kernel
+theorem k12t6ok : chk [] rt 0 12 6 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t6 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 6 p.1 p.2 = false := one k12t6ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t7ok : chk [] rt 0 12 7 FF 1 = false := by decide +kernel
+theorem k12t7ok : chk [] rt 0 12 7 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t7 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 7 p.1 p.2 = false := one k12t7ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t8ok : chk [] rt 0 12 8 FF 1 = false := by decide +kernel
+theorem k12t8ok : chk [] rt 0 12 8 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t8 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 8 p.1 p.2 = false := one k12t8ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t9ok : chk [] rt 0 12 9 FF 1 = false := by decide +kernel
+theorem k12t9ok : chk [] rt 0 12 9 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t9 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 9 p.1 p.2 = false := one k12t9ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t10ok : chk [] rt 0 12 10 FF 1 = false := by decide +kernel
+theorem k12t10ok : chk [] rt 0 12 10 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t10 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 10 p.1 p.2 = false := one k12t10ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t11ok : chk [] rt 0 12 11 FF 1 = false := by decide +kernel
+theorem k12t11ok : chk [] rt 0 12 11 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t11 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 11 p.1 p.2 = false := one k12t11ok
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem k12t12ok : chk [] rt 0 12 12 FF 1 = false := by decide +kernel
+theorem k12t12ok : chk [] rt 0 12 12 FF 1 = false := by
+  rw [rootSearch12_eq]
+  decide +kernel
 lemma k12t12 : ∃ M : List (ℕ × ℕ), mFull M = true ∧ ∀ p ∈ M, chk [] rt 0 12 12 p.1 p.2 = false := one k12t12ok
 lemma iroot : Imp [] 0 12 := imp_ts (Or.inl rfl) root_p (by norm_num) ir (fun t ht => by
   interval_cases t
