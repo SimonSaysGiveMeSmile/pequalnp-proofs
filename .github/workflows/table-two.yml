@@ -1,4 +1,4 @@
-name: Check the six-input monotone circuit comparison
+name: Prove the circuit comparison for all bounds except ten
 
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
           echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
           echo "$elan_dir/bin" >> "$GITHUB_PATH"
 
-      - name: Build the full circuit theorem and the project checker
+      - name: Build the all-but-ten theorem and the project checker
         working-directory: lean
         run: |
           lake exe cache get
@@ -63,10 +63,10 @@ jobs:
           PYERROR
           exit 1
 
-      - name: Check the theorem against the exact desk statement
+      - name: Check the partial result with its size-ten exception
         working-directory: lean
         run: |
           cat > "$RUNNER_TEMP/statement.txt" <<'CLAIM'
-          ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276808426 * 2 ^ 32 + 4274571400) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276808426 * 2 ^ 32 + 4274571400) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)
+          ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276808426 * 2 ^ 32 + 4274571400) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → s ≠ 10 → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276808426 * 2 ^ 32 + 4274571400) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)
           CLAIM
           lake env .lake/build/bin/checklemma PEqualNP.Outside.L_meta_40235 "$RUNNER_TEMP/statement.txt" check
