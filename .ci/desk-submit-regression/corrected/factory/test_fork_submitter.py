@@ -182,6 +182,15 @@ class Submissions(unittest.TestCase):
         self.assertIn(url, output)
         self.assertEqual((racemon.PUBLICATIONS / STEP).read_text(), "")
 
+    def test_empty_creation_response_is_resolved_by_exact_head(self):
+        self.patch(relay, "prepared", return_value=("Lease: " + LEASE, LEASE))
+        self.patch(racemon, "before_pr", return_value=None)
+        gh = self.patch(relay, "gh", side_effect=[(0, ""), (0, ""), (0, "444")])
+        self.assertIn("unconfirmed", relay.publish(STEP, set()))
+        self.assertNotIn(STEP, relay.history()[0])
+        self.assertEqual(relay.publish(STEP, set()), "already published")
+        self.assertEqual(sum(c.args[:2] == ("pr", "create") for c in gh.call_args_list), 1)
+
 
 class HostedReceipts(unittest.TestCase):
     def test_native_artifact_is_bound_to_the_unit_commit_and_both_source_hashes(self):

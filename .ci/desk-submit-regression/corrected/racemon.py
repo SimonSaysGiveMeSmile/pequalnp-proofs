@@ -215,6 +215,8 @@ def remember_pr(receipt, rc, output):
         receipt.write(match.group() + "\n")
         receipt.flush()
         os.fsync(receipt.fileno())
+        return match.group()
+    return None
 
 
 def submit_from_worktree(wt, step, send):

@@ -46,7 +46,8 @@ def history():
                     event = json.loads(line)
                 except ValueError:
                     continue
-                if event.get("event") == "pr_create" and event.get("rc") == 0:
+                if (event.get("event") == "pr_create" and event.get("rc") == 0
+                        and re.search(r"https://github\.com/open-goat/pequalnp-proofs/pull/\d+", event.get("out", ""))):
                     done.add(event.get("step"))
                 if event.get("event") == "retired_lease":
                     retired.add(event["fingerprint"])
@@ -137,8 +138,11 @@ def publish_reserved(step, retired, reservation):
         # The next attempt always checks the exact upstream head again.
         log(step=step, event="pr_create", rc=rc, out=result.replace(lease, "[private]")[-300:])
         return "GitHub PR creation deferred"
-    racemon.remember_pr(reservation, rc, result)
-    log(step=step, event="pr_create", rc=0, out=result[-300:])
+    url = racemon.remember_pr(reservation, rc, result)
+    if not url:
+        log(step=step, event="pr_create_unconfirmed")
+        return "GitHub PR creation unconfirmed"
+    log(step=step, event="pr_create", rc=0, out=url)
     return "published"
 
 
@@ -151,6 +155,7 @@ def main():
         done, retired = history()
         retry = {}
         previous = {}
+        branch_lookup_ok = None
         while not STOP.exists():
             try:
                 left = racemon.pause_left()
@@ -158,6 +163,9 @@ def main():
                     time.sleep(min(left, 30))
                     continue
                 current = branches()
+                if (current is not None) != branch_lookup_ok:
+                    branch_lookup_ok = current is not None
+                    log(event="branch_lookup", available=branch_lookup_ok)
                 if current is None:
                     time.sleep(10)
                     continue
