@@ -1,9 +1,9 @@
-name: Verify four-dimensional gate costs for 49371
+name: Check the essential-input bounds for 49371
 
 on:
   push:
     branches:
-      - ci/four-dimensional-prices49371
+      - ci/essential-gate-prices49371
     paths: ['lean/PEqualNP/Outside/L_meta_49371.lean', '.github/workflows/verify-circuit49371.yml']
 
 concurrency:
