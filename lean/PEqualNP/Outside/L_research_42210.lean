@@ -1,7 +1,7 @@
 import PEqualNP.Defs
 /- Six-input gate elimination and the finite live-wire checker are adapted from Jack Pohlad’s L-meta-41056. -/
 
-namespace PEqualNP.Outside.L_meta_42210
+namespace PEqualNP.Outside.L_research_42210
 
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
 
@@ -1727,4 +1727,7 @@ theorem leaf_1_sample : Nat92GE.Rep (Nat92GE.point leaf_1_cols) (rs 5 true sixTa
 theorem leaf_1 : Low 9 (rs 5 true sixTarget) :=
   Nat92GE.lower (m := 7) leaf_1_cols leaf_1_roots (by decide +kernel) (by decide +kernel) leaf_1_sample leaf_1_r0 leaf_1_ok
 theorem sixLower : Low 11 sixTarget := two 5 (good_at 6 3 0 (by decide +kernel)) (good_at 6 3 0 (by decide +kernel)) leaf_0 leaf_1
-end PEqualNP.Outside.L_meta_42210
+end PEqualNP.Outside.L_research_42210
+
+open PEqualNP.Outside.L_research_42210 in
+theorem PEqualNP.Outside.L_research_42210 : Low 11 sixTarget := sixLower

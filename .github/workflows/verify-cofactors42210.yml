@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - ci/cofactors42210
-    paths: ['lean/PEqualNP/Outside/L_meta_42210.lean', '.github/workflows/verify-cofactors42210.yml']
+    paths: ['lean/PEqualNP/Outside/L_research_42210.lean', '.github/workflows/verify-cofactors42210.yml']
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
 
       - name: Check the proof format and its imports
         run: |
-          file=lean/PEqualNP/Outside/L_meta_42210.lean
+          file=lean/PEqualNP/Outside/L_research_42210.lean
           printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/allowed.json"
           node .github/scripts/outside-guard.mjs imports "$file" "$RUNNER_TEMP/allowed.json" "$file" check
 
@@ -41,7 +41,7 @@ jobs:
         run: |
           lake exe cache get
           set -o pipefail
-          if lake build checklemma PEqualNP.Outside.L_meta_42210 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+          if lake build checklemma PEqualNP.Outside.L_research_42210 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
           fi
           python3 - <<'PYERROR'
