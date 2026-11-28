@@ -429,6 +429,7 @@ theorem represents_of_tcols {n m N D : ℕ} (hN : n * m ≤ 2 ^ N) (C : Circuit)
 
 end PEqualNP.Outside.L_meta_59370.PromiseColTree
 
+set_option maxRecDepth 4096 in
 theorem PEqualNP.Outside.L_meta_59370 : PEqualNP.Represents.RepSizeAtMost (fun u v : Fin 32 => (([0xf2bc7573, 0x59092a9d, 0xc443c8c2, 0x1d58483a, 0x1b7982bb, 0xa8882290, 0x74d0fd25, 0x00041402, 0x6879a8a5, 0xd65a6f1a, 0x7455fba3, 0x24508c1a, 0x3050a010, 0x68658ad5, 0x10a00735, 0x5e55690e, 0x6ab804a4, 0x00b01458, 0xf447af40, 0x00b07351, 0xa88c2290, 0x40d9d7bc, 0x40241486, 0x54058082, 0x6891afb9, 0x50ddf79e, 0x553080be, 0x28c180f8, 0x6ac8ae9e, 0xa6860e80, 0x20508c18, 0x10f01050] : List ℕ).getD u.val 0).testBit v.val) 180 := by
   let codes : List (ℕ × ℕ × ℕ) := [
     (1,52,13),(1,25,21),(1,58,4),(1,39,9),(1,36,15),(1,10,6),(1,60,29),(1,41,3),(1,54,47),

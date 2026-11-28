@@ -69,7 +69,9 @@ jobs:
               ]:
                   result=subprocess.run(cmd,cwd=where,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
                   if result.returncode:
-                      error=result.stdout[-6000:].replace('%','%25').replace('\n','%0A')
+                      lines=result.stdout.splitlines()
+                      start=next((i for i,line in enumerate(lines) if line.startswith('error:') or line.startswith('REFUSED:')),max(0,len(lines)-8))
+                      error='\n'.join(lines[start:])[:3400].replace('%','%25').replace('\n','%0A')
                       print(f'::error title={unit}::{error}',flush=True)
                       sys.exit(result.returncode)
               print(f'::notice title=Accepted circuit::{unit}',flush=True)
