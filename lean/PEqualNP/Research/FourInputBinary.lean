@@ -81,8 +81,12 @@ lemma safeShort {m T : ℕ} {bad : ℕ → Bool} (ht : bad T = true) :
     intro y hy
     have hh := Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy)
     rcases hh with old | rest
-    · simp [old]
-    · simp [safeShort ht (k+1) _ rest]
+    · change (!S.contains y && shortScan m T (k+1) (y :: (y ^^^ m) :: S)) = false
+      rw [old]
+      rfl
+    · change (!S.contains y && shortScan m T (k+1) (y :: (y ^^^ m) :: S)) = false
+      rw [safeShort ht (k+1) _ rest]
+      exact Bool.and_false _
 
 lemma cutSafe {m k : ℕ} {bad : ℕ → Bool} {S cover : List ℕ}
     (hw : (S.all fun w => !(bad w)) = true)
