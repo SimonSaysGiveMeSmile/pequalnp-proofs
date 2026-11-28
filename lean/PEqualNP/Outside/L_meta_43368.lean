@@ -2,10 +2,11 @@ import PEqualNP.Defs
 -- Finite search and soundness argument adapted from Dekelsb (L-meta-44636, PR #52628)
 -- and Raptorly1 (L-meta-45582, PR #54460), Apache-2.0. The truth-table samples,
 -- restriction table, and monotone circuit below are assembled for L-meta-43368.
--- The 13-gate witness is an input permutation of Gabriel Luiz Freitas Almeida's
--- L-meta-45550 (open-goat/pequalnp-proofs PR #52861).
+-- The 13-gate witness adapts Gabriel Luiz Freitas Almeida's L-meta-45550
+-- (PR #52861) by swapping inputs 1 and 2 and changing one operand of wire 14.
+-- Alongside the coordinate faces, this proof checks the restrictions x0 = x5, x4 = x5, x3 = x5, x3 = x4.
 -- Numerical restriction bounds were also drawn from these checked units:
--- 42054, 42086, 42174, 44504, 44590, 44594, 44596, 44604.
+-- 42054, 42086, 42174, 42438, 44502, 44504, 44590, 44594, 44596, 44604, 44636.
 
 
 namespace PEqualNP.Outside.L_meta_43368
@@ -3018,9 +3019,9 @@ def rawG : List ℕ := rawL six
 def FPM : ℕ := 2 ^ 64 - 1
 def FULL : ℕ := 2 ^ NN - 1
 def TG : ℕ := bigNat_9
-def cutMasks : List ℕ := [(Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3a51d) 64) 0x28e952d2969525ff) 64) 0x89a35ffe177ff817) 64) 0x16ad28020d7ff86b) 64) 0xffc02c7ffb181280) 64) 0x4a3ffeda05836fff) 64) 0xaaaaaaaaaaaaaaaa), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x44b22) 64) 0x5bffc125bffc4c55) 64) 0x93ffc22e3108b971) 64) 0x72a25838e1128308) 64) 0xa41fff148340a40f) 64) 0xff8a40dafffb6fff) 64) 0xcccccccccccccccc), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x8727f) 64) 0xf91c87ff89c86869) 64) 0x23ffdffe807ffb20) 64) 0x76039380ec24d361) 64) 0x471fff7ff85bffe5) 64) 0x1a1468c2fff86538) 64) 0xf0f0f0f0f0f0f0f0), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff44) 64) 0xf22787ffbffd008f) 64) 0x389e84f4a27ffb77) 64) 0x2004f3ba0046136b) 64) 0xffd3044c205bffef) 64) 0xffbffe02fffb0988) 64) 0xff00ff00ff00ff00), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd60e3070010e) 64) 0x3bffdffeb743c242) 64) 0x8e3baed7ff803) 64) 0x861c1870c05bffef) 64) 0xffbffed8e3000e30) 64) 0xffff0000ffff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd7ffbffd6dff) 64) 0x83e01f00047c0004) 64) 0x440f03baed7ffb6b) 64) 0xffdfff7ffb03f00f) 64) 0xc03f0000fc000fc0) 64) 0xffffffff00000000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fffff) 64) 0xfffffffffffffe4d) 64) 0x7fffe265f88997f8) 64) 0xf9dffffffbfe8fdf) 64) 0xf47ffffe8ee7ffff) 64) 0xfffec3b5fffedfa5) 64) 0x5555555555555555), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fffff) 64) 0xfc6d3fffd2d3f3ff) 64) 0xfdaa3fffcfffff8f) 64) 0x8f7fffe79efffef7) 64) 0xfffaadfffdbffffd) 64) 0x6affff6fd5cdbd5b) 64) 0x3333333333333333), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fff8c) 64) 0x6ffffa46ffff9fff) 64) 0xfd866c337fd0ccff) 64) 0x89fffe7f53fffd9f) 64) 0xfff561d50fa6b83f) 64) 0xffffff3dac2f9fff) 64) 0xf0f0f0f0f0f0f0f), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1161ff) 64) 0xfffffa30d186ffff) 64) 0xc7ffffffffcc0c88) 64) 0xfffffd55fffffc95) 64) 0x8e7ffffffff59736) 64) 0x5cd973fd671cffff) 64) 0xff00ff00ff00ff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x10e387) 64) 0x1c38efffffffffff) 64) 0xc4e0e70748ffffff) 64) 0xfffffccd12871fff) 64) 0xffffffffffac70f1) 64) 0xc3c70f27ffffffff) 64) 0xffff0000ffff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x101f80) 64) 0xfc07e80fc07e920f) 64) 0xffffffffffffffff) 64) 0xfffffc453680fcb4) 64) 0x7e01f80fcffffff) 64) 0xffffffffffffffff) 64) 0xffffffff)]
+def cutMasks : List ℕ := [(Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3a51d) 64) 0x28e952d2969525ff) 64) 0x89a35ffe177ff817) 64) 0x16ad28020d7ff86b) 64) 0xffc02c7ffb181280) 64) 0x4a3ffeda05836fff) 64) 0xaaaaaaaaaaaaaaaa), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x44b22) 64) 0x5bffc125bffc4c55) 64) 0x93ffc22e3108b971) 64) 0x72a25838e1128308) 64) 0xa41fff148340a40f) 64) 0xff8a40dafffb6fff) 64) 0xcccccccccccccccc), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x8727f) 64) 0xf91c87ff89c86869) 64) 0x23ffdffe807ffb20) 64) 0x76039380ec24d361) 64) 0x471fff7ff85bffe5) 64) 0x1a1468c2fff86538) 64) 0xf0f0f0f0f0f0f0f0), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff44) 64) 0xf22787ffbffd008f) 64) 0x389e84f4a27ffb77) 64) 0x2004f3ba0046136b) 64) 0xffd3044c205bffef) 64) 0xffbffe02fffb0988) 64) 0xff00ff00ff00ff00), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd60e3070010e) 64) 0x3bffdffeb743c242) 64) 0x8e3baed7ff803) 64) 0x861c1870c05bffef) 64) 0xffbffed8e3000e30) 64) 0xffff0000ffff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd7ffbffd6dff) 64) 0x83e01f00047c0004) 64) 0x440f03baed7ffb6b) 64) 0xffdfff7ffb03f00f) 64) 0xc03f0000fc000fc0) 64) 0xffffffff00000000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fffff) 64) 0xfffffffffffffe4d) 64) 0x7fffe265f88997f8) 64) 0xf9dffffffbfe8fdf) 64) 0xf47ffffe8ee7ffff) 64) 0xfffec3b5fffedfa5) 64) 0x5555555555555555), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fffff) 64) 0xfc6d3fffd2d3f3ff) 64) 0xfdaa3fffcfffff8f) 64) 0x8f7fffe79efffef7) 64) 0xfffaadfffdbffffd) 64) 0x6affff6fd5cdbd5b) 64) 0x3333333333333333), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fff8c) 64) 0x6ffffa46ffff9fff) 64) 0xfd866c337fd0ccff) 64) 0x89fffe7f53fffd9f) 64) 0xfff561d50fa6b83f) 64) 0xffffff3dac2f9fff) 64) 0xf0f0f0f0f0f0f0f), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1161ff) 64) 0xfffffa30d186ffff) 64) 0xc7ffffffffcc0c88) 64) 0xfffffd55fffffc95) 64) 0x8e7ffffffff59736) 64) 0x5cd973fd671cffff) 64) 0xff00ff00ff00ff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x10e387) 64) 0x1c38efffffffffff) 64) 0xc4e0e70748ffffff) 64) 0xfffffccd12871fff) 64) 0xffffffffffac70f1) 64) 0xc3c70f27ffffffff) 64) 0xffff0000ffff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x101f80) 64) 0xfc07e80fc07e920f) 64) 0xffffffffffffffff) 64) 0xfffffc453680fcb4) 64) 0x7e01f80fcffffff) 64) 0xffffffffffffffff) 64) 0xffffffff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd7ffbffd6c42) 64) 0x8a435ffe177ff817) 64) 0x56a22bbaed7e736b) 64) 0xf39fff7e721be28f) 64) 0x8a3ffedaf9836fff) 64) 0x55555555aaaaaaaa), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfc07) 64) 0xe03f07ffbffd6dff) 64) 0xbbffdffeb73fc246) 64) 0x4407e0882407e36b) 64) 0xffdfff7ffb5bffef) 64) 0xffbffed81f0001f0) 64) 0xffffffff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x17e7f) 64) 0xfbffd23f11f86dff) 64) 0xbb7e9bf4a67ffb77) 64) 0x640bf110ed7ff821) 64) 0x899fff7ffb5bffef) 64) 0xffbffe02fffb0648) 64) 0xff00ffff00ff00), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1827f) 64) 0xfbffd7ffbffd0181) 64) 0x3ffdffeb77ffb77) 64) 0x200c1198ed7ffb6b) 64) 0xffcf1c3ce059e7c7) 64) 0x9f1e7cdafffb07b8) 64) 0xffff0000ffff00)]
 def exclusions : List ℕ := []
-def kz (Z : ℕ) : ℕ := if Z < 4096 then (List.range 12).foldr (fun i x => bif Nat.testBit Z i then Nat.lor x (cutMasks.getD i 0) else x) 0 else exclusions.getD (Z-4096) 0
+def kz (Z : ℕ) : ℕ := (List.range 16).foldr (fun i x => bif Nat.testBit Z i then Nat.lor x (cutMasks.getD i 0) else x) 0
 def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.xor (kz Z) FULL)
 def fz (Z : ℕ) : ℕ := Nat.land FPM (Nat.xor (kz Z) FULL)
 def mz (Z : ℕ) : ℕ := Nat.lor (Nat.lor (lz Z) (fz Z)) (Nat.shiftLeft (lz Z) NN)
@@ -3749,8 +3750,42 @@ def row3g28 : List (ℕ × ℕ) := [(2184, 1), (2192, 1), (2305, 2), (2306, 2)]
 def row3g29 : List (ℕ × ℕ) := [(2312, 1), (2320, 1), (2561, 4), (2562, 2)]
 def row3g30 : List (ℕ × ℕ) := [(2564, 2), (2576, 2), (2688, 2), (2816, 2)]
 def row3g31 : List (ℕ × ℕ) := [(3073, 4), (3074, 2), (3076, 2), (3080, 2)]
-def row3g32 : List (ℕ × ℕ) := [(3200, 2), (3328, 2), (3584, 2)]
-def rt3 : List (ℕ × ℕ) := row3g0 ++ row3g1 ++ row3g2 ++ row3g3 ++ row3g4 ++ row3g5 ++ row3g6 ++ row3g7 ++ row3g8 ++ row3g9 ++ row3g10 ++ row3g11 ++ row3g12 ++ row3g13 ++ row3g14 ++ row3g15 ++ row3g16 ++ row3g17 ++ row3g18 ++ row3g19 ++ row3g20 ++ row3g21 ++ row3g22 ++ row3g23 ++ row3g24 ++ row3g25 ++ row3g26 ++ row3g27 ++ row3g28 ++ row3g29 ++ row3g30 ++ row3g31 ++ row3g32
+def row3g32 : List (ℕ × ℕ) := [(3200, 2), (3328, 2), (3584, 2), (4099, 2)]
+def row3g33 : List (ℕ × ℕ) := [(4101, 2), (4102, 2), (4106, 2), (4108, 2)]
+def row3g34 : List (ℕ × ℕ) := [(4113, 2), (4114, 2), (4116, 2), (4120, 2)]
+def row3g35 : List (ℕ × ℕ) := [(4162, 2), (4164, 2), (4168, 2), (4176, 2)]
+def row3g36 : List (ℕ × ℕ) := [(4225, 2), (4228, 2), (4240, 2), (4353, 2)]
+def row3g37 : List (ℕ × ℕ) := [(4354, 2), (4368, 2), (4480, 1), (4609, 4)]
+def row3g38 : List (ℕ × ℕ) := [(4610, 2), (4612, 2), (4624, 2), (4736, 2)]
+def row3g39 : List (ℕ × ℕ) := [(4864, 2), (5121, 2), (5122, 2), (5124, 2)]
+def row3g40 : List (ℕ × ℕ) := [(5248, 1), (5376, 1), (5632, 2), (8195, 2)]
+def row3g41 : List (ℕ × ℕ) := [(8197, 2), (8198, 1), (8201, 2), (8202, 1)]
+def row3g42 : List (ℕ × ℕ) := [(8204, 2), (8209, 2), (8212, 1), (8216, 1)]
+def row3g43 : List (ℕ × ℕ) := [(8260, 1), (8264, 1), (8321, 4), (8324, 2)]
+def row3g44 : List (ℕ × ℕ) := [(8328, 2), (8336, 2), (8449, 4), (8450, 2)]
+def row3g45 : List (ℕ × ℕ) := [(8456, 4), (8464, 2), (8512, 1), (8576, 2)]
+def row3g46 : List (ℕ × ℕ) := [(8705, 4), (8706, 2), (8708, 4), (8720, 2)]
+def row3g47 : List (ℕ × ℕ) := [(8768, 1), (8832, 2), (8960, 1), (9217, 4)]
+def row3g48 : List (ℕ × ℕ) := [(9218, 2), (9220, 2), (9224, 2), (9344, 2)]
+def row3g49 : List (ℕ × ℕ) := [(9472, 2), (9728, 2), (16387, 2), (16389, 2)]
+def row3g50 : List (ℕ × ℕ) := [(16390, 1), (16396, 1), (16401, 2), (16402, 1)]
+def row3g51 : List (ℕ × ℕ) := [(16404, 2), (16408, 1), (16452, 1), (16464, 1)]
+def row3g52 : List (ℕ × ℕ) := [(16513, 2), (16516, 2), (16528, 2), (16641, 2)]
+def row3g53 : List (ℕ × ℕ) := [(16642, 2), (16648, 1), (16656, 4), (16704, 1)]
+def row3g54 : List (ℕ × ℕ) := [(16768, 1), (16897, 4), (16898, 2), (16900, 2)]
+def row3g55 : List (ℕ × ℕ) := [(16912, 2), (17024, 2), (17152, 2), (17409, 2)]
+def row3g56 : List (ℕ × ℕ) := [(17410, 2), (17412, 4), (17416, 1), (17472, 1)]
+def row3g57 : List (ℕ × ℕ) := [(17536, 1), (17664, 2), (17920, 2), (32771, 1)]
+def row3g58 : List (ℕ × ℕ) := [(32773, 1), (32774, 1), (32777, 2), (32778, 2)]
+def row3g59 : List (ℕ × ℕ) := [(32780, 1), (32801, 2), (32802, 2), (32804, 4)]
+def row3g60 : List (ℕ × ℕ) := [(32808, 1), (32834, 2), (32836, 1), (32840, 2)]
+def row3g61 : List (ℕ × ℕ) := [(32864, 1), (32897, 2), (32900, 1), (32904, 2)]
+def row3g62 : List (ℕ × ℕ) := [(32928, 1), (33025, 2), (33026, 2), (33032, 4)]
+def row3g63 : List (ℕ × ℕ) := [(33056, 2), (33088, 2), (33152, 2), (33281, 1)]
+def row3g64 : List (ℕ × ℕ) := [(33282, 1), (33284, 1), (33312, 2), (34817, 4)]
+def row3g65 : List (ℕ × ℕ) := [(34818, 4), (34820, 4), (34824, 4), (34880, 2)]
+def row3g66 : List (ℕ × ℕ) := [(34944, 2), (35072, 2), (35328, 2)]
+def rt3 : List (ℕ × ℕ) := row3g0 ++ row3g1 ++ row3g2 ++ row3g3 ++ row3g4 ++ row3g5 ++ row3g6 ++ row3g7 ++ row3g8 ++ row3g9 ++ row3g10 ++ row3g11 ++ row3g12 ++ row3g13 ++ row3g14 ++ row3g15 ++ row3g16 ++ row3g17 ++ row3g18 ++ row3g19 ++ row3g20 ++ row3g21 ++ row3g22 ++ row3g23 ++ row3g24 ++ row3g25 ++ row3g26 ++ row3g27 ++ row3g28 ++ row3g29 ++ row3g30 ++ row3g31 ++ row3g32 ++ row3g33 ++ row3g34 ++ row3g35 ++ row3g36 ++ row3g37 ++ row3g38 ++ row3g39 ++ row3g40 ++ row3g41 ++ row3g42 ++ row3g43 ++ row3g44 ++ row3g45 ++ row3g46 ++ row3g47 ++ row3g48 ++ row3g49 ++ row3g50 ++ row3g51 ++ row3g52 ++ row3g53 ++ row3g54 ++ row3g55 ++ row3g56 ++ row3g57 ++ row3g58 ++ row3g59 ++ row3g60 ++ row3g61 ++ row3g62 ++ row3g63 ++ row3g64 ++ row3g65 ++ row3g66
 def row2g0 : List (ℕ × ℕ) := [(3, 2), (5, 2), (6, 5), (9, 2)]
 def row2g1 : List (ℕ × ℕ) := [(10, 3), (12, 3), (17, 3), (18, 3)]
 def row2g2 : List (ℕ × ℕ) := [(20, 3), (24, 5), (33, 5), (34, 3)]
@@ -3765,14 +3800,25 @@ def row2g10 : List (ℕ × ℕ) := [(1025, 5), (1026, 4), (1028, 5), (1032, 5)]
 def row2g11 : List (ℕ × ℕ) := [(1056, 5), (1088, 2), (1152, 3), (1280, 5)]
 def row2g12 : List (ℕ × ℕ) := [(1536, 2), (2049, 5), (2050, 6), (2052, 6)]
 def row2g13 : List (ℕ × ℕ) := [(2056, 5), (2064, 5), (2112, 3), (2176, 3)]
-def row2g14 : List (ℕ × ℕ) := [(2304, 3), (2560, 5), (3072, 5)]
-def rt2 : List (ℕ × ℕ) := row2g0 ++ row2g1 ++ row2g2 ++ row2g3 ++ row2g4 ++ row2g5 ++ row2g6 ++ row2g7 ++ row2g8 ++ row2g9 ++ row2g10 ++ row2g11 ++ row2g12 ++ row2g13 ++ row2g14
+def row2g14 : List (ℕ × ℕ) := [(2304, 3), (2560, 5), (3072, 5), (4097, 5)]
+def row2g15 : List (ℕ × ℕ) := [(4098, 6), (4100, 6), (4104, 3), (4112, 6)]
+def row2g16 : List (ℕ × ℕ) := [(4160, 3), (4224, 3), (4352, 3), (4608, 5)]
+def row2g17 : List (ℕ × ℕ) := [(5120, 3), (8193, 7), (8194, 3), (8196, 5)]
+def row2g18 : List (ℕ × ℕ) := [(8200, 5), (8208, 3), (8256, 1), (8320, 5)]
+def row2g19 : List (ℕ × ℕ) := [(8448, 5), (8704, 5), (9216, 5), (16385, 5)]
+def row2g20 : List (ℕ × ℕ) := [(16386, 3), (16388, 5), (16392, 1), (16400, 5)]
+def row2g21 : List (ℕ × ℕ) := [(16448, 1), (16512, 3), (16640, 5), (16896, 5)]
+def row2g22 : List (ℕ × ℕ) := [(17408, 5), (32769, 5), (32770, 5), (32772, 4)]
+def row2g23 : List (ℕ × ℕ) := [(32776, 5), (32800, 5), (32832, 3), (32896, 3)]
+def row2g24 : List (ℕ × ℕ) := [(33024, 5), (33280, 2), (34816, 7)]
+def rt2 : List (ℕ × ℕ) := row2g0 ++ row2g1 ++ row2g2 ++ row2g3 ++ row2g4 ++ row2g5 ++ row2g6 ++ row2g7 ++ row2g8 ++ row2g9 ++ row2g10 ++ row2g11 ++ row2g12 ++ row2g13 ++ row2g14 ++ row2g15 ++ row2g16 ++ row2g17 ++ row2g18 ++ row2g19 ++ row2g20 ++ row2g21 ++ row2g22 ++ row2g23 ++ row2g24
 def row1g0 : List (ℕ × ℕ) := [(1, 7), (2, 7), (4, 8), (8, 7)]
 def row1g1 : List (ℕ × ℕ) := [(16, 8), (32, 7), (64, 6), (128, 5)]
 def row1g2 : List (ℕ × ℕ) := [(256, 7), (512, 7), (1024, 8), (2048, 9)]
-def rt1 : List (ℕ × ℕ) := row1g0 ++ row1g1 ++ row1g2
+def row1g3 : List (ℕ × ℕ) := [(4096, 9), (8192, 8), (16384, 8), (32768, 8)]
+def rt1 : List (ℕ × ℕ) := row1g0 ++ row1g1 ++ row1g2 ++ row1g3
 def pr (T : List (ℕ × ℕ)) (Z : ℕ) : List (ℕ × ℕ) := T.filter (fun e => Nat.beq (Nat.land Z e.1) Z && !Nat.beq Z e.1)
-def rt : List (ℕ × ℕ) := (rt1 ++ rt2 ++ rt3).filter (fun e => decide (6 ≤ e.2))
+def rt : List (ℕ × ℕ) := (rt1 ++ rt2 ++ rt3).filter (fun e => decide (6 ≤ e.2) && (decide (e.1 < 4096) || e.1 % 4096 == 0))
 lemma okAll {T U : List (ℕ × ℕ)} (h : U.all (fun e => okE [] (pr T e.1) e) = true)
     (hT : ∀ e ∈ T, Imp [] e.1 e.2) : ∀ e ∈ U, Imp [] e.1 e.2 := fun e he => imp_okE
   (Or.inl rfl) (List.all_eq_true.1 h e he) (fun e' h' => hT e' (List.mem_of_mem_filter h'))
@@ -3882,8 +3928,110 @@ theorem row3g31ok : row3g31.all (fun e => okE [] (pr [] e.1) e) = true := by dec
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem row3g32ok : row3g32.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g33ok : row3g33.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g34ok : row3g34.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g35ok : row3g35.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g36ok : row3g36.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g37ok : row3g37.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g38ok : row3g38.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g39ok : row3g39.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g40ok : row3g40.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g41ok : row3g41.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g42ok : row3g42.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g43ok : row3g43.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g44ok : row3g44.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g45ok : row3g45.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g46ok : row3g46.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g47ok : row3g47.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g48ok : row3g48.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g49ok : row3g49.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g50ok : row3g50.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g51ok : row3g51.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g52ok : row3g52.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g53ok : row3g53.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g54ok : row3g54.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g55ok : row3g55.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g56ok : row3g56.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g57ok : row3g57.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g58ok : row3g58.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g59ok : row3g59.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g60ok : row3g60.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g61ok : row3g61.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g62ok : row3g62.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g63ok : row3g63.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g64ok : row3g64.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g65ok : row3g65.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row3g66ok : row3g66.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
 theorem r3 : rt3.all (fun e => okE [] (pr [] e.1) e) = true := by
-  simp only [rt3, List.all_append, Bool.and_true, row3g0ok, row3g1ok, row3g2ok, row3g3ok, row3g4ok, row3g5ok, row3g6ok, row3g7ok, row3g8ok, row3g9ok, row3g10ok, row3g11ok, row3g12ok, row3g13ok, row3g14ok, row3g15ok, row3g16ok, row3g17ok, row3g18ok, row3g19ok, row3g20ok, row3g21ok, row3g22ok, row3g23ok, row3g24ok, row3g25ok, row3g26ok, row3g27ok, row3g28ok, row3g29ok, row3g30ok, row3g31ok, row3g32ok]
+  simp only [rt3, List.all_append, Bool.and_true, row3g0ok, row3g1ok, row3g2ok, row3g3ok, row3g4ok, row3g5ok, row3g6ok, row3g7ok, row3g8ok, row3g9ok, row3g10ok, row3g11ok, row3g12ok, row3g13ok, row3g14ok, row3g15ok, row3g16ok, row3g17ok, row3g18ok, row3g19ok, row3g20ok, row3g21ok, row3g22ok, row3g23ok, row3g24ok, row3g25ok, row3g26ok, row3g27ok, row3g28ok, row3g29ok, row3g30ok, row3g31ok, row3g32ok, row3g33ok, row3g34ok, row3g35ok, row3g36ok, row3g37ok, row3g38ok, row3g39ok, row3g40ok, row3g41ok, row3g42ok, row3g43ok, row3g44ok, row3g45ok, row3g46ok, row3g47ok, row3g48ok, row3g49ok, row3g50ok, row3g51ok, row3g52ok, row3g53ok, row3g54ok, row3g55ok, row3g56ok, row3g57ok, row3g58ok, row3g59ok, row3g60ok, row3g61ok, row3g62ok, row3g63ok, row3g64ok, row3g65ok, row3g66ok]
 lemma i3 : ∀ e ∈ rt3, Imp [] e.1 e.2 := okAll (T := []) r3 (by simp)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -3930,8 +4078,38 @@ theorem row2g13ok : row2g13.all (fun e => okE [] (pr rt3 e.1) e) = true := by de
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem row2g14ok : row2g14.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g15ok : row2g15.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g16ok : row2g16.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g17ok : row2g17.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g18ok : row2g18.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g19ok : row2g19.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g20ok : row2g20.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g21ok : row2g21.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g22ok : row2g22.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g23ok : row2g23.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row2g24ok : row2g24.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
 theorem r2 : rt2.all (fun e => okE [] (pr rt3 e.1) e) = true := by
-  simp only [rt2, List.all_append, Bool.and_true, row2g0ok, row2g1ok, row2g2ok, row2g3ok, row2g4ok, row2g5ok, row2g6ok, row2g7ok, row2g8ok, row2g9ok, row2g10ok, row2g11ok, row2g12ok, row2g13ok, row2g14ok]
+  simp only [rt2, List.all_append, Bool.and_true, row2g0ok, row2g1ok, row2g2ok, row2g3ok, row2g4ok, row2g5ok, row2g6ok, row2g7ok, row2g8ok, row2g9ok, row2g10ok, row2g11ok, row2g12ok, row2g13ok, row2g14ok, row2g15ok, row2g16ok, row2g17ok, row2g18ok, row2g19ok, row2g20ok, row2g21ok, row2g22ok, row2g23ok, row2g24ok]
 lemma i2 : ∀ e ∈ rt2, Imp [] e.1 e.2 := okAll r2 i3
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -3942,8 +4120,11 @@ theorem row1g1ok : row1g1.all (fun e => okE [] (pr (rt2 ++ rt3) e.1) e) = true :
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem row1g2ok : row1g2.all (fun e => okE [] (pr (rt2 ++ rt3) e.1) e) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem row1g3ok : row1g3.all (fun e => okE [] (pr (rt2 ++ rt3) e.1) e) = true := by decide +kernel
 theorem r1 : rt1.all (fun e => okE [] (pr (rt2 ++ rt3) e.1) e) = true := by
-  simp only [rt1, List.all_append, Bool.and_true, row1g0ok, row1g1ok, row1g2ok]
+  simp only [rt1, List.all_append, Bool.and_true, row1g0ok, row1g1ok, row1g2ok, row1g3ok]
 lemma i1 : ∀ e ∈ rt1, Imp [] e.1 e.2 := okAll r1 (apI i2 i3)
 lemma ir : ∀ e ∈ rt, Imp [] e.1 e.2 := fun e he => (apI (apI i1 i2) i3) e (List.mem_of_mem_filter he)
 set_option maxRecDepth 100000 in
