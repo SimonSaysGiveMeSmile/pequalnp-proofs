@@ -1,6 +1,4 @@
 import PEqualNP.Defs
-import PEqualNP.Defs.NestedCoverCircuit
-import PEqualNP.Defs.NotBracket
 
 /- The gate simulation adapts SimonSaysGiveMeSmile, L-meta-50181 (PR #54342),
 which credits sheganinans, L-meta-49888 (PR #53702), and L-meta-42704.
@@ -253,7 +251,9 @@ theorem PEqualNP.Research.SixPrefixCatalogueObstruction : ¬ (∃ (D : PEqualNP.
   rintro ⟨D, p, q, r, hg, _, hn, hs, hw⟩
   have hf : finish D.gates inputWords p.val q.val r.val := by
     intro t
-    change (D.wires (inputWords.map (bit t))).getD p.val false = _ ∧ _
+    change (D.wires (inputWords.map (bit t))).getD p.val false = (11 : Nat).testBit t.val ∧
+      (D.wires (inputWords.map (bit t))).getD q.val false = (14 : Nat).testBit t.val ∧
+      (D.wires (inputWords.map (bit t))).getD r.val false = (18 : Nat).testBit t.val
     rw [input_rows]
     simpa only [project0 t, project1 t, project2 t] using hw (sample t)
   have h := compile D.gates p.val q.val r.val hg 6 2 hs hn inputWords roots
