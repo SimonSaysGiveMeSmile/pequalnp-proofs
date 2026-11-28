@@ -1,9 +1,9 @@
-name: Check inverter-count bounds for 49371
+name: Verify all coordinate faces for 49371
 
 on:
   push:
     branches:
-      - ci/graded49371
+      - ci/extremal49371
     paths: ['lean/PEqualNP/Outside/L_meta_49371.lean', '.github/workflows/verify-circuit49371.yml']
 
 concurrency:
@@ -50,11 +50,22 @@ jobs:
 
       - name: Check the circuit comparison by inverter count
         env:
-          LEAN_NUM_THREADS: "2"
+          LEAN_NUM_THREADS: "3"
         working-directory: lean
         run: |
           set -o pipefail
-          if /usr/bin/time -v lake build PEqualNP.Outside.L_meta_49371 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+          (
+            start=$(date +%s)
+            while sleep 80; do
+              elapsed=$(( $(date +%s) - start ))
+              memory=$(awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo)
+              peak=$(ps -eo rss= | awk '{if ($1>m)m=$1} END {print int(m/1024)}')
+              printf '::notice title=Lean compiler resources::Elapsed %ss. Host has %s MiB available. Largest process uses %s MiB.\n' "$elapsed" "$memory" "$peak"
+            done
+          ) &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+          if /usr/bin/time -v lake build +PEqualNP.Outside.L_meta_49371 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
           fi
           python3 - <<'PYERROR'
