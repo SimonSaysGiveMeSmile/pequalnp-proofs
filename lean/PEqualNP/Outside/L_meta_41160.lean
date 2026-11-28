@@ -1752,13 +1752,159 @@ def keyWord (v : Sig) :=
   ((n*n % 2305843009213693951)*(n+7)+971*n) % 2305843009213693951
 def keySet (xs : List Sig) := xs.foldl (fun n w => n+keyWord w) 0
 
-def closeChild (u : Bool) (pools : Nat → List BoundPool) (links : Nat → List (List Sig)) (k : Nat)
+theorem contract_two_cost {R S : Type} {u} {goal pivot : Wire R} {s ws}
+    (run : Run u goal s ws) (rows : Bool → S → R)
+    (value : ∀ b, restrictRows (rows b) pivot = (fun _ => b))
+    (nonconstant : ∀ b, ¬Constant (restrictRows (rows b) goal))
+    (occurs : pivot ∈ ws)
+    (roots : Bool → List (Wire S)) {charges : Bool → Nat} (banks : Bool → List (Wire S))
+    (reached : ∀ b, Reach u (roots b) (charges b) (banks b))
+    (supplied : ∀ b, supply u (banks b) (ws.map (restrictRows (rows b)))) :
+    ∃ b q next, Reach u (roots b) q next ∧
+      Available u next (restrictRows (rows b) goal) ∧ q+2 ≤ charges b+s := by
+  induction run using Run.ind generalizing charges banks with
+  | stop =>
+    have e : pivot = goal := List.mem_singleton.mp occurs
+    exact False.elim (nonconstant false ⟨false, e ▸ value false⟩)
+  | perm permutation _ ih =>
+    apply ih (permutation.mem_iff.mpr occurs) banks reached
+    intro b a ha
+    exact supplied b a ((permutation.map _).mem_iff.mp ha)
+  | @two steps a b rest op hd ka kb tail ih =>
+    let next := comb op a b :: kept ka a (kept kb b rest)
+    have pairA (t : Bool) : Available u (banks t) (restrictRows (rows t) a) :=
+      supplied t _ (List.mem_map_of_mem (by simp))
+    have pairB (t : Bool) : Available u (banks t) (restrictRows (rows t) b) :=
+      supplied t _ (List.mem_map_of_mem (by simp))
+    have held (t : Bool) {pool} (stable : ∀ w, Available u (banks t) w → Available u pool w)
+        (head : Available u pool (restrictRows (rows t) (comb op a b))) :
+        supply u pool (next.map (restrictRows (rows t))) := by
+      intro w hw
+      obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hw
+      rcases List.mem_cons.mp hv with rfl | keep
+      · exact head
+      · apply stable
+        apply supplied
+        apply List.mem_map_of_mem
+        rcases mem_kept keep with rfl | keep
+        · simp
+        · rcases mem_kept keep with rfl | keep
+          · simp
+          · simp [keep]
+    by_cases used : pivot = a ∨ pivot = b
+    · have choose : ∃ t, Constant (restrictRows (rows t) (comb op a b)) := by
+        rcases used with eq | eq
+        · subst a
+          obtain ⟨t, hc⟩ := canalize_left hd (fun t => restrictRows (rows t) b)
+          refine ⟨t, ?_⟩
+          rw [restrict_comb, value]
+          exact hc
+        · subst b
+          obtain ⟨t, hc⟩ := canalize_right hd (fun t => restrictRows (rows t) a)
+          refine ⟨t, ?_⟩
+          rw [restrict_comb, value]
+          exact hc
+      obtain ⟨t, hc⟩ := choose
+      have sp := held t (fun _ h => h) (Or.inr (Or.inl hc))
+      obtain ⟨q, out, reach, found, smaller⟩ :=
+        contraction (nonconstant t) (restrict_run (rows t) tail) (roots t) (reached t) sp
+      have one : 1 ≤ mass (next.map (restrictRows (rows t))) := by
+        classical
+        simp [next, mass_cons, cost, hc]
+      dsimp only [next] at one
+      exact ⟨t, q, out, reach, found, by omega⟩
+    · have inRest : pivot ∈ rest := by simpa [List.mem_cons, not_or.mp used] using occurs
+      have inNext : pivot ∈ next := by cases ka <;> cases kb <;> simp [next, kept, inRest]
+      have all (t : Bool) : ∃ pool, Reach u (roots t) (charges t+1) pool ∧
+          supply u pool (next.map (restrictRows (rows t))) := by
+        obtain ⟨binOp, x, y, eq, hx, hy, _, _⟩ := comb_prime hd (pairA t) (pairB t)
+        have new := Reach.two binOp (reached t) hx hy
+        refine ⟨_, new, held t (fun _ h => available_cons _ h) ?_⟩
+        rw [restrict_comb, eq]
+        exact Or.inl (by simp)
+      choose pools reach sp using all
+      obtain ⟨t, q, out, rch, found, smaller⟩ := ih inNext (charges := fun t => charges t + 1) pools reach sp
+      exact ⟨t, q, out, rch, found, by omega⟩
+
+def dualPoolCut (c0 c1 : BoundPool) (cap : Nat) (ws : List Sig) : Bool :=
+  decide (cap + c0.paid < c0.bound + 2) &&
+  (decide (cap + c1.paid < c1.bound + 2) &&
+  (ws.all (availableB true c0.domain c0.wires) &&
+  (ws.all (availableB true c1.domain c1.wires) &&
+  ws.any (fun pivot => masked c0.domain pivot == zero && masked c1.domain pivot == c1.domain))))
+
+theorem dualPoolCut_sound {raw T c0 c1 cap ws}
+    (valid0 : ValidPool true raw T c0) (valid1 : ValidPool true raw T c1)
+    (nd : ws.Nodup) (test : dualPoolCut c0 c1 cap ws = true) :
+    Impossible true T cap ws.toFinset := by
+  intro steps hcap run
+  simp only [dualPoolCut, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+    List.any_eq_true, beq_iff_eq] at test
+  obtain ⟨small0, small1, all0, all1, pivot, hpivot, zeroed, oned⟩ := test
+  obtain ⟨f0, roots0, bank0, dom0, nc0, low0, paid0, avail0, _⟩ := valid0
+  obtain ⟨f1, roots1, bank1, dom1, nc1, low1, paid1, avail1, _⟩ := valid1
+  let rows : Bool → Row → Row := fun b => if b then f1 else f0
+  let roots : Bool → List (Wire Row) := fun b => if b then roots1.map observe else roots0.map observe
+  let banks : Bool → List (Wire Row) := fun b => if b then bank1 else bank0
+  let charges : Bool → Nat := fun b => if b then c1.paid else c0.paid
+  have nonconstant (b : Bool) : ¬Constant (restrictRows (rows b) (observe T)) := by
+    cases b
+    · exact nc0
+    · exact nc1
+  have value (b : Bool) : restrictRows (rows b) (observe pivot) = (fun _ => b) := by
+    cases b
+    · exact masked_zero dom0 zeroed
+    · exact masked_one dom1 oned
+  have reached (b : Bool) : Reach true (roots b) (charges b) (banks b) := by
+    cases b
+    · exact paid0
+    · exact paid1
+  have supplied (b : Bool) : supply true (banks b) ((ws.map observe).map (restrictRows (rows b))) := by
+    intro a ha
+    obtain ⟨w, hw, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hw
+    cases b
+    · exact availableB_sound dom0 avail0 (all0 v hv)
+    · exact availableB_sound dom1 avail1 (all1 v hv)
+  have occurs : observe pivot ∈ ws.map observe := List.mem_map_of_mem hpivot
+  obtain ⟨b, q, next, reach, hit, weighted⟩ :=
+    contract_two_cost (list_run run ws nd rfl) rows value nonconstant occurs roots (charges := charges) banks reached supplied
+  cases b
+  · have enough := low0 q next reach hit
+    change q + 2 ≤ c0.paid + steps at weighted
+    omega
+  · have enough := low1 q next reach hit
+    change q + 2 ≤ c1.paid + steps at weighted
+    omega
+
+abbrev CutData := BoundPool × Option BoundPool
+def ValidCut (u : Bool) (raw : List Sig) (T : Sig) (c : CutData) :=
+  ValidPool u raw T c.1 ∧ ∀ b, c.2 = some b → u = true ∧ ValidPool true raw T b
+
+def cutTest (u : Bool) (c : CutData) (k : Nat) (rest : List Sig) (op : Choice) :=
+  match c.2 with
+  | none => scalarPoolCut u c.1 k rest op
+  | some b => dualPoolCut c.1 b k (choiceVal op :: rest)
+
+theorem cutTest_sound {u raw T c k rest op} (v : ValidCut u raw T c)
+    (nd : (choiceVal op :: rest).Nodup) (check : cutTest u c k rest op = true) :
+    Impossible u T k (choiceVal op :: rest).toFinset := by
+  cases h : c.2 with
+  | none =>
+    simp only [cutTest,h] at check
+    exact scalarPoolCut_sound v.1 nd check
+  | some b =>
+    obtain ⟨rfl,hb⟩ := v.2 b h
+    simp only [cutTest,h] at check
+    exact dualPoolCut_sound v.1 hb nd check
+
+def closeChild (u : Bool) (pools : Nat → List CutData) (links : Nat → List (List Sig)) (k : Nat)
     (rest : List Sig) (op : Choice) :=
   let ws := choiceVal op::rest
-  (links (keySet ws)).any (sameWords ws) || (pools (keySet ws)).any (fun p => scalarPoolCut u p k rest op)
+  (links (keySet ws)).any (sameWords ws) || (pools (keySet ws)).any (fun p => cutTest u p k rest op)
 
 theorem closeChild_sound {u raw T pools links k rest op}
-    (pValid : ∀ tag p, p ∈ pools tag → ValidPool u raw T p)
+    (pValid : ∀ tag p, p ∈ pools tag → ValidCut u raw T p)
     (lValid : ∀ tag xs, xs ∈ links tag → Impossible u T k (List.toFinset xs))
     (nd : (choiceVal op :: rest).Nodup)
     (h : closeChild u pools links k rest op = true) :
@@ -1767,7 +1913,7 @@ theorem closeChild_sound {u raw T pools links k rest op}
   rcases h with ⟨xs,hx,ok⟩ | ⟨p,hp,ok⟩
   · rw [sameWords_sound ok]
     exact lValid _ _ hx
-  · exact scalarPoolCut_sound (pValid _ _ hp) nd ok
+  · exact cutTest_sound (pValid _ _ hp) nd ok
 
 abbrev CovPair := Cov × Bool
 def preCov (u : Bool) (ws : List Decor) : CovPair := (coverage (!u) ws,u)
@@ -1788,7 +1934,7 @@ theorem len_keep (ws : List Decor) (a b : Decor) (ka kb : Bool) (ha : a ∈ ws) 
 
 def movedChoice (op : Nat) (a b : Decor) : Choice := (op,a.1,b.1)
 
-abbrev NodeContext := Nat × Nat × List Decor × CovPair × (Nat → List BoundPool) × (Nat → List (List Sig))
+abbrev NodeContext := Nat × Nat × List Decor × CovPair × (Nat → List CutData) × (Nat → List (List Sig))
 def evalMove (c : NodeContext) (op : Nat) (a b z : Decor) (ka kb : Bool) :=
   let (cap,n,ws,cov,pools,links) := c
   let len := 1+(n - (if ka then 0 else 1) - (if kb then 0 else 1))
@@ -1806,7 +1952,7 @@ theorem evalMove_sound {u raw T r s ws pools links cap a b op ka kb}
     (pairs : properPairs T r s) (faith : ∀ w ∈ ws, faithful r s w)
     (nd : (ws.map Prod.fst).Nodup) (ha : a ∈ ws) (hb : b ∈ ws)
     (ne : a≠b) (hcap : 0<cap)
-    (pv : ∀ tag p, p ∈ pools tag → ValidPool u raw T p)
+    (pv : ∀ tag p, p ∈ pools tag → ValidCut u raw T p)
     (lv : ∀ tag xs, xs ∈ links tag → Impossible u T (cap-1) (List.toFinset xs))
     (pro : proper (dbin op a b).1) (fresh : (dbin op a b).1 ∉ ws.map Prod.fst)
     (test : evalMove (cap,ws.length,ws,preCov u ws,pools,links) op a b (dbin op a b) ka kb = true) :
@@ -1940,7 +2086,7 @@ theorem childTwo_swap {u} (v : List Sig) (nd : v.Nodup) (a b : Sig) (d : Nat) (h
 theorem node_sound {u raw T r s ws pools links cap}
     (pairs : properPairs T r s) (faith : ∀ w ∈ ws, faithful r s w)
     (nd : (ws.map Prod.fst).Nodup) (out : T ∉ ws.map Prod.fst)
-    (pv : ∀ tag p, p ∈ pools tag → ValidPool u raw T p)
+    (pv : ∀ tag p, p ∈ pools tag → ValidCut u raw T p)
     (lv : ∀ tag xs, xs ∈ links tag → Impossible u T (cap-1) (List.toFinset xs))
     (checks : testAll (cap,ws.length,ws,preCov u ws,pools,links) ws = true) :
     Impossible u T cap (ws.map Prod.fst).toFinset := by
@@ -1970,6 +2116,60 @@ theorem node_sound {u raw T r s ws pools links cap}
     exact one b a (flipOp d) hbW haW (Ne.symm ne) kb ka (bin_flip hd a.1 b.1 ▸ pro)
       (bin_flip hd a.1 b.1 ▸ fresh) (hh _ (flip_flip hd).1)
 
+theorem agree_inputs (r s : Row) (h : ∀ a ∈ inputs, bit r a = bit s a) : r=s := by
+  apply Fin.ext
+  apply Nat.eq_of_testBit_eq
+  intro j
+  by_cases hj : j<6
+  · let i : Fin 6 := ⟨j,hj⟩
+    have hm : inputs.getD i.val zero ∈ inputs := by
+      rw [← input_list]
+      exact List.mem_ofFn.mpr ⟨i,rfl⟩
+    exact (input_coords i r).symm.trans ((h _ hm).trans (input_coords i s))
+  · have le : 64 ≤ 2^j := by
+      change 2^6 ≤ 2^j
+      exact Nat.pow_le_pow_right (by decide) (by omega)
+    exact (Nat.testBit_eq_false_of_lt (lt_of_lt_of_le r.isLt le)).trans
+      (Nat.testBit_eq_false_of_lt (lt_of_lt_of_le s.isLt le)).symm
+
+def composedOK (p q : List Move) := inputs.all (fun a => movedWord p (movedWord q a) == a)
+theorem composed_id {p q} (h : composedOK p q = true) (r : Row) :
+    movedRow q (movedRow p r) = r := by
+  apply agree_inputs
+  intro a ha
+  rw [←bit_moved,←bit_moved]
+  have eq := beq_iff_eq.mp (List.all_eq_true.mp h a ha)
+  rw [eq]
+
+def autoOK (T : Sig) (p : List Move) :=
+  (movedWord p T == T) && composedOK p p.reverse && composedOK p.reverse p
+theorem rotate_excluded {u T n} {ws : List Sig} (hi : Impossible u T n ws.toFinset)
+    (p : List Move) (ok : autoOK T p = true) : Impossible u T n (ws.map (movedWord p.reverse)).toFinset := by
+  simp only [autoOK,Bool.and_eq_true,beq_iff_eq] at ok
+  have onto : Function.Surjective (movedRow p) := fun r => ⟨movedRow p.reverse r,composed_id ok.2 r⟩
+  intro k hk h
+  have run := live_rename h (movedRow p) onto
+  have goal : rename (movedRow p) T = T := (moved_eq_rename p T).symm.trans ok.1.1
+  have inv (x : Sig) : rename (movedRow p) (movedWord p.reverse x) = x := by
+    apply BitVec.eq_of_getLsbD_eq
+    intro j hj
+    change bit ⟨j,hj⟩ _ = bit ⟨j,hj⟩ _
+    rw [bit_rename,bit_moved,composed_id ok.1.2]
+  have back : (ws.map (movedWord p.reverse)).toFinset.image (rename (movedRow p)) = ws.toFinset := by
+    ext a
+    simp only [Finset.mem_image,List.mem_toFinset,List.mem_map]
+    constructor
+    · rintro ⟨v,⟨w,hw,rfl⟩,rfl⟩
+      simpa only [inv] using hw
+    · intro ha
+      exact ⟨_,⟨a,ha,rfl⟩,inv a⟩
+  rw [goal,back] at run
+  exact hi k hk run
+
+theorem reflectState {u T k} (ws : List Sig) (p : List Move)
+    (ok : autoOK T p = true) (low : Impossible u T k ws.toFinset) :
+    Impossible u T k (ws.map (movedWord p.reverse)).toFinset := rotate_excluded low p ok
+
 abbrev Observed (p q : Fin 128 → Row) := {v : Decor // faithful p q v}
 
 def inputObserved (m : Nat) (p q : Nat → Bits) (i : Nat) :
@@ -1986,8 +2186,17 @@ def checkedPool {raw T dom n} (slice : Slice true raw T dom n)
     (cs : List Choice) (c : BoundPool) (ok : materialize true raw cs dom n = some c) : Pool raw T :=
   ⟨c, materialize_sound slice ok⟩
 
+abbrev ChosenPool (raw : List Sig) (T : Sig) := {c : CutData // ValidCut true raw T c}
+def usePool {raw T} (p : Pool raw T) : ChosenPool raw T :=
+  ⟨(p.val,none),p.property,by simp⟩
+def joinPools {raw T} (p q : Pool raw T) : ChosenPool raw T :=
+  ⟨(p.val,some q.val),p.property,by
+    intro b hb
+    change some q.val = some b at hb
+    cases Option.some.inj hb
+    exact ⟨rfl,q.property⟩⟩
 def stateCheck {p q T raw} (k : Nat) (ws : List (Observed p q))
-    (route : Nat → List (Pool raw T) × List (Closed T (k-1))) : Bool :=
+    (route : Nat → List (ChosenPool raw T) × List (Closed T (k-1))) : Bool :=
   let items := ws.map Subtype.val
   let vs := items.map Prod.fst
   decide vs.Nodup && !vs.contains T &&
@@ -1995,7 +2204,7 @@ def stateCheck {p q T raw} (k : Nat) (ws : List (Observed p q))
       fun h => (route h).2.map Subtype.val) items
 
 def closeState {T raw p q} (pairs : properPairs T p q) (k : Nat) (ws : List (Observed p q))
-    (route : Nat → List (Pool raw T) × List (Closed T (k-1)))
+    (route : Nat → List (ChosenPool raw T) × List (Closed T (k-1)))
     (ok : stateCheck k ws route = true) : Closed T k := by
   let items := ws.map Subtype.val
   refine ⟨items.map Prod.fst, ?_⟩
