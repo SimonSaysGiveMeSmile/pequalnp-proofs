@@ -1,0 +1,79 @@
+name: Check signed circuit bounds with pairwise wire conflicts
+
+on:
+  push:
+    branches:
+      - ci/signed-clash-speed
+    paths: ['lean/PEqualNP/Outside/L_meta_*.lean', '.github/workflows/verify-signed-clashes.yml', '.github/signed-clash-terms.json']
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    name: Check L-meta-${{ matrix.unit }}
+    strategy:
+      fail-fast: false
+      matrix:
+        unit: [49371, 49199, 48737]
+    timeout-minutes: 45
+    steps:
+      - name: Fetch the fork commit
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install the repository's pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+
+
+      - name: Fetch the pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Build the pinned project checker
+        working-directory: lean
+        run: lake build checklemma PEqualNP.Defs
+
+      - name: Check the proof format and the posted statement
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: |
+          python3 - <<'CHECK'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          n=os.environ['UNIT']
+          base=Path.cwd()
+          lean=base/'lean'
+          tmp=Path(os.environ['RUNNER_TEMP'])
+          unit='L-meta-'+n
+          module='PEqualNP.Outside.L_meta_'+n
+          source='PEqualNP/Outside/L_meta_'+n+'.lean'
+          modout='.lake/build/lib/lean/'+source[:-5]+'.olean'
+          goal=tmp/'statement.txt'
+          goal.write_text(json.loads((base/'.github/signed-clash-terms.json').read_text())[unit]+'\n')
+          allow=tmp/'imports.json'
+          allow.write_text(json.dumps(['PEqualNP.Defs']))
+          (lean/modout).parent.mkdir(exist_ok=True,parents=True)
+          commands=[
+              (['node','.github/scripts/outside-guard.mjs','imports','lean/'+source,str(allow),'lean/'+source,'check'],base),
+              (['/usr/bin/time','-v','lake','env','lean','-j1','-o',modout,source],lean),
+              (['lake','env','.lake/build/bin/checklemma',module,str(goal),'check'],lean)
+          ]
+          for args,cwd in commands:
+              proc=subprocess.run(args,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+              print(proc.stdout[-8500:],flush=True)
+              if proc.returncode:
+                  diagnostic=proc.stdout[-3000:].replace('%','%25').replace('\n','%0A')
+                  print('::error title='+unit+'::'+diagnostic,flush=True)
+                  sys.exit(proc.returncode)
+          CHECK
