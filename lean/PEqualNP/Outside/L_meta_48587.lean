@@ -1,5 +1,5 @@
 import PEqualNP.Defs
-/- The finite circuit model and the subsidiary restriction bounds are adapted from 2undvierzig in L-meta-38871, L-meta-39059, L-meta-46842. -/
+/- The finite gate model and restriction certificates are adapted from 2undvierzig in L-meta-46842. The circuit adapts Jonathan M. Zigler’s L-meta-46818. -/
 
 namespace PEqualNP.Outside.L_meta_48587.Model
 open PEqualNP.CircuitLowerBounds
@@ -2180,11 +2180,20 @@ def combineObserved {p q} (d : Nat) (a b : Observed p q) : Observed p q :=
   ⟨dbin d a.val b.val, faithful_bin d a.property b.property⟩
 
 abbrev Closed (T : Sig) (k : Nat) := { ws : List Sig // Impossible true T k ws.toFinset }
+def rotateClosed {T k} (c : Closed T k) (p : List Move)
+    (ok : autoOK T p = true) : Closed T k :=
+  ⟨c.val.map (movedWord p.reverse), rotate_excluded c.property p ok⟩
+
 abbrev Pool (raw : List Sig) (T : Sig) := { c : BoundPool // ValidPool true raw T c }
 
 def checkedPool {raw T dom n} (slice : Slice true raw T dom n)
     (cs : List Choice) (c : BoundPool) (ok : materialize true raw cs dom n = some c) : Pool raw T :=
   ⟨c, materialize_sound slice ok⟩
+
+def prefixPool {raw T d n} (slice : Slice true raw T d n) (cs : List Choice)
+    (ok : makePool true d raw cs = some (cs.reverse.map choiceVal ++ raw)) : Pool raw T :=
+  checkedPool slice cs (d,n,cs.length,cs.reverse.map choiceVal ++ raw)
+    (by simp only [materialize,ok,Option.map_some,Option.some.injEq])
 
 abbrev ChosenPool (raw : List Sig) (T : Sig) := {c : CutData // ValidCut true raw T c}
 def usePool {raw T} (p : Pool raw T) : ChosenPool raw T :=
