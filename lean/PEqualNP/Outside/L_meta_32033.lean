@@ -1760,6 +1760,7 @@ private theorem eval_collision {K : Type*} [Field K] [Fintype K] [DecidableEq K]
   rw [Finset.sum_ite]
   simp only [Finset.sum_const, Nat.nsmul_eq_mul, kerCard, compl]
 
+/- The fiber Cauchy–Schwarz calculation follows Kevinxiehk in L-meta-32028 (PR 43451). -/
 private theorem collision_cs {ι K : Type*} [DecidableEq ι] [DecidableEq K]
     (D : Finset ι) (f : ι → K) :
     D.card^2 ≤ (D.image f).card * ∑ v ∈ D ×ˢ D, if f v.1 = f v.2 then 1 else 0 := by
@@ -1906,7 +1907,7 @@ private theorem rect_mask {n m n' m' g : ℕ} (R : Fin n' → Finset (Fin n)) (S
       exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
     _ = _ := Finset.sum_comm
 
-private def bankVec {K : Type} [Field K] [Algebra (ZMod 2) K] {k : ℕ}
+private noncomputable def bankVec {K : Type} [Field K] [Algebra (ZMod 2) K] {k : ℕ}
     (basis : Module.Basis (Fin k) (ZMod 2) K) (d : ℕ) : Fin (d*k+1) → Fin d → K :=
   Fin.cases 0 (fun idx j => if j = (finProdFinEquiv.symm idx : Fin d × Fin k).1
     then basis (finProdFinEquiv.symm idx : Fin d × Fin k).2 else 0)
@@ -1920,7 +1921,7 @@ private theorem bank_rep {K : Type} [Field K] [Algebra (ZMod 2) K] {k d : ℕ}
   let R0 := S.map (Fin.succEmb (d*k))
   have rep (j : Fin d) : ∑ i ∈ R0, bankVec basis d i j = w j := by
     rw [Finset.sum_map]
-    simp only [bankVec, Fin.succEmb_apply, Fin.cases_succ, S, Finset.sum_filter]
+    simp only [S, Finset.sum_filter]
     let F := fun p : Fin d × Fin k => if j = p.1 then basis.repr (w p.1) p.2 • basis p.2 else 0
     calc
       _ = ∑ i : Fin (d*k), F (e i) := by
