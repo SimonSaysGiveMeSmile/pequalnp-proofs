@@ -40,7 +40,13 @@ jobs:
         run: |
           set -o pipefail
           lake build PEqualNP.Defs
-          if ! lake env lean -j1 --profile -Dprofiler.threshold=1000 PEqualNP/Research/FourInputBinary.lean 2>&1 | tee "$RUNNER_TEMP/four-input.log"; then
+          python3 - <<'SOUND'
+          import os
+          from pathlib import Path
+          text=Path('PEqualNP/Research/FourInputBinary.lean').read_text().split('-- Evaluate the remaining two gate choices',1)[0]
+          (Path(os.environ['RUNNER_TEMP'])/'FourInputSoundness.lean').write_text(text+'\nend FourInputs\nend InversionFree\nend PEqualNP.Research.FourInputBinary\n')
+          SOUND
+          if ! { lake env lean -j1 "$RUNNER_TEMP/FourInputSoundness.lean" && lake env lean -j1 --profile -Dprofiler.threshold=1000 PEqualNP/Research/FourInputBinary.lean; } 2>&1 | tee "$RUNNER_TEMP/four-input.log"; then
             python3 - <<'PYERROR'
           import os
           from pathlib import Path

@@ -11,6 +11,9 @@ inductive Steps (m T : ℕ) : ℕ → ℕ → Set ℕ → Prop
   | un {q u S a} : a ∈ S → Steps m T q u (insert (a ^^^ m) S) → Steps m T (q+1) (u+1) S
   | bi {q u S d a b} : a ∈ S → b ∈ S → Steps m T q u (insert (op d a b) S) → Steps m T (q+1) u S
 
+lemma Steps.signCount {m T q u S} (h : Steps m T q u S) : u ≤ q := by
+  induction h <;> omega
+
 namespace InversionFree
 def bitsAt : List ℕ → ℕ → ℕ
   | [], _ => 0
@@ -210,19 +213,28 @@ lemma safeShort {m T : ℕ} {bad : ℕ → Bool} (ht : bad T = true) :
     simp only [shortScan, safeAbsent hw ht, Bool.false_or, List.any_eq_false]
     intro y hy
     have hh := Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy)
+    intro hit
+    obtain ⟨fresh, found⟩ := Bool.and_eq_true_iff.mp hit
     rcases hh with old | rest
-    · simp [old]
-    · simp [safeShort ht (k+1) _ rest]
+    · simp [old] at fresh
+    · rw [safeShort ht (k+1) _ rest] at found
+      contradiction
+
+lemma cutSafe {m k : ℕ} {bad : ℕ → Bool} {S cover : List ℕ}
+    (hw : (S.all fun w => !(bad w)) = true)
+    (hc : (cleanOptions m S).all (fun y => S.contains y || cover.contains y) = true)
+    (child : ∀ y ∈ cover, safeScan m bad (k+1) (y :: (y ^^^ m) :: S) = true) :
+    safeScan m bad (k+2) S = true := by
+  refine Bool.and_eq_true_iff.mpr ⟨hw,List.all_eq_true.2 (fun y hy => ?_)⟩
+  rcases Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy) with old | new
+  · exact Bool.or_eq_true_iff.mpr (Or.inl old)
+  · exact Bool.or_eq_true_iff.mpr (Or.inr (child _ (List.contains_iff_mem.1 new)))
 
 def fourBank : List ℕ := [0, 65535, 43690, 21845, 52428, 13107, 61680, 3855, 65280, 255]
 def normBank : List ℕ := 15 :: (15 ^^^ 65535) :: fourBank
 def normData : List (ℕ × List ℕ) := [(15,[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]), (51,[0, 1, 4, 5, 2, 3, 6, 7, 8, 9, 12, 13, 10, 11, 14, 15]), (85,[0, 2, 4, 6, 1, 3, 5, 7, 8, 10, 12, 14, 9, 11, 13, 15]), (170,[1, 3, 5, 7, 0, 2, 4, 6, 9, 11, 13, 15, 8, 10, 12, 14]), (204,[2, 3, 6, 7, 0, 1, 4, 5, 10, 11, 14, 15, 8, 9, 12, 13]), (240,[4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11]), (771,[0, 1, 8, 9, 2, 3, 10, 11, 4, 5, 12, 13, 6, 7, 14, 15]), (1285,[0, 2, 8, 10, 1, 3, 9, 11, 4, 6, 12, 14, 5, 7, 13, 15]), (2570,[1, 3, 9, 11, 0, 2, 8, 10, 5, 7, 13, 15, 4, 6, 12, 14]), (3084,[2, 3, 10, 11, 0, 1, 8, 9, 6, 7, 14, 15, 4, 5, 12, 13]), (3840,[8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7]), (4095,[12, 13, 14, 15, 8, 9, 10, 11, 4, 5, 6, 7, 0, 1, 2, 3]), (4369,[0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15]), (8738,[1, 5, 9, 13, 0, 4, 8, 12, 3, 7, 11, 15, 2, 6, 10, 14]), (12336,[4, 5, 12, 13, 6, 7, 14, 15, 0, 1, 8, 9, 2, 3, 10, 11]), (13056,[8, 9, 12, 13, 10, 11, 14, 15, 0, 1, 4, 5, 2, 3, 6, 7]), (13311,[10, 11, 14, 15, 8, 9, 12, 13, 2, 3, 6, 7, 0, 1, 4, 5]), (16191,[6, 7, 14, 15, 4, 5, 12, 13, 2, 3, 10, 11, 0, 1, 8, 9]), (17476,[2, 6, 10, 14, 3, 7, 11, 15, 0, 4, 8, 12, 1, 5, 9, 13]), (20560,[4, 6, 12, 14, 5, 7, 13, 15, 0, 2, 8, 10, 1, 3, 9, 11]), (21760,[8, 10, 12, 14, 9, 11, 13, 15, 0, 2, 4, 6, 1, 3, 5, 7]), (22015,[9, 11, 13, 15, 8, 10, 12, 14, 1, 3, 5, 7, 0, 2, 4, 6]), (24415,[5, 7, 13, 15, 4, 6, 12, 14, 1, 3, 9, 11, 0, 2, 8, 10]), (30583,[3, 7, 11, 15, 2, 6, 10, 14, 1, 5, 9, 13, 0, 4, 8, 12])]
 def forbiddenBlocks : Array ℕ := #[0x20000000000000000000000800000, 0x800000000000008000000000000000808a00000000000088a0808088880000, 0x80000000000000, 0x80000000000000000080000000000000, 0x0, 0x0, 0x0, 0x800000000000000080000000000000000000000000000000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x88e000000000000000a000000000000808e0000000800000082000000800000, 0x800000000000000000000000000000800a00000008000000a0000000800000, 0x0, 0x80000000000000800000000000000080880000000000008080000000000002, 0x0, 0x0, 0x0, 0x8080000000000000800000000000000080800000000000000000000000030003, 0x0, 0x0, 0x0, 0x2, 0x0, 0x0, 0x0, 0x2, 0x80000000000000000000000000000, 0x0, 0x0, 0x80000000000000000080000000000000, 0x0, 0x0, 0x0, 0x80000000000000000000000000000002, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x2, 0x80000000000000000000000000000000080000000000000000000000000000, 0x888000000000000000000000000000080880000000000000080000000010000, 0x80000000000000000000000000000000080000000000000000000000000000, 0x0, 0x0, 0x80800000000000000000000000020002, 0x0, 0x800000000000000000020008000b000e, 0x0, 0x0, 0x0, 0x2, 0x0, 0x0, 0x0, 0x80002, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x80000000000000000000000000000000800000000000000000000000030000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x880000000000000000000000000000000000000000000000000000000000000, 0x8880000000000000000000000000000080800000000000000000000000030003, 0x80000000000000000000000000000000000000000000000000000000010000, 0x800000000000000000000000000000000000000000000000070001000b0002, 0x0, 0x0, 0x0, 0x20000000800000022000000890002, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x200000000000000a20088008b008a, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x10000, 0x0, 0x10000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x880082, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x10000, 0x10000, 0x2000000010000, 0x0, 0x0, 0x0, 0xf00000008000000070000008b0002, 0x0, 0x0, 0x0, 0x30000000000000002000000010000, 0x0, 0x0, 0x0, 0x20000000000000000000000800000]
 def forbidden (x : ℕ) : Bool := (forbiddenBlocks.getD (x/256) 0).testBit (x%256)
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem canonicalBranch : safeScan 65535 forbidden 3 normBank = true := by decide +kernel
-
 def normalizes (p : ℕ × List ℕ) : Bool :=
   (bitsAt p.2 65535 == 65535) &&
   fourBank.all (fun w => normBank.contains (bitsAt p.2 w)) &&
@@ -257,7 +269,7 @@ lemma projectSteps {m T q u A} (h : Steps m T q u A) (rows : List ℕ) :
     refine .bi (d := d) ⟨a,ha,rfl⟩ ⟨b,hb,rfl⟩ ?_
     simpa only [Set.image_insert_eq,bitsAt_op] using ih
 
-lemma noFourSteps {T q u A} (st : Steps 65535 T q u A) (ht : targetOK T = true) :
+lemma noFourSteps (branch : safeScan 65535 forbidden 3 normBank = true) {T q u A} (st : Steps 65535 T q u A) (ht : targetOK T = true) :
     (∀ w ∈ A, w ∈ fourBank) → q ≤ 4+u → False := by
   induction st with
   | done hit =>
@@ -309,8 +321,9 @@ lemma noFourSteps {T q u A} (st : Steps 65535 T q u A) (ht : targetOK T = true) 
         · exact hraw _ (cover v hv)
       have reach := Steps.projectShort follow p.2 normBank 3 hcl hcover (by omega)
       have badT := List.all_eq_true.1 (Bool.and_eq_true_iff.mp ht).2 p hp
-      have excluded := safeShort badT 3 normBank canonicalBranch
-      rw [hmask,excluded] at reach
+      have excluded := safeShort badT 3 normBank branch
+      rw [hmask] at reach
+      rw [excluded] at reach
       contradiction
 
 def hardFunctions : List ℕ := [23, 279, 283, 287, 303, 319, 383, 447, 895, 1919, 1983, 6015, 6079, 6143]
@@ -318,10 +331,174 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem hardOK : hardFunctions.all targetOK = true := by decide +kernel
 
+-- Evaluate the remaining two gate choices independently for each second wire.
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second0 : safeScan 65535 forbidden 2 (3 :: (3 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second1 : safeScan 65535 forbidden 2 (5 :: (5 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second2 : safeScan 65535 forbidden 2 (10 :: (10 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second3 : safeScan 65535 forbidden 2 (12 :: (12 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second4 : safeScan 65535 forbidden 2 (51 :: (51 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second5 : safeScan 65535 forbidden 2 (85 :: (85 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second6 : safeScan 65535 forbidden 2 (170 :: (170 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second7 : safeScan 65535 forbidden 2 (204 :: (204 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second8 : safeScan 65535 forbidden 2 (240 :: (240 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second9 : safeScan 65535 forbidden 2 (771 :: (771 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second10 : safeScan 65535 forbidden 2 (1285 :: (1285 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second11 : safeScan 65535 forbidden 2 (2570 :: (2570 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second12 : safeScan 65535 forbidden 2 (3084 :: (3084 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second13 : safeScan 65535 forbidden 2 (3840 :: (3840 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second14 : safeScan 65535 forbidden 2 (4095 :: (4095 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second15 : safeScan 65535 forbidden 2 (4369 :: (4369 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second16 : safeScan 65535 forbidden 2 (8738 :: (8738 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second17 : safeScan 65535 forbidden 2 (12336 :: (12336 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second18 : safeScan 65535 forbidden 2 (13056 :: (13056 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second19 : safeScan 65535 forbidden 2 (13104 :: (13104 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second20 : safeScan 65535 forbidden 2 (13119 :: (13119 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second21 : safeScan 65535 forbidden 2 (13311 :: (13311 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second22 : safeScan 65535 forbidden 2 (16191 :: (16191 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second23 : safeScan 65535 forbidden 2 (17476 :: (17476 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second24 : safeScan 65535 forbidden 2 (20560 :: (20560 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second25 : safeScan 65535 forbidden 2 (21760 :: (21760 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second26 : safeScan 65535 forbidden 2 (21840 :: (21840 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second27 : safeScan 65535 forbidden 2 (21855 :: (21855 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second28 : safeScan 65535 forbidden 2 (22015 :: (22015 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second29 : safeScan 65535 forbidden 2 (24415 :: (24415 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second30 : safeScan 65535 forbidden 2 (30583 :: (30583 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem canonicalBranch : safeScan 65535 forbidden 3 normBank = true := by
+  apply cutSafe (cover := [3, 5, 10, 12, 51, 85, 170, 204, 240, 771, 1285, 2570, 3084, 3840, 4095, 4369, 8738, 12336, 13056, 13104, 13119, 13311, 16191, 17476, 20560, 21760, 21840, 21855, 22015, 24415, 30583]) (by decide +kernel) (by decide +kernel)
+  intro w hw
+  simp only [List.mem_cons,List.mem_singleton,List.not_mem_nil,or_false] at hw
+  rcases hw with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  · subst w; exact second0
+  · subst w; exact second1
+  · subst w; exact second2
+  · subst w; exact second3
+  · subst w; exact second4
+  · subst w; exact second5
+  · subst w; exact second6
+  · subst w; exact second7
+  · subst w; exact second8
+  · subst w; exact second9
+  · subst w; exact second10
+  · subst w; exact second11
+  · subst w; exact second12
+  · subst w; exact second13
+  · subst w; exact second14
+  · subst w; exact second15
+  · subst w; exact second16
+  · subst w; exact second17
+  · subst w; exact second18
+  · subst w; exact second19
+  · subst w; exact second20
+  · subst w; exact second21
+  · subst w; exact second22
+  · subst w; exact second23
+  · subst w; exact second24
+  · subst w; exact second25
+  · subst w; exact second26
+  · subst w; exact second27
+  · subst w; exact second28
+  · subst w; exact second29
+  · subst w; exact second30
+
 theorem needsFive {T q u A} (hT : T ∈ hardFunctions) (st : Steps 65535 T q u A)
     (hs : ∀ w ∈ A, w ∈ fourBank) : 5+u ≤ q := by
   by_contra small
-  exact noFourSteps st (List.all_eq_true.1 hardOK T hT) hs (by omega)
+  exact noFourSteps canonicalBranch st (List.all_eq_true.1 hardOK T hT) hs (by omega)
 
 end FourInputs
 
