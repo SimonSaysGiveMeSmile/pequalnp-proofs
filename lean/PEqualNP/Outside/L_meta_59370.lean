@@ -395,7 +395,8 @@ theorem gateColT_eq {N D : ℕ} {st : BT × ℕ} {cs : List ℕ} (h : Inv D st c
     gateColT N D g st.1 = gateCol N g cs := by
   have e : (g.inputs.map fun a => st.1.rd D a) = (g.inputs.map fun a => cs.getD a 0) :=
     List.map_congr_left (fun a _ => h.2.2 a)
-  unfold gateColT gateCol; rw [e]; cases g.op <;> rfl
+  unfold gateColT gateCol
+  rw [e] <;> cases g.op <;> rfl
 
 theorem inv_gates {N D : ℕ} : ∀ (gs : List Gate) (st : BT × ℕ) (cs : List ℕ), Inv D st cs →
     cs.length + gs.length ≤ 2 ^ D →
