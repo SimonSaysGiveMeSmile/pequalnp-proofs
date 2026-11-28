@@ -36,10 +36,15 @@ jobs:
           echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
           echo "$elan_dir/bin" >> "$GITHUB_PATH"
 
+      - name: Download the pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
       - name: Build the full circuit theorem and the project checker
+        env:
+          LEAN_NUM_THREADS: "1"
         working-directory: lean
         run: |
-          lake exe cache get
           set -o pipefail
           if lake build checklemma PEqualNP.Outside.L_meta_43368 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
