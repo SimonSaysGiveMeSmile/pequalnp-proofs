@@ -3,7 +3,7 @@ name: Check 4-by-6 rectangle circuits
 on:
   push:
     branches:
-      - ci/rectangle-witnesses-next
+      - ci/rectangle-witnesses-third
     paths: ['lean/PEqualNP/Outside/L_meta_*.lean', '.github/workflows/verify-rectangle-witnesses.yml', '.github/rectangle-checks.json']
 
 permissions:
