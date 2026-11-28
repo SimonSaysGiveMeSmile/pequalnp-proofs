@@ -1,6 +1,6 @@
 import PEqualNP.Defs
 
--- The graded finite search and its soundness proof adapt isavita’s L-meta-49141 (#56445).
+-- The graded finite search and its soundness proof adapt isavita’s L-meta-49117 (#56408).
 -- The upper bound uses a 14-gate adaptation of willakone’s L-meta-48298 (#53746). We recompute the masks and restriction prices for this table.
 -- Other checked sources for the numerical face bounds: 42054, 42174, 42438, 44386, 44506, 44508, 44540.
 
@@ -2985,24 +2985,25 @@ def rawG : List ℕ := rawL six
 def FPM : ℕ := 2 ^ 64 - 1
 def FULL : ℕ := 2 ^ NN - 1
 def TG : ℕ := 0x7ff7ff7ff7ffdffefff7ffdffeadffefff5ffefffadfff5b6dffbff7fff7fff77fff76eed7fffeffffbbaffffdbfffebffff7fffdfffffee8e8a8ea88c880
-def kmGroup0 : Array Nat := #[0x0, 0x17b0fb0fb7ffc1f60fb7ffc1f6ac3761bb4376fffadfff0b2dff87b090e090e7090e760ed7fffeffff83affffdbfffe848627fffdffffaaaaaaaaaaaaaaaa, 0x2af32f7ff2abce5efff2abdffe24d9efff1ffe64fa4c9f5965ff9af12b27fff07fff06e0d128c4ffffb8225509bfffebffff7fffdffffcccccccccccccccc, 0x0, 0x4c57ff5454d15ffeb454d15ffe89ffeb451ffefff81fff506d62ac57fff24dc07fff70ee17fffe492e3b8499a1926c8bffff24dc1fffff0f0f0f0f0f0f0f0, 0x0, 0x0, 0xfffffffffffffc75fffffffc757ffffffffffffffffcf2bf93ffffffffffffffffffff55efb3e7fffffffffffffffff7dbcbfffffede3ffff0f0fffff0f0f, 0x7ff6166167059ffefff7ffda2c01ffefff58ccc3309fff5b418b3167fff7fff7476400eec471908e323baffffc23b08bffff7fffd1d90ff00ff00ff00ff00, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffffffffff13f89bfffffffff91a4ffffffffffffffffffffffffffffffffffcd5ff1cffffff7fcc7ff98fffffffffffff00ff00ff]
-def kmGroup1 : Array Nat := #[0x0, 0x7ff7ff7ff7ffdc30e187861c3001ffefff5ffefffadc700201cc3987fff7fff77fff76000781e0f03c3baffffdbfffe3c3c078781e1e0ffff0000ffff0000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffffffffff35fffff55fd57ffb2bf9bffffffffffffffffffffffffffffffffd47ffffe7ffff7fd0bffffffe83ffffffff0f0f0f0f, 0x7ff7ff7ff7ffdffefff7ffde3c01ffefff5ffefffadfff5b41cf39e7fff7fff77fff76eec7f1f0fe3e3baffffdbfffebffff7fffdfdf0ffffff00ffffff00, 0x0, 0x0, 0x0, 0x0, 0x0]
-def kmGroup2 : Array Nat := #[0x0, 0x0, 0x7ff7ff7ff7ffdffefff7ffdffeadf00f801f00fc001f800009f03e07fff7fff77fff76eed7fffeffff800ff0003fc003fc007f801fe00ffffffff00000000, 0x0, 0x0, 0x0, 0x7ff7ff7ff7ffdffefff7ffdffeadffefc51ffefff81fff506df2be57fff7fff77fff76eed7fffeffffbb8ff9a1bfec8bffff7fdc1fffffffffffff0f0f0f0, 0x0, 0xffffffc5ffffffff85fffff0bfdffffffffffffffffffffffffffffffffed7ffed7ffb9f6fffffda7ffffffffffffffffffffffffffff33333333ffffffff, 0xffffffcfffffffff8ffffff1fffffffffffffffffffffffffffffffffffed7ffed7fff9ffffffffffffffffffffffffffffffffffffffbbbbbbbbffffffff, 0x0, 0x0, 0x0, 0x0, 0x0]
-def kmGroup3 : Array Nat := #[0x0, 0x0, 0x0, 0x7ff7ff7ff7ffdffefff7ffdffeadffefff5ffefffadff00209fc3f87fff7fff77fff76eed7fffeffffbbaffffdbfffe3ffc07ff81ffe0ffffffffffff0000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffe813ffffffe813ffff3ffffffffffe0273c04fcf3c27ffffffffffcffffcdf9bf6dc3edb8fe7edf077b7a37fffff6f27dbc95555555555555555, 0x0, 0xfffffffffeabfffffffeabfffff7ffffffffffe4ff7c9ffdf7fffffffffffffcffffcff9ff6dc7fffffe7edf0ffffffffffffffffffffdddddddddddddddd, 0x0, 0xfffffffffed17ffffffed17ffffbffffffffffffff3ffffcffe2fffffffffffcfffffdffbfffffedbefffedfa7fb7ebffffff6fe7fffff5f5f5f5f5f5f5f5]
-def kmGroup4 : Array Nat := #[0x0, 0x0, 0x0, 0xffffffffff85bffffffffffffff3ffffffffffe337bffffff3cb7fffffffffffffffcdffff7dd3efbaffffffff7bfabffffffffffdfd9ff55ff55ff55ff55, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xffffffffffffffffffff873ffff3fffffffffffffffc74fef3ce7ffffffffffffffffff9bfede3fdbcfffffffffffff7fffffefa7fbe9ffff5555ffff5555, 0x0, 0x0, 0xffffffc77ffffffffffffffffffffff997f34ffffdfffffffffffffffffefcffefcffbffffffffffffe7dffffef7e5fffffffffffffff3333ffff3333ffff]
-def kmGroup5 : Array Nat := #[0xffffffcffffffffffffffffffffffff9bff37ffffffffffffffffffffffefcffefcfffffffffffffffe7fffffffffffffffffffffffffbbbbffffbbbbffff, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffffffff3fffffffffffffffffffff3cf7ffffffffffffffffffffffdf3ffbeffffffffffffffffffffffffff9ffffff55ffffff55, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffffffffffffffffffffc273f84fcfbf27ffffffffffffffffffffffffffffffe7fff077ffa37fffffff27ffc9ffffffff55555555, 0x0, 0x0]
-def kmGroup6 : Array Nat := #[0x0, 0xffffffffffffffffffffffffffffffffffffffffff3ffffcfff2ffffffffffffffffffffffffffffffffffffa7fffebffffffffe7fffffffffffff5f5f5f5, 0xffffffffffffffffa79ffffffffffffb99ffffffffffffe7ffffffffffffddffffffffbf7fffffffffefdfffffffffffeef7fdddfffff33ff33ff33ff33ff, 0xffffffffffffffffafbffffffffffffbbbffffffffffffefffffffffffffddffffffffbfffffffffffefffffffffffffeef7fffffffffbbffbbffbbffbbff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffff8f5fffffffffb55ffffffffff9fffffffffffffffff6fffdfeffffffffff7fffffefffffffb7bffffffdb73f3f3f3f3f3f3f3f, 0xfffffffffffffffffffffff9f7fffffffffb77ffffffffffbfffffffffffffffff6fffdffffffffffff7fffffffffffffb7bfffffffffbfbfbfbfbfbfbfbf, 0xfffffffffffffffffffffffffffffffffffffffffffff4fefbfe7ffffffffffffffffffffffffffffffffffffffffff7fffffffa7ffe9ffffffffffff5555, 0x0]
-def kmGroup7 : Array Nat := #[0x0, 0x0, 0x0, 0x0, 0x0, 0xffffffc50fffffff850ffff0a1dffff910f241fffdffffe79f287ffffffed4dfed4dfb9f6fffffda66e7dffffef6a5bf6a71ed4d7b5353333333333333333, 0xffffffcfbfffffff8fbffff1f7fffff9bbf377ffffffffefbffffffffffed4ffed4fff9fffffffffffe7ffffffffffff6a73fffffffffbbbbbbbbbbbbbbbb, 0x0, 0x0, 0xffffffd55fffffffb55fffffffdffffb55fffffffdfffff7ff6afffffffedddffffffbff7fffffdb6effdffffff6edbfffffeddd7fffff3f3f3f3f3f3f3f3, 0x0, 0x0, 0x0, 0xffffffe56ffffffffffffffaaddffffffffacdfffdffffffdfab7fffffffffffef6dfbffefffffde76fffffffef7b5bffffffffffbdb5ff33ff33ff33ff33, 0x0]
-def kmGroup8 : Array Nat := #[0x0, 0x87f87f87f81ffffffffffffffffffffffffffffffffffffffffffff87ff87ff987ff99fffffffffffffffffffffffffffffffffffffff0000ffffffffffff, 0x97f8ff8ffffffffffffffffffffffffffffffffffffffffffffffff8fff8ffff8ffffffffffffffffffffffffffffffffffffffffffffaaaaffffffffffff, 0xaffb7ffffabffffffffffffffffffffffffffffffffffffffffffff97ffffff9ffff9ffffffffffffffffffffffffffffffffffffffffccccffffffffffff, 0x0, 0xcfffffd7fcdffffffffffffffffffffffffffffffffffffffffffffffffa7ff9fffff9ffffffffffffffffffffffffffffffffffffffff0f0ffffffffffff, 0xffffffffffffffffe58ffffcb1dfffffffffffffffffffe79fec7fffffffffffffffff9f6ffffffa7effffffffffffffebf1fd7d7f5f5ffff3333ffff3333, 0x0, 0x0, 0xfffe7fe7ff1fffffffffffffffffffffffffffffffffffffffffffffffffffffc7ff99fffffffffffffffffffffffffffffffffffffffff00ffffffffffff, 0x0, 0x0, 0x0, 0x0, 0x0]
-def kmGroup9 : Array Nat := #[0x0, 0x0, 0x0, 0x0, 0x8fffffffffffe4ff27f89ffffffffffffffffffffffffffffffffffb8ffb8ffaffffff333ffffffffffffffffffffffffffffffffffff00ff00ffffffffff, 0x9fffffffffffe5ff2ffffffffffffffffffffffffffffffffffffffb9ffb9fffffffff3ffffffffffffffffffffffffffffffffffffffaaffaaffffffffff, 0xafffffffffffeefffffabffffffffffffffffffffffffffffffffffbaffffffafffffff3fffffffffffffffffffffffffffffffffffffccffccffffffffff, 0xffffffffffffffffffffffffffffffff90ff41fffdffffe79ff87fffffffffffffffffffffffffffffe7dffffeffe5bffe71ffcd7ff35ffffffff33333333, 0xcfffffffffffffffb7fcdffffffffffffffffffffffffffffffffffffffbcffaffffffff3fffffffffffffffffffffffffffffffffffff0fff0ffffffffff, 0x0, 0x0, 0x0, 0x0, 0xfffa3fffffffe87fffffffe87f7ffffffffffffffffffffffffffffdb7ffffffdb7fbf57edb3fffffffffffffffffffffffffffffffff0f0f0f0fffffffff, 0xfffaffffffffe9ffffffffe9fffffffffffffffffffffffffffffffdb7ffffffdb7fff5ffffffffffffffffffffffffffffffffffffffafafafafffffffff]
-def kmGroup10 : Array Nat := #[0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffcffe7ff9fffffffffffffffffffffffffffffffffffffffffffffffff333ffffffffffffffffffffffffffffffffffffffff00ffffffffff, 0x0, 0x81f81f81f807e03f01f807e03f53fffffffffffffffffffffffffff807f807f8807f99132801ff003ffffffffffffffffffffffffffff00000000ffffffff, 0x97f8ff8fffffe1ff0fffffe1fffffffffffffffffffffffffffffff897f897ff897fff1ffffffffffffffffffffffffffffffffffffffaaaaaaaaffffffff, 0xabfb3ffffaafee7ffffaafffff77fffffffffffffffffffffffffff92ffffff8ffff9ff3f929fffffffffffffffffffffffffffffffffccccccccffffffff, 0x0, 0xcdffffd5fcd7ffffb5fcd7ffffdbfffffffffffffffffffffffffffffffa4ff8fffff9ff3fffff493fffffffffffffffffffffffffffff0f0f0f0ffffffff, 0x0, 0x0, 0x0]
-def kmGroup11 : Array Nat := #[0xfffe1fe1ff07fffffffffffa3f53ffffffffffffffffffffffffffffffffffffc77f99ffec71ff8e3ffffffffffffffffffffffffffffff00ff00ffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffc3fe1ff87fc3f53ffffffffffffffffffffffffffffffffffffffffff132f81fff03ffffffffffffffffffffffffffffffff0000ffffffff, 0x0, 0x8efffffffffffffffffffffffffe71f38fbffffffffffffffffffffbf9fbf9fbffffffffffffffffffcdd7f1fffffffffffffffffffff00ffffff00ffffff, 0x9ffffffffffffffffffffffffffe77f3bffffffffffffffffffffffbf9fbf9ffffffffffffffffffffcffffffffffffffffffffffffffaaffffffaaffffff, 0x0, 0x0, 0x0]
-def kmGroup12 : Array Nat := #[0x0, 0x0, 0x0, 0x0, 0xfffa7ffffffffffffffffffffffeb3ffffeb5f4d7ffffffffffffffdfa7fffffdfa7afffffffffffffd4fffffe7ffffffffffffffffff0f0fffff0f0fffff, 0xfffafffffffffffffffffffffffeb7ffffeb7ffffffffffffffffffdfaffffffdfafffffffffffffffd7fffffffffffffffffffffffffafafffffafafffff, 0xfffb7ffffffffffffffffffffffefbffffffff6dfffffffffffffffdfb7fffffffffaffffffffffffffcfffffffffffffffffffffffffcfcfffffcfcfffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffe7ffffffffffffffffffffffffffffffbdfcf7fffffffffffffffffffffffdfe7affffffffffffffffffffe7ffffffffffffffffffff0fffffff0fffff, 0x867867867819fffffffffffffffe30f187a30f0c3d3ffffffffffff878787879878789ffffffffffffc4d0f03e43c0fffffffffffffff0000ffff0000ffff, 0x97f8ff8ffffffffffffffffffffe37f1bfe37ffffffffffffffffff8f8f8f8ff8f8fffffffffffffffc7fffffffffffffffffffffffffaaaaffffaaaaffff]
-def kmGroup13 : Array Nat := #[0xaefb6ffffabbfffffffffffffffef9ffffbfff6cff7ffffffffffff97b7ffff9ffff8ffffffffffffffcf2f53ffffffffffffffffffffccccffffccccffff, 0x0, 0xce7fffd67cd9fffffffffffffffffffbc7bffffffd3ffffffffffffffffa7df9fffff9ffffffffffffffd4f9bfd3ecffffffffffffffff0f0fffff0f0ffff, 0x0, 0x0, 0x0, 0xfffe77e77f1dfffffffffffffffffffffffbcfcf3dbfffffffffffffffffffffc7e789fffffffffffffffffffe63f0fffffffffffffffff00ffffff00ffff, 0xffffffffffffecf7fffffffffffef37fffffffffffedb3bfffffffffbbbfffffffffff75ffffffffffdd7ffffffffff7ddcffffffffff0fff0fff0fff0fff, 0xffffffffffffedf7fffffffffffef77fffffffffffffffbfffffffffbbffffffffffff7fffffffffffdfffffffffffffddeffffffffffafffafffafffafff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]
-def kmGroup14 : Array Nat := #[0x0, 0x8e9fffffffffe4d326989a7ffffe713389bfffffffe591a4fffffffb89bb89baffffff313fffffffffcd5711cffffff5c4c7b898fffff00ff00ff00ff00ff, 0x9fbfffffffffe5f72fbffffffffe7773bbffffffffffffaffffffffb99fb99ffffffff3fffffffffffcffffffffffffdcce7fffffffffaaffaaffaaffaaff, 0xaeffffffffffeedffffabbfffffef9ffffbfffffffed9ffdfffffffbabbffffafffffff1fffffffffffd7755cffffffffffffffffffffccffccffccffccff, 0x0, 0xcedfffffffffffffb6dcdb7ffffffffbcdbffffffffffff4fffffffffffbcdfaffffffff3fffffffffffd799efffffffffffbcdcffffff0fff0fff0fff0ff, 0xfffffffffffffffffffffffffffff3ffffff5ffd7fffffffffffffffffffffffffffffffffffffffffd4fffffe7ffffffffffffffffffffffffff0f0fffff, 0x0, 0x0, 0x0, 0xfffa3affffffe875ffffffe8757e935fffe9554557e8b2bf93fffffdb23fffffdb23af55edb287ffffd47ffffe7ffff6d90bfffff6c830f0f0f0f0f0f0f0f, 0xfffafbffffffe9f7ffffffe9f7feb77fffeb77ffffffffbfbffffffdb2ffffffdb2fff5fffffffffffd7fffffffffffed96bfffffffffafafafafafafafaf, 0xfffb3fffffffee7fffffffffff7edbffffffff65ffecbffff7fffffdbb3fffffffffaff5fdbac7fffffc7ffffffffffffffffffffffffcfcfcfcfcfcfcfcf, 0x0, 0x0]
-def kmGroup15 : Array Nat := #[0xfffffffffffffffffffffffffffff0ff87bf0ffc3d3fffffffffffffffffffffffffffffffffffffffc4dff03e7fc0fffffffffffffffffffffff0000ffff, 0x0, 0xfffffffffffffcf3e79f9e7ffffffffffffffffffffdf1a6ffffffffffffffffffffff313ffffffffffffffffffffff7c7c7f8f8fffffffff00ffffff00ff, 0xfffe3efffffffffffffffffa7d7ffffffff9ddc777ffffffd3ffffffffffffffdf67afffedf397fffffffffffe7ffffffffffffff7d93ff0fff0fff0fff0f]
-def kmAll : Array (Array Nat) := #[kmGroup0, kmGroup1, kmGroup2, kmGroup3, kmGroup4, kmGroup5, kmGroup6, kmGroup7, kmGroup8, kmGroup9, kmGroup10, kmGroup11, kmGroup12, kmGroup13, kmGroup14, kmGroup15]
-def kz (Z : Nat) : Nat := let h := (Z % 64 + 55*(Z / 64)) % 229; (kmAll[h/15]?.getD #[])[h%15]?.getD 0
+def kmGroup0 : Array Nat := #[0x0, 0x17b0fb0fb7ffc1f60fb7ffc1f6ac3761bb4376fffadfff0b2dff87b090e090e7090e760ed7fffeffff83affffdbfffe848627fffdffffaaaaaaaaaaaaaaaa, 0x2af32f7ff2abce5efff2abdffe24d9efff1ffe64fa4c9f5965ff9af12b27fff07fff06e0d128c4ffffb8225509bfffebffff7fffdffffcccccccccccccccc, 0x0, 0x4c57ff5454d15ffeb454d15ffe89ffeb451ffefff81fff506d62ac57fff24dc07fff70ee17fffe492e3b8499a1926c8bffff24dc1fffff0f0f0f0f0f0f0f0, 0x0, 0x0, 0x0, 0x7ff6166167059ffefff7ffda2c01ffefff58ccc3309fff5b418b3167fff7fff7476400eec471908e323baffffc23b08bffff7fffd1d90ff00ff00ff00ff00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]
+def kmGroup1 : Array Nat := #[0x0, 0x7ff7ff7ff7ffdc30e187861c3001ffefff5ffefffadc700201cc3987fff7fff77fff76000781e0f03c3baffffdbfffe3c3c078781e1e0ffff0000ffff0000, 0x0, 0xffffffffffffffffffffffffffffffff97ff4ffffdffffffffffffffffffffffffffffffffffffffffe7dffffeffe5fffffffffffffffffffffff3333ffff, 0xffffffffffffffffa79ffffffffffffb99ffffffffffffe7ffffffffffffddffffffffbf7fffffffffefdfffffffffffeef7fdddfffff33ff33ff33ff33ff, 0xffffffffffffffffafbffffffffffffbbbffffffffffffefffffffffffffddffffffffbfffffffffffefffffffffffffeef7fffffffffbbffbbffbbffbbff, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffe813ffffffe813ffff3ffffffffffe0273c04fcf3c27ffffffffffcffffcdf9bf6dc3edb8fe7edf077b7a37fffff6f27dbc95555555555555555, 0x0, 0xfffffffffeabfffffffeabfffff7ffffffffffe4ff7c9ffdf7fffffffffffffcffffcff9ff6dc7fffffe7edf0ffffffffffffffffffffdddddddddddddddd, 0x0]
+def kmGroup2 : Array Nat := #[0xfffffffffed17ffffffed17ffffbffffffffffffff3ffffcffe2fffffffffffcfffffdffbfffffedbefffedfa7fb7ebffffff6fe7fffff5f5f5f5f5f5f5f5, 0x0, 0x7ff7ff7ff7ffdffefff7ffdffeadf00f801f00fc001f800009f03e07fff7fff77fff76eed7fffeffff800ff0003fc003fc007f801fe00ffffffff00000000, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffa7ffffffffffffffffffffffeb3ffffeb5f4d7ffffffffffffffdfa7fffffdfa7afffffffffffffd4fffffe7ffffffffffffffffff0f0fffff0f0fffff, 0xfffafffffffffffffffffffffffeb7ffffeb7ffffffffffffffffffdfaffffffdfafffffffffffffffd7fffffffffffffffffffffffffafafffffafafffff, 0x0, 0x0, 0xffffffffffffffffffff873ffff3fffffffffffffffc74fef3ce7ffffffffffffffffff9bfede3fdbcfffffffffffff7fffffefa7fbe9ffff5555ffff5555, 0x87f87f87f81ffffffffffffffffffffffffffffffffffffffffffff87ff87ff987ff99fffffffffffffffffffffffffffffffffffffff0000ffffffffffff, 0x97f8ff8ffffffffffffffffffffffffffffffffffffffffffffffff8fff8ffff8ffffffffffffffffffffffffffffffffffffffffffffaaaaffffffffffff]
+def kmGroup3 : Array Nat := #[0xaffb7ffffabffffffffffffffffffffffffffffffffffffffffffff97ffffff9ffff9ffffffffffffffffffffffffffffffffffffffffccccffffffffffff, 0x0, 0xcfffffd7fcdffffffffffffffffffffffffffffffffffffffffffffffffa7ff9fffff9ffffffffffffffffffffffffffffffffffffffff0f0ffffffffffff, 0x0, 0x0, 0x0, 0xfffe7fe7ff1fffffffffffffffffffffffffffffffffffffffffffffffffffffc7ff99fffffffffffffffffffffffffffffffffffffffff00ffffffffffff, 0xffffffc50fffffff850ffff0a1dffff910f241fffdffffe79f287ffffffed4dfed4dfb9f6fffffda66e7dffffef6a5bf6a71ed4d7b5353333333333333333, 0xffffffcfbfffffff8fbffff1f7fffff9bbf377ffffffffefbffffffffffed4ffed4fff9fffffffffffe7ffffffffffff6a73fffffffffbbbbbbbbbbbbbbbb, 0x0, 0x0, 0xffffffd55fffffffb55fffffffdffffb55fffffffdfffff7ff6afffffffedddffffffbff7fffffdb6effdffffff6edbfffffeddd7fffff3f3f3f3f3f3f3f3, 0x0, 0xfffffffffffffffffffffffffffffffffffffffc273f84fcfbf27ffffffffffffffffffffffffffffffe7fff077ffa37fffffff27ffc9ffffffff55555555, 0x0]
+def kmGroup4 : Array Nat := #[0xffffffe56ffffffffffffffaaddffffffffacdfffdffffffdfab7fffffffffffef6dfbffefffffde76fffffffef7b5bffffffffffbdb5ff33ff33ff33ff33, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xffffffffffffffffe58ffffcb1dfffffffffffffffffffe79fec7fffffffffffffffff9f6ffffffa7effffffffffffffebf1fd7d7f5f5ffff3333ffff3333, 0x0, 0x0, 0xffffffffffffecf7fffffffffffef37fffffffffffedb3bfffffffffbbbfffffffffff75ffffffffffdd7ffffffffff7ddcffffffffff0fff0fff0fff0fff, 0xffffffffffffedf7fffffffffffef77fffffffffffffffbfffffffffbbffffffffffff7fffffffffffdfffffffffffffddeffffffffffafffafffafffafff, 0x0, 0x0]
+def kmGroup5 : Array Nat := #[0x0, 0x8fffffffffffe4ff27f89ffffffffffffffffffffffffffffffffffb8ffb8ffaffffff333ffffffffffffffffffffffffffffffffffff00ff00ffffffffff, 0x9fffffffffffe5ff2ffffffffffffffffffffffffffffffffffffffb9ffb9fffffffff3ffffffffffffffffffffffffffffffffffffffaaffaaffffffffff, 0xafffffffffffeefffffabffffffffffffffffffffffffffffffffffbaffffffafffffff3fffffffffffffffffffffffffffffffffffffccffccffffffffff, 0x0, 0xcfffffffffffffffb7fcdffffffffffffffffffffffffffffffffffffffbcffaffffffff3fffffffffffffffffffffffffffffffffffff0fff0ffffffffff, 0x0, 0x0, 0x0, 0xffffffffffffffffffffffffffffffff90ff41fffdffffe79ff87fffffffffffffffffffffffffffffe7dffffeffe5bffe71ffcd7ff35ffffffff33333333, 0x0, 0x0, 0x0, 0x0, 0x0]
+def kmGroup6 : Array Nat := #[0x0, 0x0, 0xfffffffffffffcffe7ff9fffffffffffffffffffffffffffffffffffffffffffffffff333ffffffffffffffffffffffffffffffffffffffff00ffffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffa3affffffe875ffffffe8757e935fffe9554557e8b2bf93fffffdb23fffffdb23af55edb287ffffd47ffffe7ffff6d90bfffff6c830f0f0f0f0f0f0f0f]
+def kmGroup7 : Array Nat := #[0xfffafbffffffe9f7ffffffe9f7feb77fffeb77ffffffffbfbffffffdb2ffffffdb2fff5fffffffffffd7fffffffffffed96bfffffffffafafafafafafafaf, 0xfffb3fffffffee7fffffffffff7edbffffffff65ffecbffff7fffffdbb3fffffffffaff5fdbac7fffffc7ffffffffffffffffffffffffcfcfcfcfcfcfcfcf, 0x0, 0x0, 0x81f81f81f807e03f01f807e03f53fffffffffffffffffffffffffff807f807f8807f99132801ff003ffffffffffffffffffffffffffff00000000ffffffff, 0x97f8ff8fffffe1ff0fffffe1fffffffffffffffffffffffffffffff897f897ff897fff1ffffffffffffffffffffffffffffffffffffffaaaaaaaaffffffff, 0xabfb3ffffaafee7ffffaafffff77fffffffffffffffffffffffffff92ffffff8ffff9ff3f929fffffffffffffffffffffffffffffffffccccccccffffffff, 0xfffe3efffffffffffffffffa7d7ffffffff9ddc777ffffffd3ffffffffffffffdf67afffedf397fffffffffffe7ffffffffffffff7d93ff0fff0fff0fff0f, 0xcdffffd5fcd7ffffb5fcd7ffffdbfffffffffffffffffffffffffffffffa4ff8fffff9ff3fffff493fffffffffffffffffffffffffffff0f0f0f0ffffffff, 0x0, 0x0, 0x0, 0xfffe1fe1ff07fffffffffffa3f53ffffffffffffffffffffffffffffffffffffc77f99ffec71ff8e3ffffffffffffffffffffffffffffff00ff00ffffffff, 0x0, 0x0]
+def kmGroup8 : Array Nat := #[0xfffffffffffffc75fffffffc757ffffffffffffffffcf2bf93ffffffffffffffffffff55efb3e7fffffffffffffffff7dbcbfffffede3ffff0f0fffff0f0f, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffc3fe1ff87fc3f53ffffffffffffffffffffffffffffffffffffffffff132f81fff03ffffffffffffffffffffffffffffffff0000ffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]
+def kmGroup9 : Array Nat := #[0xfffffffffe87fffffffe87fffff3fffffffffffffffffffffffffffffffffffcffffddfbbf6dffedbffffffffffffffffffffffffffff55555555ffffffff, 0xfffffffffffffffffffffffffffff35fffff55fd57ffb2bf9bffffffffffffffffffffffffffffffffd47ffffe7ffff7fd0bffffffe83ffffffff0f0f0f0f, 0xfffffffffeaffffffffeaffffff7fffffffffffffffffffffffffffffffffffcffffdffbff6dfffffffffffffffffffffffffffffffffddddddddffffffff, 0x0, 0x0, 0x0, 0x0, 0x8efffffffffffffffffffffffffe71f38fbffffffffffffffffffffbf9fbf9fbffffffffffffffffffcdd7f1fffffffffffffffffffff00ffffff00ffffff, 0x9ffffffffffffffffffffffffffe77f3bffffffffffffffffffffffbf9fbf9ffffffffffffffffffffcffffffffffffffffffffffffffaaffffffaaffffff, 0xaefffffffffffffffffffffffffef9ffffbffffffffffffffffffffbfbfffffbfffffffffffffffffffdf7f5fffffffffffffffffffffccffffffccffffff, 0x0, 0xcefffffffffffffffffffffffffffffbcfbffffffffffffffffffffffffbfdfbffffffffffffffffffffd7f9ffffffffffffffffffffff0fffffff0ffffff, 0x0, 0x0, 0x0]
+def kmGroup10 : Array Nat := #[0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffff8f5fffffffffb55ffffffffff9fffffffffffffffff6fffdfeffffffffff7fffffefffffffb7bffffffdb73f3f3f3f3f3f3f3f, 0xfffffffffffffffffffffff9f7fffffffffb77ffffffffffbfffffffffffffffff6fffdffffffffffff7fffffffffffffb7bfffffffffbfbfbfbfbfbfbfbf, 0x0, 0x0, 0x0, 0xffffffc5ffffffff85fffff0bfdffffffffffffffffffffffffffffffffed7ffed7ffb9f6fffffda7ffffffffffffffffffffffffffff33333333ffffffff, 0xffffffcfffffffff8ffffff1fffffffffffffffffffffffffffffffffffed7ffed7fff9ffffffffffffffffffffffffffffffffffffffbbbbbbbbffffffff, 0x0, 0xfffffffffffffffffffffffafdfffffffffbddffffffffffdfffffffffffffffff6fffffeffffffffffffffffeffffffffffffffffdb7ff3fff3fff3fff3f]
+def kmGroup11 : Array Nat := #[0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffffcf5ffffffffffffffffffffff9fffffffffffffffffffffdfeffffffffffffffffffffffffbfbffffffdf7ffff3f3fffff3f3f, 0x0, 0xfffffffffffffffffffffffffffff1ff8fbfffffffffffffffffffffffffffffffffffffffffffffffcddff1fffffffffffffffffffffffffffff00ffffff, 0x867867867819fffffffffffffffe30f187a30f0c3d3ffffffffffff878787879878789ffffffffffffc4d0f03e43c0fffffffffffffff0000ffff0000ffff, 0x97f8ff8ffffffffffffffffffffe37f1bfe37ffffffffffffffffff8f8f8f8ff8f8fffffffffffffffc7fffffffffffffffffffffffffaaaaffffaaaaffff, 0xaefb6ffffabbfffffffffffffffef9ffffbfff6cff7ffffffffffff97b7ffff9ffff8ffffffffffffffcf2f53ffffffffffffffffffffccccffffccccffff, 0x0, 0xce7fffd67cd9fffffffffffffffffffbc7bffffffd3ffffffffffffffffa7df9fffff9ffffffffffffffd4f9bfd3ecffffffffffffffff0f0fffff0f0ffff]
+def kmGroup12 : Array Nat := #[0x0, 0x0, 0x0, 0xfffe77e77f1dfffffffffffffffffffffffbcfcf3dbfffffffffffffffffffffc7e789fffffffffffffffffffe63f0fffffffffffffffff00ffffff00ffff, 0x0, 0x0, 0x0, 0x0, 0xffffffffffffffffffffffffffffffffffff55ffffffffff9ffffffffffffffffffffffffffffffffff7fffffeffffffff7bfffffffb7ffffffff3f3f3f3f, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]
+def kmGroup13 : Array Nat := #[0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffe99ffffffffffffffffffffffffffec3f3ffffffffffffffffffffdffffcdfffffffffffffefeff3f7bfafffffffffffffff5555ffff5555ffff, 0x0, 0x0, 0x0, 0xfffffffffed9ffffffffffffffffffffffffffffff3ffffffffffffffffffffdfffffdfffffffffffffffeffbffbfeffffffffffffffff5f5fffff5f5ffff, 0x0, 0xfffffffffffffffffffffffffffff0ff87bf0ffc3d3fffffffffffffffffffffffffffffffffffffffc4dff03e7fc0fffffffffffffffffffffff0000ffff, 0x8e9fffffffffe4d326989a7ffffe713389bfffffffe591a4fffffffb89bb89baffffff313fffffffffcd5711cffffff5c4c7b898fffff00ff00ff00ff00ff, 0x9fbfffffffffe5f72fbffffffffe7773bbffffffffffffaffffffffb99fb99ffffffff3fffffffffffcffffffffffffdcce7fffffffffaaffaaffaaffaaff]
+def kmGroup14 : Array Nat := #[0xaeffffffffffeedffffabbfffffef9ffffbfffffffed9ffdfffffffbabbffffafffffff1fffffffffffd7755cffffffffffffffffffffccffccffccffccff, 0x0, 0xcedfffffffffffffb6dcdb7ffffffffbcdbffffffffffff4fffffffffffbcdfaffffffff3fffffffffffd799efffffffffffbcdcffffff0fff0fff0fff0ff, 0xfffa3fffffffe87fffffffe87f7ffffffffffffffffffffffffffffdb7ffffffdb7fbf57edb3fffffffffffffffffffffffffffffffff0f0f0f0fffffffff, 0xfffaffffffffe9ffffffffe9fffffffffffffffffffffffffffffffdb7ffffffdb7fff5ffffffffffffffffffffffffffffffffffffffafafafafffffffff, 0xfffb3fffffffee7fffffffffff7ffffffffffffffffffffffffffffdbfffffffffffbff7fdbbfffffffffffffffffffffffffffffffffcfcfcfcfffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffe3ffffffffffffffffffa7f7fffffffffffffffffffffffffffffffffffffdf7fbfffedf3fffffffffffffffffffffffffffffffffff0fff0fffffffff, 0x0, 0x0, 0xfffffffffffffcf3e79f9e7ffffffffffffffffffffdf1a6ffffffffffffffffffffff313ffffffffffffffffffffff7c7c7f8f8fffffffff00ffffff00ff]
+def kmGroup15 : Array Nat := #[0x0, 0x0, 0xffffffc77ffffffffffffffffffffff997f34ffffdfffffffffffffffffefcffefcffbffffffffffffe7dffffef7e5fffffffffffffff3333ffff3333ffff, 0xffffffcffffffffffffffffffffffff9bff37ffffffffffffffffffffffefcffefcfffffffffffffffe7fffffffffffffffffffffffffbbbbffffbbbbffff, 0xfffffffffffffc7ffffffffc7f7fffffffffffffffffffffffffffffffffffffffffff57efb3fffffffffffffffffffffffffffffffffffff0f0fffffffff, 0x0, 0xffffffd77ffffffffffffffffffffffbd7fffffffdfffffffffffffffffefdfffffffbffffffffffffffdffffff7edffffffffffffffff3f3fffff3f3ffff, 0x0, 0x0, 0x0, 0xffffffe77ffffffffffffffffffffffffffbcffffdffffffffffffffffffffffefeffbfffffffffffffffffffef7f5fffffffffffffffff33ffffff33ffff, 0x0, 0x0, 0x0, 0x0]
+def kmGroup16 : Array Nat := #[0xfffffffffffffffffffffffffffff13f89bfffffffff91a4ffffffffffffffffffffffffffffffffffcd5ff1cffffff7fcc7ff98fffffffffffff00ff00ff]
+def kmAll : Array (Array Nat) := #[kmGroup0, kmGroup1, kmGroup2, kmGroup3, kmGroup4, kmGroup5, kmGroup6, kmGroup7, kmGroup8, kmGroup9, kmGroup10, kmGroup11, kmGroup12, kmGroup13, kmGroup14, kmGroup15, kmGroup16]
+def kz (Z : Nat) : Nat := let h := (Z % 64 + 26*(Z / 64)) % 241; (kmAll[h/15]?.getD #[])[h%15]?.getD 0
 def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.xor (kz Z) FULL)
 def fz (Z : ℕ) : ℕ := Nat.land FPM (Nat.xor (kz Z) FULL)
 def mz (Z : ℕ) : ℕ := Nat.lor (Nat.lor (lz Z) (fz Z)) (Nat.shiftLeft (lz Z) NN)
@@ -3127,7 +3128,7 @@ def anySub (d : Bool) (l : ℕ) (v : List W) : ℕ → (List W → Bool) → Boo
   (fun w t ih c h => Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) false (ih c h) (Nat.beq (Nat.lor c (cov d l t)) l)) true
     (st (Nat.lor c (sp d l w.s)) fun c => ih c fun r => h (w :: r))) v
 def sumc (v : List W) : ℕ := List.rec (motive := fun _ => ℕ) 0 (fun w _ ih => Nat.add w.c ih) v
-def MM : ℕ := 41
+def MM : ℕ := 27
 def hb (H x : ℕ) : Bool := Nat.beq (Nat.land (Nat.shiftRight H (Nat.mod x MM)) 1) 1
 def pairsC (H : ℕ) (h : X → X → Bool) (xs : List X) : Bool :=
   List.rec (motive := fun _ => Bool) false (fun a r ih => Bool.rec (motive := fun _ => Bool) ih true
@@ -3724,89 +3725,99 @@ lemma appS {T : List (ℕ × ℕ)} {Z K : ℕ} {A B : List (ℕ × ℕ × ℕ)} 
   rw [List.all_append, ha, hb]; rfl
 def cut0 : List (ℕ × ℕ) := []
 lemma bounds0 : ∀ e ∈ cut0, Imp [] e.1 e.2 := by simp [cut0]
-def face1part0 : List (ℕ × ℕ) := [(88,4), (100,4), (112,2), (385,2)]
+def face1part0 : List (ℕ × ℕ) := [(385,2), (392,2), (400,1), (416,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face1part0Test : face1part0.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
 lemma face1part0Bound : ∀ e ∈ face1part0, Imp [] e.1 e.2 := okAll face1part0Test bounds0
-def face1part1 : List (ℕ × ℕ) := [(641,2), (769,2), (1153,4), (1281,4)]
+def face1part1 : List (ℕ × ℕ) := [(641,2), (769,2), (1092,1), (1153,4)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face1part1Test : face1part1.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
 lemma face1part1Bound : ∀ e ∈ face1part1, Imp [] e.1 e.2 := okAll face1part1Test bounds0
-def face1part2 : List (ℕ × ℕ) := [(1282,4), (1288,4), (1312,4), (1537,4)]
+def face1part2 : List (ℕ × ℕ) := [(1156,2), (1160,2), (1184,2), (1281,4)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face1part2Test : face1part2.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
 lemma face1part2Bound : ∀ e ∈ face1part2, Imp [] e.1 e.2 := okAll face1part2Test bounds0
-def face1part3 : List (ℕ × ℕ) := [(2177,4), (2305,4), (2561,4), (2562,4)]
+def face1part3 : List (ℕ × ℕ) := [(1537,4), (1538,2), (1540,2), (1568,2)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face1part3Test : face1part3.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
 lemma face1part3Bound : ∀ e ∈ face1part3, Imp [] e.1 e.2 := okAll face1part3Test bounds0
-def face1part4 : List (ℕ × ℕ) := [(2564,4), (2576,4), (3073,4), (3074,4)]
+def face1part4 : List (ℕ × ℕ) := [(2114,2), (2177,4), (2305,4), (2306,2)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face1part4Test : face1part4.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
 lemma face1part4Bound : ∀ e ∈ face1part4, Imp [] e.1 e.2 := okAll face1part4Test bounds0
-def face1part5 : List (ℕ × ℕ) := [(3076,4), (3080,4)]
+def face1part5 : List (ℕ × ℕ) := [(2312,2), (2320,2), (2561,4), (2562,4)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face1part5Test : face1part5.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
 lemma face1part5Bound : ∀ e ∈ face1part5, Imp [] e.1 e.2 := okAll face1part5Test bounds0
-def cut1 := ((face1part0 ++ (face1part1 ++ face1part2)) ++ (face1part3 ++ (face1part4 ++ face1part5))) ++ cut0
-lemma bounds1 : ∀ e ∈ cut1, Imp [] e.1 e.2 := apI (apI (apI face1part0Bound (apI face1part1Bound face1part2Bound)) (apI face1part3Bound (apI face1part4Bound face1part5Bound))) bounds0
-def face2part0 : List (ℕ × ℕ) := [(24,5), (36,5), (48,5), (66,3)]
+def face1part6 : List (ℕ × ℕ) := [(2564,4), (2576,4), (3073,4), (3074,4)]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma face1part6Test : face1part6.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
+lemma face1part6Bound : ∀ e ∈ face1part6, Imp [] e.1 e.2 := okAll face1part6Test bounds0
+def face1part7 : List (ℕ × ℕ) := [(3076,4), (3080,4)]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma face1part7Test : face1part7.all (fun e => okE [] (pr cut0 e.1) e) = true := by decide +kernel
+lemma face1part7Bound : ∀ e ∈ face1part7, Imp [] e.1 e.2 := okAll face1part7Test bounds0
+def cut1 := (((face1part0 ++ face1part1) ++ (face1part2 ++ face1part3)) ++ ((face1part4 ++ face1part5) ++ (face1part6 ++ face1part7))) ++ cut0
+lemma bounds1 : ∀ e ∈ cut1, Imp [] e.1 e.2 := apI (apI (apI (apI face1part0Bound face1part1Bound) (apI face1part2Bound face1part3Bound)) (apI (apI face1part4Bound face1part5Bound) (apI face1part6Bound face1part7Bound))) bounds0
+def face2part0 : List (ℕ × ℕ) := [(66,3), (68,5), (80,5), (96,5)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part0Test : face2part0.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part0Bound : ∀ e ∈ face2part0, Imp [] e.1 e.2 := okAll face2part0Test bounds1
-def face2part1 : List (ℕ × ℕ) := [(68,5), (72,5), (80,5), (96,5)]
+def face2part1 : List (ℕ × ℕ) := [(129,5), (132,6), (136,6), (144,5)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part1Test : face2part1.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part1Bound : ∀ e ∈ face2part1, Imp [] e.1 e.2 := okAll face2part1Test bounds1
-def face2part2 : List (ℕ × ℕ) := [(129,5), (132,6), (136,6), (144,5)]
+def face2part2 : List (ℕ × ℕ) := [(160,5), (257,5), (258,5), (264,5)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part2Test : face2part2.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part2Bound : ∀ e ∈ face2part2, Imp [] e.1 e.2 := okAll face2part2Test bounds1
-def face2part3 : List (ℕ × ℕ) := [(160,5), (257,5), (258,5), (264,5)]
+def face2part3 : List (ℕ × ℕ) := [(272,4), (288,5), (384,3), (513,5)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part3Test : face2part3.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part3Bound : ∀ e ∈ face2part3, Imp [] e.1 e.2 := okAll face2part3Test bounds1
-def face2part4 : List (ℕ × ℕ) := [(272,4), (288,5), (384,3), (513,5)]
+def face2part4 : List (ℕ × ℕ) := [(514,5), (516,5), (528,5), (544,4)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part4Test : face2part4.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part4Bound : ∀ e ∈ face2part4, Imp [] e.1 e.2 := okAll face2part4Test bounds1
-def face2part5 : List (ℕ × ℕ) := [(514,5), (516,5), (528,5), (544,4)]
+def face2part5 : List (ℕ × ℕ) := [(640,3), (768,5), (1025,7), (1026,5)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part5Test : face2part5.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part5Bound : ∀ e ∈ face2part5, Imp [] e.1 e.2 := okAll face2part5Test bounds1
-def face2part6 : List (ℕ × ℕ) := [(640,3), (768,5), (1025,7), (1026,5)]
+def face2part6 : List (ℕ × ℕ) := [(1028,5), (1032,5), (1056,5), (1088,3)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part6Test : face2part6.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part6Bound : ∀ e ∈ face2part6, Imp [] e.1 e.2 := okAll face2part6Test bounds1
-def face2part7 : List (ℕ × ℕ) := [(1028,5), (1032,5), (1056,5), (1152,5)]
+def face2part7 : List (ℕ × ℕ) := [(1152,5), (1280,7), (1536,5), (2049,7)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part7Test : face2part7.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part7Bound : ∀ e ∈ face2part7, Imp [] e.1 e.2 := okAll face2part7Test bounds1
-def face2part8 : List (ℕ × ℕ) := [(1280,7), (1536,5), (2049,7), (2050,5)]
+def face2part8 : List (ℕ × ℕ) := [(2050,5), (2052,5), (2056,5), (2064,5)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part8Test : face2part8.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part8Bound : ∀ e ∈ face2part8, Imp [] e.1 e.2 := okAll face2part8Test bounds1
-def face2part9 : List (ℕ × ℕ) := [(2052,5), (2056,5), (2064,5), (2176,5)]
+def face2part9 : List (ℕ × ℕ) := [(2112,3), (2176,5), (2304,5), (2560,7)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part9Test : face2part9.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
 lemma face2part9Bound : ∀ e ∈ face2part9, Imp [] e.1 e.2 := okAll face2part9Test bounds1
-def face2part10 : List (ℕ × ℕ) := [(2304,5), (2560,7), (3072,7)]
+def face2part10 : List (ℕ × ℕ) := [(3072,7)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma face2part10Test : face2part10.all (fun e => okE [] (pr cut1 e.1) e) = true := by decide +kernel
@@ -5112,645 +5123,11 @@ lemma gradeWeak {z h t : ℕ} (floor : Imp [] z h) : HasGrade t (z,h-t) := by
   have huq := st.signCount
   obtain ⟨k,v,S,hk,_,_,hS,hl⟩ := st.liveCount
   exact floor k (by omega) (hl.sol.mono le_rfl hS)
-namespace BinarySearch
-noncomputable section
-def unaryCase (f : Nat → Nat → List W → Bool) (m g e n z q : Nat) (v : List W) (a : W) : Bool := (Bool.rec (motive := fun _ => Bool) ((st (Nat.xor a.s m) (fun s => (st z (fun z => ins ⟨s, a.b, a.a, a.c, 0⟩ v (fun v => (Bool.rec (motive := fun _ => Bool) ((Bool.rec (motive := fun _ => Bool) (false) (child (f s) g (fun h => h v) (Nat.sub z a.c)) (Nat.ble (Nat.succ n) e))) (true) ((Bool.rec (motive := fun _ => Bool) (false) (child (f s) g (rm a.s a.s v) z) (Nat.ble n e)))))))))) (false) (Nat.beq (Nat.succ a.s) q))
-lemma choiceFold {α} (P : α → Bool) (xs : List α) :
-    List.rec (motive := fun _ => Bool) false (fun a _ ih => Bool.rec ih true (P a)) xs = xs.any P := by
-  induction xs with
-  | nil => rfl
-  | cons a xs ih => change Bool.rec _ true (P a) = (P a || xs.any P); rw [ih]; cases P a <;> rfl
-lemma unaryAny (f : Nat → Nat → List W → Bool) (m g e n z q : Nat) (v r : List W) :
-    nots f m g e n z q v r = r.any (unaryCase f m g e n z q v) := choiceFold _ _
-lemma unarySplit {U A B : W → Bool} (h : ∀ w, U w = (A w || B w))
-    (f : Nat → Nat → List W → Bool) (m g e n z q : Nat) (v r : List W) :
-    nots f m g e n z q v (r.filter U) =
-    (nots f m g e n z q v (r.filter A) || nots f m g e n z q v (r.filter B)) := by
-  apply Bool.eq_iff_iff.2
-  simp only [unaryAny,List.any_eq_true,List.mem_filter,Bool.or_eq_true]
-  constructor
-  · rintro ⟨w,⟨hm,hu⟩,hp⟩
-    rw [h,Bool.or_eq_true] at hu
-    exact hu.elim (fun ha => Or.inl ⟨w,⟨hm,ha⟩,hp⟩) (fun hb => Or.inr ⟨w,⟨hm,hb⟩,hp⟩)
-  · rintro (⟨w,⟨hw,ha⟩,hp⟩ | ⟨w,⟨hw,hb⟩,hp⟩)
-    · exact ⟨w,⟨hw,by simp [h,ha]⟩,hp⟩
-    · exact ⟨w,⟨hw,by simp [h,hb]⟩,hp⟩
-
-lemma combineChoice (flag a b c d : Bool) :
-    (Bool.rec (motive := fun _ => Bool) a b flag || Bool.rec (motive := fun _ => Bool) c d flag) =
-    Bool.rec (motive := fun _ => Bool) (a||c) (b||d) flag := by cases flag <;> rfl
-lemma testUnion (d : Bool) (l e : Nat) (v : List W) (F G : Nat → Bool) :
-    (tst d l e v F || tst d l e v G) = tst d l e v (fun y => F y || G y) := by
-  simp only [tst,combineChoice,Bool.or_self]
-def sliceMove (U : W → Bool) (F : Nat → Nat → Nat → List W → Bool) (l m g k t z : Nat) (v : List W) (y : Nat) : Bool :=
-  (fun n => Bool.rec (motive := fun _ => Bool) (prd t (fun s => nots (fun q z v => cv (pos s) l v (tst (pos s) l (Nat.sub k s) v (fun y =>
-      Bool.rec (motive := fun _ => Bool) (prd s (fun s => nots (fun q' z v => cv (pos s) l v (tst (pos s) l (Nat.sub (Nat.sub k 1) s) v (fun y =>
-          node (F (Nat.sub k 3) s) (pos s) l m g (Nat.sub (Nat.sub (Nat.sub k 2) s) y) v.length z v (pairsQ q q'))))
-          m g (Nat.sub (Nat.sub (Nat.sub k 1) s) y) v.length z (Nat.succ q) v v)) true
-        (node (F (Nat.sub k 2) s) (pos s) l m g (Nat.sub (Nat.sub (Nat.sub k 1) s) y) v.length z v (pairsP q)))))
-      m g (Nat.sub (Nat.sub k s) y) n z 0 v (v.filter U))) true
-    (node (F (Nat.sub k 1) t) (pos t) l m g (Nat.sub (Nat.sub k t) y) n z v pairsN)) v.length
-lemma sliceMove_all (F : ℕ → ℕ → ℕ → List W → Bool) (l m g k t z : ℕ) (v : List W) (y : ℕ) :
-    sliceMove (fun _ => true) F l m g k t z v y = mv F l m g k t z v y := by
-  simp only [sliceMove,mv,List.filter_true]
-lemma sliceMove_union {U A B : W → Bool} (h : ∀ w, U w = (A w || B w))
-    (F : ℕ → ℕ → ℕ → List W → Bool) (l m g k t z : ℕ) (v : List W) (y : ℕ) :
-    (sliceMove A F l m g k t z v y || sliceMove B F l m g k t z v y) =
-    sliceMove U F l m g k t z v y := by
-  cases t <;> simp only [sliceMove,prd,combineChoice,Bool.or_self,←unarySplit h]
-def sliceTop (U : W → Bool) (l m g K H ph k t z : ℕ) (v : List W) : Bool :=
-  Bool.rec (motive := fun _ => Bool) (tst (pos t) l (Nat.sub (Nat.succ k) t) v (fun y =>
-    Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) false (sliceMove U (look l m g K) l m g k t z v y) (Nat.beq ph 1)) true
-      (node (look1 l m g K K (Nat.sub k 1) t) (pos t) l m g (Nat.sub (Nat.sub k t) y) v.length z v (fun h xs => pairsC H h (fs xs))))) true (Nat.ble v.length 1)
-def sliceStart (U : W → Bool) (l m g B K t p H ph : ℕ) (v : List W) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false
-    (child (fun z r => sliceTop U l m g K H ph K t z r) g (fun h => h v) (Nat.sub B (sumc v)))
-    (Nat.ble v.length (Nat.sub (Nat.succ K) t))) (hasP p v)
-lemma sliceTop_all (l m g K H ph k t z : ℕ) (v : List W) :
-    sliceTop (fun _ => true) l m g K H ph k t z v = topC l m g K H ph k t z v := by
-  simp only [sliceTop,topC,sliceMove_all]
-lemma sliceTop_union {U A B : W → Bool} (h : ∀ w, U w = (A w || B w))
-    (l m g K H ph k t z : ℕ) (v : List W) :
-    (sliceTop A l m g K H ph k t z v || sliceTop B l m g K H ph k t z v) =
-    sliceTop U l m g K H ph k t z v := by
-  simp only [sliceTop,combineChoice,testUnion,Bool.or_self,sliceMove_union h]
-lemma sliceStart_all (l m g B K t p H ph : ℕ) (v : List W) :
-    sliceStart (fun _ => true) l m g B K t p H ph v = startv l m g B K t p H ph v := by
-  simp only [sliceStart,startv,sliceTop_all]
-lemma sliceStart_union {U A B : W → Bool} (h : ∀ w, U w = (A w || B w))
-    (l m g b K t p H ph : ℕ) (v : List W) :
-    (sliceStart A l m g b K t p H ph v || sliceStart B l m g b K t p H ph v) =
-    sliceStart U l m g b K t p H ph v := by
-  simp only [sliceStart,child,st_eq,combineChoice,Bool.or_self,sliceTop_union h]
-lemma sub_step (d : Bool) (l c : ℕ) (w : W) (v : List W) (h : List W → Bool) :
-    anySub d l (w :: v) c h =
-      (anySub d l v (Nat.lor c (sp d l w.s)) (fun r => h (w :: r)) ||
-      (Nat.beq (Nat.lor c (cov d l v)) l && anySub d l v c h)) := by
-  change Bool.rec (motive := fun _ => Bool)
-    (Bool.rec (motive := fun _ => Bool) false (anySub d l v c h) (Nat.beq (Nat.lor c (cov d l v)) l))
-    true (anySub d l v (Nat.lor c (sp d l w.s)) (fun r => h (w :: r))) = _
-  cases e : anySub d l v (Nat.lor c (sp d l w.s)) (fun r => h (w :: r)) <;>
-    cases f : Nat.beq (Nat.lor c (cov d l v)) l <;> rfl
-lemma or_and_merge (a b c d e : Bool) :
-    ((a || (e && b)) || (c || (e && d))) = ((a || c) || (e && (b || d))) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> rfl
-lemma subUnion (d : Bool) (l : ℕ) (v : List W) : ∀ c (F G : List W → Bool),
-    (anySub d l v c F || anySub d l v c G) =
-    anySub d l v c (fun r => F r || G r) := by
-  induction v with
-  | nil => intro c F G; rfl
-  | cons w r ih =>
-    intro c F G
-    simp only [sub_step,or_and_merge,ih]
-
-noncomputable def sliceCheck (U : W → Bool) (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) : Bool :=
-  (fun l => (fun m => (fun P => (fun g => (fun B => (fun p =>
-    frc (avl P m (rawL E)) (fun v => st l fun l => st m fun m => st g fun g => st B fun B => st p fun p =>
-      anySub (pos t) l v 0 (fun r => sliceStart U l m g B K t p H ph r)))
-    (pwr E Z)) (pL (Q.map fun e => 16 + (K - t - e.2)))) (pL (Q.map fun _ => 16))) (PZ Q)) (mz Z)) (lz Z)
-lemma sliceCheck_all (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) :
-    sliceCheck (fun _ => true) E Q Z K t H ph = chk E Q Z K t H ph := by
-  simp only [sliceCheck,chk,frc_eq,st_eq,sliceStart_all]
-lemma sliceCheck_union {U A B : W → Bool} (h : ∀ w, U w = (A w || B w))
-    (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) :
-    (sliceCheck A E Q Z K t H ph || sliceCheck B E Q Z K t H ph) =
-    sliceCheck U E Q Z K t H ph := by
-  simp only [sliceCheck,frc_eq,st_eq,subUnion,sliceStart_union h]
-def unaryCode (w : W) := (w.s % 19) % 6
-def unaryBucket (k : ℕ) (w : W) : Bool := (unaryCode w == k)
-lemma sliceJoin {U A B : W → Bool} (h : ∀ w, U w = (A w || B w))
-    {E Q : List (ℕ × ℕ)} {Z K t H ph : ℕ}
-    (hA : sliceCheck A E Q Z K t H ph = false) (hB : sliceCheck B E Q Z K t H ph = false) :
-    sliceCheck U E Q Z K t H ph = false := by rw [←sliceCheck_union h,hA,hB]; rfl
-lemma allUnaryBuckets (w : W) : true = ((unaryBucket 0 w || (unaryBucket 1 w || unaryBucket 2 w)) || (unaryBucket 3 w || (unaryBucket 4 w || unaryBucket 5 w))) := by
-  have cap : unaryCode w < 6 := Nat.mod_lt _ (by decide)
-  unfold unaryBucket
-  generalize eq : unaryCode w = j at cap ⊢
-  interval_cases j <;> decide
-end
-end BinarySearch
-
-namespace BinarySearch
-noncomputable section
-def binaryPair (P : Bool → Bool) (h : W → W → Nat → Nat → Nat → Nat → Nat → Bool) (a c : X) : Bool :=
-  (P false && h a.w c.w (Nat.xor (Nat.land a.u c.s) a.u) (Nat.xor (Nat.land c.u a.s) c.u)
-    (Nat.land a.s c.s) (Nat.lor a.w.a c.w.a) (Nat.land a.w.b c.w.b)) ||
-  (P true && h a.w c.w (Nat.land a.u c.q) (Nat.land c.u a.q)
-    (Nat.lor a.s c.s) (Nat.land a.w.a c.w.a) (Nat.lor a.w.b c.w.b))
-lemma choose_true (a b : Bool) : Bool.rec (motive := fun _ => Bool) a true b = (b || a) := by cases b <;> rfl
-lemma binaryPair_all (h : W → W → Nat → Nat → Nat → Nat → Nat → Bool) (a c : X) :
-    binaryPair (fun _ => true) h a c = pair h a c := by
-  cases a; cases c; simp only [pair,binaryPair,Bool.true_and,choose_true]
-lemma bool_dist4 (a b c d x y : Bool) :
-    (((a && x) || (b && y)) || ((c && x) || (d && y))) =
-    (((a || c) && x) || ((b || d) && y)) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> cases x <;> cases y <;> rfl
-lemma binaryPair_union {U A B : Bool → Bool} (u : ∀ d, U d = (A d || B d))
-    (h : W → W → Nat → Nat → Nat → Nat → Nat → Bool) (a c : X) :
-    (binaryPair A h a c || binaryPair B h a c) = binaryPair U h a c := by
-  simp only [binaryPair,u,bool_dist4]
-lemma scanUnion (p q : X → Bool) (xs : List X) :
-    (scan p xs || scan q xs) = scan (fun x => p x || q x) xs := by
-  have asAny (f : X → Bool) : scan f xs = xs.any f := choiceFold f xs
-  apply Bool.eq_iff_iff.2
-  simp only [asAny,Bool.or_eq_true,List.any_eq_true]
-  constructor
-  · rintro (⟨w,hw,h⟩ | ⟨w,hw,h⟩)
-    · exact ⟨w,hw,Or.inl h⟩
-    · exact ⟨w,hw,Or.inr h⟩
-  · rintro ⟨w,hw,h | h⟩
-    · exact Or.inl ⟨w,hw,h⟩
-    · exact Or.inr ⟨w,hw,h⟩
-lemma pairsCStep (H : ℕ) (f : X → X → Bool) (a : X) (r : List X) :
-    pairsC H f (a :: r) = (scan (fun x =>
-      Bool.rec (motive := fun _ => Bool) false (f a x) (hb H (Nat.add a.s x.s))) r || pairsC H f r) := by
-  exact choose_true _ _
-lemma disj_shuffle (a b c d : Bool) : ((a||b)||(c||d)) = ((a||c)||(b||d)) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> rfl
-lemma pairsUnion (H : ℕ) (f g : X → X → Bool) (xs : List X) :
-    (pairsC H f xs || pairsC H g xs) = pairsC H (fun a b => f a b || g a b) xs := by
-  induction xs with
-  | nil => rfl
-  | cons a r ih =>
-    simp only [pairsCStep]
-    rw [disj_shuffle,scanUnion,ih]
-    simp only [combineChoice,Bool.or_self]
-def binaryNode (P : Bool → Bool) (f : Nat → List W → Bool) (d : Bool) (l m g e n z : Nat) (v : List W) (go : (X → X → Bool) → List X → Bool) : Bool :=
-  (fun h => (fun xs => Bool.rec (motive := fun _ => Bool) (go (binaryPair P (f0 h)) xs)
-    (Bool.rec (motive := fun _ => Bool) (go (binaryPair P (f1 h)) xs) (go (binaryPair P (f2 h)) xs) (Nat.ble (Nat.succ n) e)) (Nat.ble n e))
-    (mkX d l (wst d l v) v))
-  (mid f m g e (Nat.pred n) z v)
-lemma binaryNode_all (f : ℕ → List W → Bool) (d : Bool) (l m g e n z : ℕ) (v : List W)
-    (go : (X → X → Bool) → List X → Bool) :
-    binaryNode (fun _ => true) f d l m g e n z v go = node f d l m g e n z v go := by
-  have eq (h : W → W → Nat → Nat → Nat → Nat → Nat → Bool) :
-      binaryPair (fun _ => true) h = pair h := funext₂ (binaryPair_all h)
-  simp only [binaryNode,node,eq]
-lemma binaryNode_union {U A B : Bool → Bool} (u : ∀ d, U d = (A d || B d))
-    (f : ℕ → List W → Bool) (d : Bool) (l m g e n z H : ℕ) (v : List W) :
-    (binaryNode A f d l m g e n z v (fun h xs => pairsC H h (fs xs)) ||
-     binaryNode B f d l m g e n z v (fun h xs => pairsC H h (fs xs))) =
-     binaryNode U f d l m g e n z v (fun h xs => pairsC H h (fs xs)) := by
-  simp only [binaryNode,combineChoice,pairsUnion,binaryPair_union u]
-def binaryTop (P : Bool → Bool) (l m g K H ph k t z : ℕ) (v : List W) : Bool :=
-  Bool.rec (motive := fun _ => Bool) (tst (pos t) l (Nat.sub (Nat.succ k) t) v (fun y =>
-    Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) false (mv (look l m g K) l m g k t z v y) (Nat.beq ph 1)) true
-      (binaryNode P (look1 l m g K K (Nat.sub k 1) t) (pos t) l m g (Nat.sub (Nat.sub k t) y) v.length z v (fun h xs => pairsC H h (fs xs))))) true (Nat.ble v.length 1)
-def binaryStart (P : Bool → Bool) (l m g B K t p H ph : ℕ) (v : List W) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false
-    (child (fun z r => binaryTop P l m g K H ph K t z r) g (fun h => h v) (Nat.sub B (sumc v)))
-    (Nat.ble v.length (Nat.sub (Nat.succ K) t))) (hasP p v)
-noncomputable def binaryCheck (P : Bool → Bool) (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) : Bool :=
-  (fun l => (fun m => (fun cuts => (fun g => (fun B => (fun p =>
-    frc (avl cuts m (rawL E)) (fun v => st l fun l => st m fun m => st g fun g => st B fun B => st p fun p =>
-      anySub (pos t) l v 0 (fun r => binaryStart P l m g B K t p H ph r)))
-    (pwr E Z)) (pL (Q.map fun e => 16 + (K - t - e.2)))) (pL (Q.map fun _ => 16))) (PZ Q)) (mz Z)) (lz Z)
-lemma binaryTop_all (l m g K H ph k t z : ℕ) (v : List W) :
-    binaryTop (fun _ => true) l m g K H ph k t z v = topC l m g K H ph k t z v := by
-  simp only [binaryTop,topC,binaryNode_all]
-lemma orFlag (x a b : Bool) :
-    (Bool.rec (motive := fun _ => Bool) x true a || Bool.rec (motive := fun _ => Bool) x true b) =
-    Bool.rec (motive := fun _ => Bool) x true (a||b) := by cases a <;> cases b <;> cases x <;> rfl
-lemma binaryTop_union {U A B : Bool → Bool} (h : ∀ w, U w = (A w || B w))
-    (l m g K H ph k t z : ℕ) (v : List W) :
-    (binaryTop A l m g K H ph k t z v || binaryTop B l m g K H ph k t z v) =
-    binaryTop U l m g K H ph k t z v := by
-  simp only [binaryTop,combineChoice,testUnion,Bool.or_self,orFlag,binaryNode_union h]
-lemma binaryStart_all (l m g B K t p H ph : ℕ) (v : List W) :
-    binaryStart (fun _ => true) l m g B K t p H ph v = startv l m g B K t p H ph v := by
-  simp only [binaryStart,startv,binaryTop_all]
-lemma binaryStart_union {U A B : Bool → Bool} (h : ∀ w, U w = (A w || B w))
-    (l m g b K t p H ph : ℕ) (v : List W) :
-    (binaryStart A l m g b K t p H ph v || binaryStart B l m g b K t p H ph v) =
-    binaryStart U l m g b K t p H ph v := by
-  simp only [binaryStart,child,st_eq,combineChoice,Bool.or_self,binaryTop_union h]
-lemma binaryCheck_all (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) :
-    binaryCheck (fun _ => true) E Q Z K t H ph = chk E Q Z K t H ph := by
-  simp only [binaryCheck,chk,frc_eq,st_eq,binaryStart_all]
-lemma binaryCheck_union {U A B : Bool → Bool} (h : ∀ w, U w = (A w || B w))
-    (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) :
-    (binaryCheck A E Q Z K t H ph || binaryCheck B E Q Z K t H ph) =
-    binaryCheck U E Q Z K t H ph := by
-  simp only [binaryCheck,frc_eq,st_eq,subUnion,binaryStart_union h]
-lemma binaryJoin {E Q : List (ℕ × ℕ)} {Z K t H ph : ℕ}
-    (ha : binaryCheck (!·) E Q Z K t H ph = false)
-    (ho : binaryCheck id E Q Z K t H ph = false) :
-    chk E Q Z K t H ph = false := by
-  have both (x : Bool) : true = ((!x) || id x) := by cases x <;> rfl
-  rw [←binaryCheck_all,←binaryCheck_union both,ha,ho]; rfl
-end
-end BinarySearch
-
-namespace InversionFree
-def bitsAt : List ℕ → ℕ → ℕ
-  | [], _ => 0
-  | i :: is, x => Nat.bit (x.testBit i) (bitsAt is x)
-
-lemma bitsAt_zero (is : List ℕ) : bitsAt is 0 = 0 := by
-  induction is with
-  | nil => simp [bitsAt,op]
-  | cons i is ih => simp [bitsAt, ih, Nat.bit]
-
-lemma bitsAt_xor (is : List ℕ) (a b : ℕ) : bitsAt is (a ^^^ b) = bitsAt is a ^^^ bitsAt is b := by
-  induction is with
-  | nil => simp [bitsAt,op]
-  | cons i is ih => simp only [bitsAt, Nat.testBit_xor, Nat.xor_bit, ih]
-
-lemma bitsAt_op (is : List ℕ) (d : Bool) (a b : ℕ) : bitsAt is (op d a b) = op d (bitsAt is a) (bitsAt is b) := by
-  cases d <;> induction is with
-  | nil => simp [bitsAt,op]
-  | cons i is ih =>
-      simp only [op, Bool.cond_false, Bool.cond_true, bitsAt, Nat.land_bit, Nat.lor_bit,
-        Nat.testBit_and, Nat.testBit_or] at ih ⊢
-      rw [ih]
-
-def wireOptions (ws : List ℕ) : List ℕ :=
-  ws.flatMap (fun a => ws.flatMap (fun b => [a &&& b, a ||| b]))
-
-lemma mem_wireOptions {ws : List ℕ} {a b : ℕ} (ha : a ∈ ws) (hb : b ∈ ws) (d : Bool) :
-    op d a b ∈ wireOptions ws := by
-  rw [wireOptions, List.mem_flatMap]
-  refine ⟨a,ha, List.mem_flatMap.2 ⟨b,hb,?_⟩⟩
-  cases d <;> simp [op]
-
-def InvClosed (m : ℕ) (S : List ℕ) : Prop := ∀ x ∈ S, x ^^^ m ∈ S
-
-lemma closed_extend {m : ℕ} {S : List ℕ} (cl : InvClosed m S) (y : ℕ) :
-    InvClosed m (y :: (y ^^^ m) :: S) := by
-  intro x hx
-  rcases List.mem_cons.1 hx with rfl | hx
-  · simp
-  rcases List.mem_cons.1 hx with rfl | hx
-  · simp [Nat.xor_assoc]
-  exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (cl x hx))
-
-def winPair (m T a b : ℕ) : Bool :=
-  (a &&& b == T) || (a ||| b == T) || (a &&& b == T ^^^ m) || (a ||| b == T ^^^ m)
-
-def oneMore (m T : ℕ) (S : List ℕ) : Bool :=
-  S.any fun a => S.any fun b => winPair m T a b
-
-lemma oneMore_hit {m T a b : ℕ} {S : List ℕ} (ha : a ∈ S) (hb : b ∈ S) (d : Bool)
-    (hit : op d a b = T ∨ op d a b ^^^ m = T) : oneMore m T S = true := by
-  have eq : op d a b = T ∨ op d a b = T ^^^ m := hit.imp_right fun h => by simp [← h]
-  unfold oneMore
-  refine List.any_eq_true.2 ⟨a,ha,List.any_eq_true.2 ⟨b,hb,?_⟩⟩
-  rcases eq with eq | eq <;> cases d <;> simp_all [op,winPair]
-
-def cleanWire (m y : ℕ) : ℕ := min y (y ^^^ m)
-lemma cleanWire_cases (m y : ℕ) : cleanWire m y = y ∨ cleanWire m y = y ^^^ m := by
-  unfold cleanWire
-  rw [Nat.min_def]
-  split <;> simp
-
-def cleanOptions (m : ℕ) (S : List ℕ) :=
-  ((wireOptions S).map (cleanWire m)).eraseDups
-
-lemma cleanInOptions {m a b : ℕ} {S : List ℕ} (ha : a ∈ S) (hb : b ∈ S) (d : Bool) :
-  cleanWire m (op d a b) ∈ cleanOptions m S := by
-  simp only [cleanOptions,List.mem_eraseDups,List.mem_map]
-  exact ⟨_,mem_wireOptions ha hb d,rfl⟩
-
-def shortScan (m T : ℕ) : ℕ → List ℕ → Bool
-  | 0, S => S.contains T
-  | 1, S => S.contains T || oneMore m T S
-  | k+2, S => S.contains T || (cleanOptions m S).any (fun y =>
-      !S.contains y && shortScan m T (k+1) (y :: (y ^^^ m) :: S))
-
-lemma shortScan_mem {m T : ℕ} {S : List ℕ} (h : T ∈ S) (k : ℕ) : shortScan m T k S = true := by
-  cases k with
-  | zero => simp [shortScan,h]
-  | succ k => cases k <;> simp [shortScan,h]
-
-lemma clean_covered {m y : ℕ} {S : List ℕ} (cl : InvClosed m S)
-    (h : cleanWire m y ∈ S) : y ∈ S := by
-  rcases cleanWire_cases m y with e | e <;> rw [e] at h
-  · exact h
-  · simpa using cl _ h
-
-lemma clean_ext_mem (m y : ℕ) (S : List ℕ) :
-    y ∈ cleanWire m y :: (cleanWire m y ^^^ m) :: S := by
-  rcases cleanWire_cases m y with h | h <;> simp [h]
-
-lemma Steps.projectShort {m T q u A} (st : Steps m T q u A) (rows : List ℕ) :
-    ∀ (S : List ℕ) (k : ℕ), InvClosed (bitsAt rows m) S →
-      (∀ x ∈ A, bitsAt rows x ∈ S) → q ≤ k + u → shortScan (bitsAt rows m) (bitsAt rows T) k S = true := by
-  induction st with
-  | done h => intro S k _ cover _; exact shortScan_mem (cover _ h) k
-  | @un q u A a ha h ih =>
-    intro S k cl cover cap
-    apply ih S k cl _ (by omega)
-    intro x hx
-    rcases hx with rfl | hx
-    · rw [bitsAt_xor]; exact cl _ (cover a ha)
-    · exact cover _ hx
-  | @bi q u A d a b ha hb h ih =>
-    intro S k cl cover cap
-    let mask := bitsAt rows m
-    let v := op d (bitsAt rows a) (bitsAt rows b)
-    let y := cleanWire mask v
-    have ev : bitsAt rows (op d a b) = v := bitsAt_op _ _ _ _
-    by_cases used : y ∈ S
-    · apply ih S k cl _ (by omega)
-      intro x hx
-      rcases hx with rfl | hx
-      · rw [ev]; exact clean_covered cl used
-      · exact cover _ hx
-    · have sign := h.signCount
-      have cov : ∀ x ∈ insert (op d a b) A, bitsAt rows x ∈ y :: (y ^^^ mask) :: S := by
-        intro x hx
-        rcases hx with rfl | hx
-        · rw [ev]; exact clean_ext_mem _ _ _
-        · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (cover x hx))
-      cases k with
-      | zero => omega
-      | succ k =>
-        have child := ih _ k (closed_extend cl y) cov (by omega)
-        cases k with
-        | zero =>
-          simp only [shortScan,List.contains_iff_mem,List.mem_cons] at child
-          simp only [shortScan,Bool.or_eq_true,List.contains_iff_mem]
-          rcases child with e | e | e
-          · right; apply oneMore_hit (cover _ ha) (cover _ hb) d
-            rcases cleanWire_cases mask v with ee | ee <;> dsimp [y] at e <;> rw [ee] at e
-            · exact Or.inl e.symm
-            · exact Or.inr e.symm
-          · right; apply oneMore_hit (cover _ ha) (cover _ hb) d
-            rcases cleanWire_cases mask v with ee | ee <;> dsimp [y] at e <;> rw [ee] at e
-            · exact Or.inr e.symm
-            · exact Or.inl (by simpa [v,mask] using e.symm)
-          · exact Or.inl e
-        | succ k =>
-          simp only [shortScan,Bool.or_eq_true,List.any_eq_true,Bool.and_eq_true]
-          exact Or.inr ⟨y,cleanInOptions (cover _ ha) (cover _ hb) d, by simpa using used,child⟩
-
-lemma shortScan_split {m T k : ℕ} {S cover : List ℕ} (hT : T ∉ S)
-    (hc : (cleanOptions m S).all (fun y => S.contains y || cover.contains y) = true)
-    (reject : ∀ y ∈ cover, shortScan m T (k+1) (y :: (y ^^^ m) :: S) = false) :
-    shortScan m T (k+2) S = false := by
-  simp only [shortScan, Bool.or_eq_false_iff, List.any_eq_false]
-  constructor
-  · simpa using hT
-  · intro y hy hnew
-    have cases := List.all_eq_true.1 hc y hy
-    simp only [Bool.or_eq_true, List.contains_iff_mem] at cases
-    rcases cases with old | h
-    · simp [old] at hnew
-    · simp [reject y h] at hnew
-
-def smallBank : List Nat := [0, 255, 170, 85, 204, 51, 240, 15]
+def floorGroup : List (ℕ × ℕ) := [(0,13)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma first0 : shortScan 255 23 2 (3 :: (3 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first1 : shortScan 255 23 2 (5 :: (5 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first2 : shortScan 255 23 2 (10 :: (10 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first3 : shortScan 255 23 2 (12 :: (12 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first4 : shortScan 255 23 2 (17 :: (17 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first5 : shortScan 255 23 2 (34 :: (34 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first6 : shortScan 255 23 2 (48 :: (48 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first7 : shortScan 255 23 2 (63 :: (63 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first8 : shortScan 255 23 2 (68 :: (68 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first9 : shortScan 255 23 2 (80 :: (80 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first10 : shortScan 255 23 2 (95 :: (95 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma first11 : shortScan 255 23 2 (119 :: (119 ^^^ 255) :: smallBank) = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem forbidsMajority : shortScan 255 23 3 smallBank = false := by
-  apply shortScan_split (cover := [3, 5, 10, 12, 17, 34, 48, 63, 68, 80, 95, 119]) (by decide +kernel) (by decide +kernel)
-  intro y hy
-  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hy
-  rcases hy with h | h | h | h | h | h | h | h | h | h | h | h
-  · subst y; exact first0
-  · subst y; exact first1
-  · subst y; exact first2
-  · subst y; exact first3
-  · subst y; exact first4
-  · subst y; exact first5
-  · subst y; exact first6
-  · subst y; exact first7
-  · subst y; exact first8
-  · subst y; exact first9
-  · subst y; exact first10
-  · subst y; exact first11
-def sampleOK (z : ℕ) (rows : List ℕ) : Bool :=
-  (bitsAt rows (mz z) == 255) && (bitsAt rows (tz z) == 23) &&
-  (rawL []).all (fun w => smallBank.contains (bitsAt rows (w &&& mz z)))
-
-lemma majoritySampleGrade {z : ℕ} {rows : List ℕ} (check : sampleOK z rows = true) (t : ℕ) :
-    HasGrade t (z,4) := by
-  simp only [sampleOK,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.contains_iff_mem] at check
-  obtain ⟨⟨hm,ht⟩,hw⟩ := check
-  have fixed : smallBank.all (fun w => smallBank.contains (w ^^^ 255)) = true := by decide +kernel
-  have cl : InvClosed (bitsAt rows (mz z)) smallBank := by
-    rw [hm]
-    intro x hx
-    exact List.contains_iff_mem.1 (List.all_eq_true.1 fixed x hx)
-  intro q u _ hq st
-  change q < 4+u at hq
-  change Steps (mz z) (tz z) q u (C (mz z) (WZ [] z)) at st
-  have cover : ∀ x ∈ C (mz z) (WZ [] z), bitsAt rows x ∈ smallBank := by
-    intro x hx
-    rcases hx with ⟨w,hw0,rfl⟩ | h
-    · exact hw w hw0
-    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h
-      rcases h with rfl | rfl
-      · rw [bitsAt_zero]; decide
-      · rw [hm]; decide
-  have done := Steps.projectShort st rows smallBank 3 cl cover (by omega)
-  rw [hm,ht,forbidsMajority] at done
-  contradiction
-
-def minorPart0 : List (ℕ × List ℕ) := [(24, [39, 7, 35, 3, 37, 5, 33, 1]), (36, [27, 11, 19, 3, 25, 9, 17, 1]), (48, [15, 7, 11, 3, 13, 5, 9, 1]), (66, [61, 13, 53, 5, 57, 9, 49, 1]), (68, [27, 11, 19, 3, 25, 9, 17, 1]), (72, [55, 7, 51, 3, 53, 5, 49, 1]), (80, [15, 7, 11, 3, 13, 5, 9, 1]), (88, [39, 7, 35, 3, 37, 5, 33, 1])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart0Ok : minorPart0.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart1 : List (ℕ × List ℕ) := [(96, [15, 7, 11, 3, 13, 5, 9, 1]), (100, [27, 11, 19, 3, 25, 9, 17, 1]), (112, [15, 7, 11, 3, 13, 5, 9, 1]), (129, [62, 46, 54, 38, 58, 42, 50, 34]), (132, [27, 11, 19, 3, 58, 42, 50, 34]), (136, [23, 7, 19, 3, 54, 38, 50, 34]), (144, [15, 7, 11, 3, 46, 38, 42, 34]), (160, [15, 7, 11, 3, 30, 22, 26, 18])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart1Ok : minorPart1.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart2 : List (ℕ × List ℕ) := [(257, [62, 46, 54, 38, 60, 44, 52, 36]), (258, [61, 13, 53, 5, 60, 12, 52, 4]), (264, [55, 7, 53, 5, 54, 6, 52, 4]), (272, [15, 7, 13, 5, 46, 38, 44, 36]), (288, [31, 23, 29, 21, 30, 22, 28, 20]), (384, [62, 30, 46, 14, 54, 22, 38, 6]), (385, [62, 30, 46, 14, 54, 22, 38, 6]), (513, [62, 46, 58, 42, 60, 44, 56, 40])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart2Ok : minorPart2.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart3 : List (ℕ × List ℕ) := [(514, [61, 45, 57, 41, 60, 44, 56, 40]), (516, [59, 43, 57, 41, 58, 42, 56, 40]), (528, [47, 43, 45, 41, 46, 42, 44, 40]), (544, [15, 11, 13, 9, 30, 26, 28, 24]), (640, [62, 30, 46, 14, 58, 26, 42, 10]), (641, [62, 30, 46, 14, 58, 26, 42, 10]), (768, [62, 30, 46, 14, 60, 28, 44, 12]), (769, [62, 30, 46, 14, 60, 28, 44, 12])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart3Ok : minorPart3.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart4 : List (ℕ × List ℕ) := [(1025, [62, 54, 58, 50, 60, 52, 56, 48]), (1026, [61, 53, 57, 49, 60, 52, 56, 48]), (1028, [59, 51, 57, 49, 58, 50, 56, 48]), (1032, [55, 51, 53, 49, 54, 50, 52, 48]), (1056, [31, 19, 29, 17, 30, 18, 28, 16]), (1152, [62, 30, 54, 22, 58, 26, 50, 18]), (1153, [62, 30, 54, 22, 58, 26, 50, 18]), (1280, [31, 23, 29, 21, 30, 22, 28, 20])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart4Ok : minorPart4.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart5 : List (ℕ × List ℕ) := [(1281, [62, 30, 54, 22, 60, 28, 52, 20]), (1282, [61, 29, 53, 21, 60, 28, 52, 20]), (1288, [55, 23, 53, 21, 54, 22, 52, 20]), (1312, [31, 23, 29, 21, 30, 22, 28, 20]), (1536, [62, 30, 58, 26, 60, 28, 56, 24]), (1537, [62, 30, 58, 26, 60, 28, 56, 24]), (2049, [62, 54, 58, 50, 60, 52, 56, 48]), (2050, [61, 53, 57, 49, 60, 52, 56, 48])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart5Ok : minorPart5.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart6 : List (ℕ × List ℕ) := [(2052, [59, 51, 57, 49, 58, 50, 56, 48]), (2056, [55, 51, 53, 49, 54, 50, 52, 48]), (2064, [47, 43, 45, 41, 46, 42, 44, 40]), (2176, [62, 46, 54, 38, 58, 42, 50, 34]), (2177, [62, 46, 54, 38, 58, 42, 50, 34]), (2304, [62, 46, 54, 38, 60, 44, 52, 36]), (2305, [62, 46, 54, 38, 60, 44, 52, 36]), (2560, [47, 43, 45, 41, 46, 42, 44, 40])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart6Ok : minorPart6.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart7 : List (ℕ × List ℕ) := [(2561, [62, 46, 58, 42, 60, 44, 56, 40]), (2562, [61, 45, 57, 41, 60, 44, 56, 40]), (2564, [59, 43, 57, 41, 58, 42, 56, 40]), (2576, [47, 43, 45, 41, 46, 42, 44, 40]), (3072, [55, 51, 53, 49, 54, 50, 52, 48]), (3073, [62, 54, 58, 50, 60, 52, 56, 48]), (3074, [61, 53, 57, 49, 60, 52, 56, 48]), (3076, [59, 51, 57, 49, 58, 50, 56, 48])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart7Ok : minorPart7.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorPart8 : List (ℕ × List ℕ) := [(3080, [55, 51, 53, 49, 54, 50, 52, 48])]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma minorPart8Ok : minorPart8.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
-def minorRows := (((minorPart0 ++ minorPart1) ++ (minorPart2 ++ minorPart3)) ++ ((minorPart4 ++ minorPart5) ++ (minorPart6 ++ (minorPart7 ++ minorPart8))))
-lemma minorRowsOk : minorRows.all (fun p => sampleOK p.1 p.2) = true := by
-  simp only [minorRows,List.all_append,minorPart0Ok, minorPart1Ok, minorPart2Ok, minorPart3Ok, minorPart4Ok, minorPart5Ok, minorPart6Ok, minorPart7Ok, minorPart8Ok, Bool.and_self]
-def hasMinor (z : ℕ) : Bool := minorRows.any (fun p => p.1 == z)
-lemma minorGrade {z : ℕ} (h : hasMinor z = true) (t : ℕ) : HasGrade t (z,4) := by
-  obtain ⟨⟨f,rows⟩,hf,eq⟩ := List.any_eq_true.1 h
-  have fe : f = z := beq_iff_eq.1 eq
-  subst f
-  exact majoritySampleGrade (List.all_eq_true.1 minorRowsOk _ hf) t
-
-def strengthened (t : ℕ) (e : ℕ × ℕ) : ℕ × ℕ :=
-  (e.1, if hasMinor e.1 then max 4 (e.2+1-t) else e.2+1-t)
-
-lemma strengthenGrade {t : ℕ} {e : ℕ × ℕ} (base : HasGrade t (gradedRow t e)) :
-    HasGrade t (strengthened t e) := by
-  rcases e with ⟨z,h⟩
-  cases choice : hasMinor z with
-  | false => simpa [strengthened,gradedRow,choice] using base
-  | true =>
-    by_cases low : h+1-t ≤ 4
-    · simpa [strengthened,choice,max_eq_left low] using minorGrade choice t
-    · simpa [strengthened,gradedRow,choice,max_eq_right (by omega : 4 ≤ h+1-t)] using base
-
-end InversionFree
-
-def floorPiece0 : List (ℕ × ℕ × ℕ) := [(0,0x1004010004,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece0Ok : floorPiece0.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece1 : List (ℕ × ℕ × ℕ) := [(0,0x4010100080,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece1Ok : floorPiece1.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece2 : List (ℕ × ℕ × ℕ) := [(0,0x10040201000,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece2Ok : floorPiece2.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece3 : List (ℕ × ℕ × ℕ) := [(0,0x202002000,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece3Ok : floorPiece3.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece4 : List (ℕ × ℕ × ℕ) := [(0,0xada9cecf7b,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece4Ok : floorPiece4.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece5 : List (ℕ × ℕ × ℕ) := [(1,0x1004010004,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece5Ok : floorPiece5.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece6 : List (ℕ × ℕ × ℕ) := [(1,0x4010100080,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece6Ok : floorPiece6.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece7 : List (ℕ × ℕ × ℕ) := [(1,0x10040201000,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece7Ok : floorPiece7.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece8 : List (ℕ × ℕ × ℕ) := [(1,0x202002000,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece8Ok : floorPiece8.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece9 : List (ℕ × ℕ × ℕ) := [(1,0xada9cecf7b,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece9Ok : floorPiece9.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece10 : List (ℕ × ℕ × ℕ) := [(2,0x1004010004,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece10Ok : floorPiece10.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece11 : List (ℕ × ℕ × ℕ) := [(2,0x4010100080,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece11Ok : floorPiece11.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece12 : List (ℕ × ℕ × ℕ) := [(2,0x10040201000,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece12Ok : floorPiece12.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece13 : List (ℕ × ℕ × ℕ) := [(2,0x202002000,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece13Ok : floorPiece13.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece14 : List (ℕ × ℕ × ℕ) := [(2,0xada9cecf7b,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece14Ok : floorPiece14.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece15 : List (ℕ × ℕ × ℕ) := [(3,0x0,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece15Ok : floorPiece15.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece16 : List (ℕ × ℕ × ℕ) := [(3,0x1ffffffffff,0)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece16Ok : floorPiece16.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece17 : List (ℕ × ℕ × ℕ) := [(4,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece17Ok : floorPiece17.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece18 : List (ℕ × ℕ × ℕ) := [(5,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece18Ok : floorPiece18.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece19 : List (ℕ × ℕ × ℕ) := [(6,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece19Ok : floorPiece19.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece20 : List (ℕ × ℕ × ℕ) := [(7,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece20Ok : floorPiece20.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece21 : List (ℕ × ℕ × ℕ) := [(8,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece21Ok : floorPiece21.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece22 : List (ℕ × ℕ × ℕ) := [(9,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece22Ok : floorPiece22.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece23 : List (ℕ × ℕ × ℕ) := [(10,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece23Ok : floorPiece23.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece24 : List (ℕ × ℕ × ℕ) := [(11,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece24Ok : floorPiece24.all (okS cut3 0 12) = true := by decide +kernel
-def floorPiece25 : List (ℕ × ℕ × ℕ) := [(12,0x1ffffffffff,1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma floorPiece25Ok : floorPiece25.all (okS cut3 0 12) = true := by decide +kernel
-def floorPieces := ((((floorPiece0 ++ (floorPiece1 ++ floorPiece2)) ++ (floorPiece3 ++ (floorPiece4 ++ floorPiece5))) ++ ((floorPiece6 ++ (floorPiece7 ++ floorPiece8)) ++ ((floorPiece9 ++ floorPiece10) ++ (floorPiece11 ++ floorPiece12)))) ++ (((floorPiece13 ++ (floorPiece14 ++ floorPiece15)) ++ (floorPiece16 ++ (floorPiece17 ++ floorPiece18))) ++ ((floorPiece19 ++ (floorPiece20 ++ floorPiece21)) ++ ((floorPiece22 ++ floorPiece23) ++ (floorPiece24 ++ floorPiece25)))))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma iroot : Imp [] 0 13 := imp_run floorPieces bounds3 (by decide +kernel) (appS (appS (appS (appS floorPiece0Ok (appS floorPiece1Ok floorPiece2Ok)) (appS floorPiece3Ok (appS floorPiece4Ok floorPiece5Ok))) (appS (appS floorPiece6Ok (appS floorPiece7Ok floorPiece8Ok)) (appS (appS floorPiece9Ok floorPiece10Ok) (appS floorPiece11Ok floorPiece12Ok)))) (appS (appS (appS floorPiece13Ok (appS floorPiece14Ok floorPiece15Ok)) (appS floorPiece16Ok (appS floorPiece17Ok floorPiece18Ok))) (appS (appS floorPiece19Ok (appS floorPiece20Ok floorPiece21Ok)) (appS (appS floorPiece22Ok floorPiece23Ok) (appS floorPiece24Ok floorPiece25Ok)))))
+lemma floorTest : floorGroup.all (fun e => okE [] (pr cut3 e.1) e) = true := by decide +kernel
+lemma iroot : Imp [] 0 13 := okAll floorTest bounds3 (0,13) (by decide)
 lemma sg1cut0 : ∀ e ∈ cut0, HasGrade 1 (gradedRow 1 e) := by simp [cut0]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5776,7 +5153,15 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma sg1face1part5Test : face1part5.all (gradeTest 1 cut0) = true := by decide +kernel
 lemma sg1face1part5 : ∀ e ∈ face1part5, HasGrade 1 (gradedRow 1 e) := addGrades face1part5Bound sg1cut0 sg1face1part5Test
-lemma sg1cut1 : ∀ e ∈ cut1, HasGrade 1 (gradedRow 1 e) := joinGrades (joinGrades (joinGrades sg1face1part0 (joinGrades sg1face1part1 sg1face1part2)) (joinGrades sg1face1part3 (joinGrades sg1face1part4 sg1face1part5))) sg1cut0
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma sg1face1part6Test : face1part6.all (gradeTest 1 cut0) = true := by decide +kernel
+lemma sg1face1part6 : ∀ e ∈ face1part6, HasGrade 1 (gradedRow 1 e) := addGrades face1part6Bound sg1cut0 sg1face1part6Test
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma sg1face1part7Test : face1part7.all (gradeTest 1 cut0) = true := by decide +kernel
+lemma sg1face1part7 : ∀ e ∈ face1part7, HasGrade 1 (gradedRow 1 e) := addGrades face1part7Bound sg1cut0 sg1face1part7Test
+lemma sg1cut1 : ∀ e ∈ cut1, HasGrade 1 (gradedRow 1 e) := joinGrades (joinGrades (joinGrades (joinGrades sg1face1part0 sg1face1part1) (joinGrades sg1face1part2 sg1face1part3)) (joinGrades (joinGrades sg1face1part4 sg1face1part5) (joinGrades sg1face1part6 sg1face1part7))) sg1cut0
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma sg1face2part0Test : face2part0.all (gradeTest 1 cut1) = true := by decide +kernel
@@ -5842,163 +5227,53 @@ lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
   exact sg1cut3 v hv
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p0Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x4 0 = false := by decide +kernel
+lemma gcheck1p0 : BinarySearch.chk [] table1 0 13 1 0x2 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p0Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x4 0 = false := by decide +kernel
+lemma gcheck1p1 : BinarySearch.chk [] table1 0 13 1 0x4 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p0 : BinarySearch.chk [] table1 0 13 1 0x4 0 = false := BinarySearch.binaryJoin gcheck1p0Conj gcheck1p0Disj
+lemma gcheck1p2 : BinarySearch.chk [] table1 0 13 1 0x8 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p1Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x80 0 = false := by decide +kernel
+lemma gcheck1p3 : BinarySearch.chk [] table1 0 13 1 0x10 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p1Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x80 0 = false := by decide +kernel
+lemma gcheck1p4 : BinarySearch.chk [] table1 0 13 1 0x20 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p1 : BinarySearch.chk [] table1 0 13 1 0x80 0 = false := BinarySearch.binaryJoin gcheck1p1Conj gcheck1p1Disj
+lemma gcheck1p5 : BinarySearch.chk [] table1 0 13 1 0x40 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p2Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x1000 0 = false := by decide +kernel
+lemma gcheck1p6 : BinarySearch.chk [] table1 0 13 1 0x400 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p2Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x1000 0 = false := by decide +kernel
+lemma gcheck1p7 : BinarySearch.chk [] table1 0 13 1 0x8000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p2 : BinarySearch.chk [] table1 0 13 1 0x1000 0 = false := BinarySearch.binaryJoin gcheck1p2Conj gcheck1p2Disj
+lemma gcheck1p8 : BinarySearch.chk [] table1 0 13 1 0x20000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p3Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x2000 0 = false := by decide +kernel
+lemma gcheck1p9 : BinarySearch.chk [] table1 0 13 1 0x40000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p3Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x2000 0 = false := by decide +kernel
+lemma gcheck1p10 : BinarySearch.chk [] table1 0 13 1 0x80000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p3 : BinarySearch.chk [] table1 0 13 1 0x2000 0 = false := BinarySearch.binaryJoin gcheck1p3Conj gcheck1p3Disj
+lemma gcheck1p11 : BinarySearch.chk [] table1 0 13 1 0x200000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p4Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x10000 0 = false := by decide +kernel
+lemma gcheck1p12 : BinarySearch.chk [] table1 0 13 1 0x800000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p4Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x10000 0 = false := by decide +kernel
+lemma gcheck1p13 : BinarySearch.chk [] table1 0 13 1 0x1000000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p4 : BinarySearch.chk [] table1 0 13 1 0x10000 0 = false := BinarySearch.binaryJoin gcheck1p4Conj gcheck1p4Disj
+lemma gcheck1p14 : BinarySearch.chk [] table1 0 13 1 0x2000000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p5Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x100000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p5Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x100000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p5 : BinarySearch.chk [] table1 0 13 1 0x100000 0 = false := BinarySearch.binaryJoin gcheck1p5Conj gcheck1p5Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p6Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x200000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p6Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x200000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p6 : BinarySearch.chk [] table1 0 13 1 0x200000 0 = false := BinarySearch.binaryJoin gcheck1p6Conj gcheck1p6Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p7Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x2000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p7Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x2000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p7 : BinarySearch.chk [] table1 0 13 1 0x2000000 0 = false := BinarySearch.binaryJoin gcheck1p7Conj gcheck1p7Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p8Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x4000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p8Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x4000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p8 : BinarySearch.chk [] table1 0 13 1 0x4000000 0 = false := BinarySearch.binaryJoin gcheck1p8Conj gcheck1p8Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p9Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x10000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p9Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x10000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p9 : BinarySearch.chk [] table1 0 13 1 0x10000000 0 = false := BinarySearch.binaryJoin gcheck1p9Conj gcheck1p9Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p10Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x40000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p10Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x40000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p10 : BinarySearch.chk [] table1 0 13 1 0x40000000 0 = false := BinarySearch.binaryJoin gcheck1p10Conj gcheck1p10Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p11Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x200000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p11Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x200000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p11 : BinarySearch.chk [] table1 0 13 1 0x200000000 0 = false := BinarySearch.binaryJoin gcheck1p11Conj gcheck1p11Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p12Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x1000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p12Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x1000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p12 : BinarySearch.chk [] table1 0 13 1 0x1000000000 0 = false := BinarySearch.binaryJoin gcheck1p12Conj gcheck1p12Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p13Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x4000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p13Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x4000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p13 : BinarySearch.chk [] table1 0 13 1 0x4000000000 0 = false := BinarySearch.binaryJoin gcheck1p13Conj gcheck1p13Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p14Conj : BinarySearch.binaryCheck (!·) [] table1 0 13 1 0x10000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p14Disj : BinarySearch.binaryCheck id [] table1 0 13 1 0x10000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p14 : BinarySearch.chk [] table1 0 13 1 0x10000000000 0 = false := BinarySearch.binaryJoin gcheck1p14Conj gcheck1p14Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p15w0 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 0) [] table1 0 13 1 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p15w1 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 1) [] table1 0 13 1 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p15w2 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 2) [] table1 0 13 1 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p15w3 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 3) [] table1 0 13 1 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p15w4 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 4) [] table1 0 13 1 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p15w5 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 5) [] table1 0 13 1 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck1p15 : BinarySearch.chk [] table1 0 13 1 0xada9cecf7b 1 = false := by
-  rw [←BinarySearch.sliceCheck_all]
-  exact BinarySearch.sliceJoin BinarySearch.allUnaryBuckets (BinarySearch.sliceJoin (fun _ => rfl) gcheck1p15w0 (BinarySearch.sliceJoin (fun _ => rfl) gcheck1p15w1 gcheck1p15w2)) (BinarySearch.sliceJoin (fun _ => rfl) gcheck1p15w3 (BinarySearch.sliceJoin (fun _ => rfl) gcheck1p15w4 gcheck1p15w5))
-def gm1 : List (ℕ × ℕ) := [(0x4,0), (0x80,0), (0x1000,0), (0x2000,0), (0x10000,0), (0x100000,0), (0x200000,0), (0x2000000,0), (0x4000000,0), (0x10000000,0), (0x40000000,0), (0x200000000,0), (0x1000000000,0), (0x4000000000,0), (0x10000000000,0), (0xada9cecf7b,1)]
+lemma gcheck1p15 : BinarySearch.chk [] table1 0 13 1 0x4517b81 1 = false := by decide +kernel
+def gm1 : List (ℕ × ℕ) := [(0x2,0), (0x4,0), (0x8,0), (0x10,0), (0x20,0), (0x40,0), (0x400,0), (0x8000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x200000,0), (0x800000,0), (0x1000000,0), (0x2000000,0), (0x4517b81,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm1covers : mFull gm1 = true := by decide +kernel
@@ -6049,7 +5324,15 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma sg2face1part5Test : face1part5.all (gradeTest 2 cut0) = true := by decide +kernel
 lemma sg2face1part5 : ∀ e ∈ face1part5, HasGrade 2 (gradedRow 2 e) := addGrades face1part5Bound sg2cut0 sg2face1part5Test
-lemma sg2cut1 : ∀ e ∈ cut1, HasGrade 2 (gradedRow 2 e) := joinGrades (joinGrades (joinGrades sg2face1part0 (joinGrades sg2face1part1 sg2face1part2)) (joinGrades sg2face1part3 (joinGrades sg2face1part4 sg2face1part5))) sg2cut0
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma sg2face1part6Test : face1part6.all (gradeTest 2 cut0) = true := by decide +kernel
+lemma sg2face1part6 : ∀ e ∈ face1part6, HasGrade 2 (gradedRow 2 e) := addGrades face1part6Bound sg2cut0 sg2face1part6Test
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma sg2face1part7Test : face1part7.all (gradeTest 2 cut0) = true := by decide +kernel
+lemma sg2face1part7 : ∀ e ∈ face1part7, HasGrade 2 (gradedRow 2 e) := addGrades face1part7Bound sg2cut0 sg2face1part7Test
+lemma sg2cut1 : ∀ e ∈ cut1, HasGrade 2 (gradedRow 2 e) := joinGrades (joinGrades (joinGrades (joinGrades sg2face1part0 sg2face1part1) (joinGrades sg2face1part2 sg2face1part3)) (joinGrades (joinGrades sg2face1part4 sg2face1part5) (joinGrades sg2face1part6 sg2face1part7))) sg2cut0
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma sg2face2part0Test : face2part0.all (gradeTest 2 cut1) = true := by decide +kernel
@@ -6108,170 +5391,60 @@ set_option maxHeartbeats 0 in
 lemma sg2face3part2Test : face3part2.all (gradeTest 2 cut2) = true := by decide +kernel
 lemma sg2face3part2 : ∀ e ∈ face3part2, HasGrade 2 (gradedRow 2 e) := addGrades face3part2Bound sg2cut2 sg2face3part2Test
 lemma sg2cut3 : ∀ e ∈ cut3, HasGrade 2 (gradedRow 2 e) := joinGrades (joinGrades sg2face3part0 (joinGrades sg2face3part1 sg2face3part2)) sg2cut2
-def table2 := pr (cut3.map (InversionFree.strengthened 2)) 0
+def table2 := pr (cut3.map (gradedRow 2)) 0
 lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
   intro e he
   obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact InversionFree.strengthenGrade (sg2cut3 v hv)
+  exact sg2cut3 v hv
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p0Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x4 0 = false := by decide +kernel
+lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x2 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p0Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x4 0 = false := by decide +kernel
+lemma gcheck2p1 : BinarySearch.chk [] table2 0 13 2 0x4 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x4 0 = false := BinarySearch.binaryJoin gcheck2p0Conj gcheck2p0Disj
+lemma gcheck2p2 : BinarySearch.chk [] table2 0 13 2 0x8 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p1Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x80 0 = false := by decide +kernel
+lemma gcheck2p3 : BinarySearch.chk [] table2 0 13 2 0x10 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p1Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x80 0 = false := by decide +kernel
+lemma gcheck2p4 : BinarySearch.chk [] table2 0 13 2 0x20 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p1 : BinarySearch.chk [] table2 0 13 2 0x80 0 = false := BinarySearch.binaryJoin gcheck2p1Conj gcheck2p1Disj
+lemma gcheck2p5 : BinarySearch.chk [] table2 0 13 2 0x40 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p2Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x1000 0 = false := by decide +kernel
+lemma gcheck2p6 : BinarySearch.chk [] table2 0 13 2 0x400 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p2Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x1000 0 = false := by decide +kernel
+lemma gcheck2p7 : BinarySearch.chk [] table2 0 13 2 0x8000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p2 : BinarySearch.chk [] table2 0 13 2 0x1000 0 = false := BinarySearch.binaryJoin gcheck2p2Conj gcheck2p2Disj
+lemma gcheck2p8 : BinarySearch.chk [] table2 0 13 2 0x20000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p3Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x2000 0 = false := by decide +kernel
+lemma gcheck2p9 : BinarySearch.chk [] table2 0 13 2 0x40000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p3Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x2000 0 = false := by decide +kernel
+lemma gcheck2p10 : BinarySearch.chk [] table2 0 13 2 0x80000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p3 : BinarySearch.chk [] table2 0 13 2 0x2000 0 = false := BinarySearch.binaryJoin gcheck2p3Conj gcheck2p3Disj
+lemma gcheck2p11 : BinarySearch.chk [] table2 0 13 2 0x200000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p4Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x10000 0 = false := by decide +kernel
+lemma gcheck2p12 : BinarySearch.chk [] table2 0 13 2 0x800000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p4Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x10000 0 = false := by decide +kernel
+lemma gcheck2p13 : BinarySearch.chk [] table2 0 13 2 0x1000000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p4 : BinarySearch.chk [] table2 0 13 2 0x10000 0 = false := BinarySearch.binaryJoin gcheck2p4Conj gcheck2p4Disj
+lemma gcheck2p14 : BinarySearch.chk [] table2 0 13 2 0x2000000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p5Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x100000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p5Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x100000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p5 : BinarySearch.chk [] table2 0 13 2 0x100000 0 = false := BinarySearch.binaryJoin gcheck2p5Conj gcheck2p5Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p6Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x200000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p6Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x200000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p6 : BinarySearch.chk [] table2 0 13 2 0x200000 0 = false := BinarySearch.binaryJoin gcheck2p6Conj gcheck2p6Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p7Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x2000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p7Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x2000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p7 : BinarySearch.chk [] table2 0 13 2 0x2000000 0 = false := BinarySearch.binaryJoin gcheck2p7Conj gcheck2p7Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p8Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x4000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p8Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x4000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p8 : BinarySearch.chk [] table2 0 13 2 0x4000000 0 = false := BinarySearch.binaryJoin gcheck2p8Conj gcheck2p8Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p9Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x10000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p9Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x10000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p9 : BinarySearch.chk [] table2 0 13 2 0x10000000 0 = false := BinarySearch.binaryJoin gcheck2p9Conj gcheck2p9Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p10Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x40000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p10Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x40000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p10 : BinarySearch.chk [] table2 0 13 2 0x40000000 0 = false := BinarySearch.binaryJoin gcheck2p10Conj gcheck2p10Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p11Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x200000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p11Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x200000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p11 : BinarySearch.chk [] table2 0 13 2 0x200000000 0 = false := BinarySearch.binaryJoin gcheck2p11Conj gcheck2p11Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p12Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x1000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p12Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x1000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p12 : BinarySearch.chk [] table2 0 13 2 0x1000000000 0 = false := BinarySearch.binaryJoin gcheck2p12Conj gcheck2p12Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p13Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x4000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p13Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x4000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p13 : BinarySearch.chk [] table2 0 13 2 0x4000000000 0 = false := BinarySearch.binaryJoin gcheck2p13Conj gcheck2p13Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p14Conj : BinarySearch.binaryCheck (!·) [] table2 0 13 2 0x10000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p14Disj : BinarySearch.binaryCheck id [] table2 0 13 2 0x10000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p14 : BinarySearch.chk [] table2 0 13 2 0x10000000000 0 = false := BinarySearch.binaryJoin gcheck2p14Conj gcheck2p14Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p15w0 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 0) [] table2 0 13 2 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p15w1 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 1) [] table2 0 13 2 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p15w2 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 2) [] table2 0 13 2 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p15w3 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 3) [] table2 0 13 2 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p15w4 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 4) [] table2 0 13 2 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p15w5 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 5) [] table2 0 13 2 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck2p15 : BinarySearch.chk [] table2 0 13 2 0xada9cecf7b 1 = false := by
-  rw [←BinarySearch.sliceCheck_all]
-  exact BinarySearch.sliceJoin BinarySearch.allUnaryBuckets (BinarySearch.sliceJoin (fun _ => rfl) gcheck2p15w0 (BinarySearch.sliceJoin (fun _ => rfl) gcheck2p15w1 gcheck2p15w2)) (BinarySearch.sliceJoin (fun _ => rfl) gcheck2p15w3 (BinarySearch.sliceJoin (fun _ => rfl) gcheck2p15w4 gcheck2p15w5))
-def gm2 : List (ℕ × ℕ) := [(0x4,0), (0x80,0), (0x1000,0), (0x2000,0), (0x10000,0), (0x100000,0), (0x200000,0), (0x2000000,0), (0x4000000,0), (0x10000000,0), (0x40000000,0), (0x200000000,0), (0x1000000000,0), (0x4000000000,0), (0x10000000000,0), (0xada9cecf7b,1)]
+lemma gcheck2p15 : BinarySearch.chk [] table2 0 13 2 0x4517b81 1 = false := by decide +kernel
+def gm2 : List (ℕ × ℕ) := [(0x2,0), (0x4,0), (0x8,0), (0x10,0), (0x20,0), (0x40,0), (0x400,0), (0x8000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x200000,0), (0x800000,0), (0x1000000,0), (0x2000000,0), (0x4517b81,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm2covers : mFull gm2 = true := by decide +kernel
@@ -6322,7 +5495,15 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma sg3face1part5Test : face1part5.all (gradeTest 3 cut0) = true := by decide +kernel
 lemma sg3face1part5 : ∀ e ∈ face1part5, HasGrade 3 (gradedRow 3 e) := addGrades face1part5Bound sg3cut0 sg3face1part5Test
-lemma sg3cut1 : ∀ e ∈ cut1, HasGrade 3 (gradedRow 3 e) := joinGrades (joinGrades (joinGrades sg3face1part0 (joinGrades sg3face1part1 sg3face1part2)) (joinGrades sg3face1part3 (joinGrades sg3face1part4 sg3face1part5))) sg3cut0
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma sg3face1part6Test : face1part6.all (gradeTest 3 cut0) = true := by decide +kernel
+lemma sg3face1part6 : ∀ e ∈ face1part6, HasGrade 3 (gradedRow 3 e) := addGrades face1part6Bound sg3cut0 sg3face1part6Test
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma sg3face1part7Test : face1part7.all (gradeTest 3 cut0) = true := by decide +kernel
+lemma sg3face1part7 : ∀ e ∈ face1part7, HasGrade 3 (gradedRow 3 e) := addGrades face1part7Bound sg3cut0 sg3face1part7Test
+lemma sg3cut1 : ∀ e ∈ cut1, HasGrade 3 (gradedRow 3 e) := joinGrades (joinGrades (joinGrades (joinGrades sg3face1part0 sg3face1part1) (joinGrades sg3face1part2 sg3face1part3)) (joinGrades (joinGrades sg3face1part4 sg3face1part5) (joinGrades sg3face1part6 sg3face1part7))) sg3cut0
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma sg3face2part0Test : face2part0.all (gradeTest 3 cut1) = true := by decide +kernel
@@ -6381,170 +5562,60 @@ set_option maxHeartbeats 0 in
 lemma sg3face3part2Test : face3part2.all (gradeTest 3 cut2) = true := by decide +kernel
 lemma sg3face3part2 : ∀ e ∈ face3part2, HasGrade 3 (gradedRow 3 e) := addGrades face3part2Bound sg3cut2 sg3face3part2Test
 lemma sg3cut3 : ∀ e ∈ cut3, HasGrade 3 (gradedRow 3 e) := joinGrades (joinGrades sg3face3part0 (joinGrades sg3face3part1 sg3face3part2)) sg3cut2
-def table3 := pr (cut3.map (InversionFree.strengthened 3)) 0
+def table3 := pr (cut3.map (gradedRow 3)) 0
 lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
   intro e he
   obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact InversionFree.strengthenGrade (sg3cut3 v hv)
+  exact sg3cut3 v hv
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p0Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x4 0 = false := by decide +kernel
+lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x2 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p0Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x4 0 = false := by decide +kernel
+lemma gcheck3p1 : BinarySearch.chk [] table3 0 13 3 0x4 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x4 0 = false := BinarySearch.binaryJoin gcheck3p0Conj gcheck3p0Disj
+lemma gcheck3p2 : BinarySearch.chk [] table3 0 13 3 0x8 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p1Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x80 0 = false := by decide +kernel
+lemma gcheck3p3 : BinarySearch.chk [] table3 0 13 3 0x10 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p1Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x80 0 = false := by decide +kernel
+lemma gcheck3p4 : BinarySearch.chk [] table3 0 13 3 0x20 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p1 : BinarySearch.chk [] table3 0 13 3 0x80 0 = false := BinarySearch.binaryJoin gcheck3p1Conj gcheck3p1Disj
+lemma gcheck3p5 : BinarySearch.chk [] table3 0 13 3 0x40 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p2Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x1000 0 = false := by decide +kernel
+lemma gcheck3p6 : BinarySearch.chk [] table3 0 13 3 0x400 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p2Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x1000 0 = false := by decide +kernel
+lemma gcheck3p7 : BinarySearch.chk [] table3 0 13 3 0x8000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p2 : BinarySearch.chk [] table3 0 13 3 0x1000 0 = false := BinarySearch.binaryJoin gcheck3p2Conj gcheck3p2Disj
+lemma gcheck3p8 : BinarySearch.chk [] table3 0 13 3 0x20000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p3Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x2000 0 = false := by decide +kernel
+lemma gcheck3p9 : BinarySearch.chk [] table3 0 13 3 0x40000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p3Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x2000 0 = false := by decide +kernel
+lemma gcheck3p10 : BinarySearch.chk [] table3 0 13 3 0x80000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p3 : BinarySearch.chk [] table3 0 13 3 0x2000 0 = false := BinarySearch.binaryJoin gcheck3p3Conj gcheck3p3Disj
+lemma gcheck3p11 : BinarySearch.chk [] table3 0 13 3 0x200000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p4Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x10000 0 = false := by decide +kernel
+lemma gcheck3p12 : BinarySearch.chk [] table3 0 13 3 0x800000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p4Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x10000 0 = false := by decide +kernel
+lemma gcheck3p13 : BinarySearch.chk [] table3 0 13 3 0x1000000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p4 : BinarySearch.chk [] table3 0 13 3 0x10000 0 = false := BinarySearch.binaryJoin gcheck3p4Conj gcheck3p4Disj
+lemma gcheck3p14 : BinarySearch.chk [] table3 0 13 3 0x2000000 0 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p5Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x100000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p5Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x100000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p5 : BinarySearch.chk [] table3 0 13 3 0x100000 0 = false := BinarySearch.binaryJoin gcheck3p5Conj gcheck3p5Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p6Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x200000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p6Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x200000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p6 : BinarySearch.chk [] table3 0 13 3 0x200000 0 = false := BinarySearch.binaryJoin gcheck3p6Conj gcheck3p6Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p7Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x2000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p7Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x2000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p7 : BinarySearch.chk [] table3 0 13 3 0x2000000 0 = false := BinarySearch.binaryJoin gcheck3p7Conj gcheck3p7Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p8Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x4000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p8Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x4000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p8 : BinarySearch.chk [] table3 0 13 3 0x4000000 0 = false := BinarySearch.binaryJoin gcheck3p8Conj gcheck3p8Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p9Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x10000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p9Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x10000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p9 : BinarySearch.chk [] table3 0 13 3 0x10000000 0 = false := BinarySearch.binaryJoin gcheck3p9Conj gcheck3p9Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p10Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x40000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p10Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x40000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p10 : BinarySearch.chk [] table3 0 13 3 0x40000000 0 = false := BinarySearch.binaryJoin gcheck3p10Conj gcheck3p10Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p11Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x200000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p11Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x200000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p11 : BinarySearch.chk [] table3 0 13 3 0x200000000 0 = false := BinarySearch.binaryJoin gcheck3p11Conj gcheck3p11Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p12Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x1000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p12Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x1000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p12 : BinarySearch.chk [] table3 0 13 3 0x1000000000 0 = false := BinarySearch.binaryJoin gcheck3p12Conj gcheck3p12Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p13Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x4000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p13Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x4000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p13 : BinarySearch.chk [] table3 0 13 3 0x4000000000 0 = false := BinarySearch.binaryJoin gcheck3p13Conj gcheck3p13Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p14Conj : BinarySearch.binaryCheck (!·) [] table3 0 13 3 0x10000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p14Disj : BinarySearch.binaryCheck id [] table3 0 13 3 0x10000000000 0 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p14 : BinarySearch.chk [] table3 0 13 3 0x10000000000 0 = false := BinarySearch.binaryJoin gcheck3p14Conj gcheck3p14Disj
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p15w0 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 0) [] table3 0 13 3 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p15w1 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 1) [] table3 0 13 3 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p15w2 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 2) [] table3 0 13 3 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p15w3 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 3) [] table3 0 13 3 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p15w4 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 4) [] table3 0 13 3 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p15w5 : BinarySearch.sliceCheck (BinarySearch.unaryBucket 5) [] table3 0 13 3 0xada9cecf7b 1 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma gcheck3p15 : BinarySearch.chk [] table3 0 13 3 0xada9cecf7b 1 = false := by
-  rw [←BinarySearch.sliceCheck_all]
-  exact BinarySearch.sliceJoin BinarySearch.allUnaryBuckets (BinarySearch.sliceJoin (fun _ => rfl) gcheck3p15w0 (BinarySearch.sliceJoin (fun _ => rfl) gcheck3p15w1 gcheck3p15w2)) (BinarySearch.sliceJoin (fun _ => rfl) gcheck3p15w3 (BinarySearch.sliceJoin (fun _ => rfl) gcheck3p15w4 gcheck3p15w5))
-def gm3 : List (ℕ × ℕ) := [(0x4,0), (0x80,0), (0x1000,0), (0x2000,0), (0x10000,0), (0x100000,0), (0x200000,0), (0x2000000,0), (0x4000000,0), (0x10000000,0), (0x40000000,0), (0x200000000,0), (0x1000000000,0), (0x4000000000,0), (0x10000000000,0), (0xada9cecf7b,1)]
+lemma gcheck3p15 : BinarySearch.chk [] table3 0 13 3 0x4517b81 1 = false := by decide +kernel
+def gm3 : List (ℕ × ℕ) := [(0x2,0), (0x4,0), (0x8,0), (0x10,0), (0x20,0), (0x40,0), (0x400,0), (0x8000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x200000,0), (0x800000,0), (0x1000000,0), (0x2000000,0), (0x4517b81,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm3covers : mFull gm3 = true := by decide +kernel
@@ -6575,8 +5646,8 @@ set_option maxHeartbeats 0 in
 lemma gcheck4p0 : chk [] (pr cut3 0) 0 13 4 0x0 1 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck4p1 : chk [] (pr cut3 0) 0 13 4 0x1ffffffffff 0 = false := by decide +kernel
-def gm4 : List (ℕ × ℕ) := [(0x0,1), (0x1ffffffffff,0)]
+lemma gcheck4p1 : chk [] (pr cut3 0) 0 13 4 0x7ffffff 0 = false := by decide +kernel
+def gm4 : List (ℕ × ℕ) := [(0x0,1), (0x7ffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm4covers : mFull gm4 = true := by decide +kernel
@@ -6593,8 +5664,8 @@ set_option maxHeartbeats 0 in
 lemma gcheck5p0 : chk [] (pr cut3 0) 0 13 5 0x0 1 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck5p1 : chk [] (pr cut3 0) 0 13 5 0x1ffffffffff 0 = false := by decide +kernel
-def gm5 : List (ℕ × ℕ) := [(0x0,1), (0x1ffffffffff,0)]
+lemma gcheck5p1 : chk [] (pr cut3 0) 0 13 5 0x7ffffff 0 = false := by decide +kernel
+def gm5 : List (ℕ × ℕ) := [(0x0,1), (0x7ffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm5covers : mFull gm5 = true := by decide +kernel
@@ -6611,8 +5682,8 @@ set_option maxHeartbeats 0 in
 lemma gcheck6p0 : chk [] (pr cut3 0) 0 13 6 0x0 1 = false := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck6p1 : chk [] (pr cut3 0) 0 13 6 0x1ffffffffff 0 = false := by decide +kernel
-def gm6 : List (ℕ × ℕ) := [(0x0,1), (0x1ffffffffff,0)]
+lemma gcheck6p1 : chk [] (pr cut3 0) 0 13 6 0x7ffffff 0 = false := by decide +kernel
+def gm6 : List (ℕ × ℕ) := [(0x0,1), (0x7ffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm6covers : mFull gm6 = true := by decide +kernel
@@ -6626,8 +5697,8 @@ lemma invalid6 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm6, gm6covers, checked6⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck7p0 : chk [] (pr cut3 0) 0 13 7 0x1ffffffffff 1 = false := by decide +kernel
-def gm7 : List (ℕ × ℕ) := [(0x1ffffffffff,1)]
+lemma gcheck7p0 : chk [] (pr cut3 0) 0 13 7 0x7ffffff 1 = false := by decide +kernel
+def gm7 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm7covers : mFull gm7 = true := by decide +kernel
@@ -6639,8 +5710,8 @@ lemma invalid7 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm7, gm7covers, checked7⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck8p0 : chk [] (pr cut3 0) 0 13 8 0x1ffffffffff 1 = false := by decide +kernel
-def gm8 : List (ℕ × ℕ) := [(0x1ffffffffff,1)]
+lemma gcheck8p0 : chk [] (pr cut3 0) 0 13 8 0x7ffffff 1 = false := by decide +kernel
+def gm8 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm8covers : mFull gm8 = true := by decide +kernel
@@ -6652,8 +5723,8 @@ lemma invalid8 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm8, gm8covers, checked8⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck9p0 : chk [] (pr cut3 0) 0 13 9 0x1ffffffffff 1 = false := by decide +kernel
-def gm9 : List (ℕ × ℕ) := [(0x1ffffffffff,1)]
+lemma gcheck9p0 : chk [] (pr cut3 0) 0 13 9 0x7ffffff 1 = false := by decide +kernel
+def gm9 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm9covers : mFull gm9 = true := by decide +kernel
@@ -6665,8 +5736,8 @@ lemma invalid9 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm9, gm9covers, checked9⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck10p0 : chk [] (pr cut3 0) 0 13 10 0x1ffffffffff 1 = false := by decide +kernel
-def gm10 : List (ℕ × ℕ) := [(0x1ffffffffff,1)]
+lemma gcheck10p0 : chk [] (pr cut3 0) 0 13 10 0x7ffffff 1 = false := by decide +kernel
+def gm10 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm10covers : mFull gm10 = true := by decide +kernel
@@ -6678,8 +5749,8 @@ lemma invalid10 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm10, gm10covers, checked10⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck11p0 : chk [] (pr cut3 0) 0 13 11 0x1ffffffffff 1 = false := by decide +kernel
-def gm11 : List (ℕ × ℕ) := [(0x1ffffffffff,1)]
+lemma gcheck11p0 : chk [] (pr cut3 0) 0 13 11 0x7ffffff 1 = false := by decide +kernel
+def gm11 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm11covers : mFull gm11 = true := by decide +kernel
@@ -6691,8 +5762,8 @@ lemma invalid11 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm11, gm11covers, checked11⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck12p0 : chk [] (pr cut3 0) 0 13 12 0x1ffffffffff 1 = false := by decide +kernel
-def gm12 : List (ℕ × ℕ) := [(0x1ffffffffff,1)]
+lemma gcheck12p0 : chk [] (pr cut3 0) 0 13 12 0x7ffffff 1 = false := by decide +kernel
+def gm12 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm12covers : mFull gm12 = true := by decide +kernel
@@ -6704,8 +5775,8 @@ lemma invalid12 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm12, gm12covers, checked12⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck13p0 : chk [] (pr cut3 0) 0 13 13 0x1ffffffffff 1 = false := by decide +kernel
-def gm13 : List (ℕ × ℕ) := [(0x1ffffffffff,1)]
+lemma gcheck13p0 : chk [] (pr cut3 0) 0 13 13 0x7ffffff 1 = false := by decide +kernel
+def gm13 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gm13covers : mFull gm13 = true := by decide +kernel

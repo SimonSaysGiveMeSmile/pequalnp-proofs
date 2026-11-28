@@ -50,7 +50,7 @@ jobs:
 
       - name: Check the circuit comparison by inverter count
         env:
-          LEAN_NUM_THREADS: "2"
+          LEAN_NUM_THREADS: "1"
         working-directory: lean
         run: |
           set -o pipefail
@@ -83,3 +83,11 @@ jobs:
           ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276676776 * 2 ^ 32 + 3934832768) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276676776 * 2 ^ 32 + 3934832768) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)
           CLAIM
           lake env .lake/build/bin/checklemma PEqualNP.Outside.L_meta_49371 "$RUNNER_TEMP/statement.txt" check
+
+      - name: Record hosted compiler resource use
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/density.log" ]; then
+            tail -n 24 "$RUNNER_TEMP/density.log"
+          fi
+          cat /sys/fs/cgroup/memory.events || true
