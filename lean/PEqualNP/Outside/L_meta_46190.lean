@@ -2343,17 +2343,17 @@ def p3 : Pool R T := checkedPool s3 []
   (0xf0f00000f0f0000, 4, 0, [0xaaaaaaaaaaaaaaaa, 0xcccccccccccccccc, 0xf0f0f0f0f0f0f0f0, 0xff00ff00ff00ff00, 0xffff0000ffff0000]) (by decide +kernel)
 def w5 := combineObserved 1 w0 w2
 def v0 : Closed T 6 := closeState (raw := R) properPN 6 [w0, w1, w2, w5, w3, w4]
-  (fun h => chooseRoute #[p0, p1, p2, p3] #[] ((((0x6c2a0c1000 : Nat) >>> (((h / 7 + (((0x320c4 : Nat) >>> ((h % 7) * 3)) &&& 7)) % 21) * 2)) &&& 3))) (by decide +kernel)
+  (fun h => chooseRoute #[usePool p0, usePool p1, usePool p2, usePool p3] #[] ((((0x6c2a0c1000 : Nat) >>> (((h / 7 + (((0x320c4 : Nat) >>> ((h % 7) * 3)) &&& 7)) % 21) * 2)) &&& 3))) (by decide +kernel)
 def w6 := combineObserved 2 w1 w2
 def v1 : Closed T 6 := closeState (raw := R) properPN 6 [w6, w0, w1, w2, w3, w4]
-  (fun h => chooseRoute #[p0, p1, p2, p3] #[] ((((0xce120049002 : Nat) >>> (((h / 8 + (((0x16f10204 : Nat) >>> ((h % 8) * 4)) &&& 15)) % 23) * 2)) &&& 3))) (by decide +kernel)
+  (fun h => chooseRoute #[usePool p0, usePool p1, usePool p2, usePool p3] #[] ((((0xce120049002 : Nat) >>> (((h / 8 + (((0x16f10204 : Nat) >>> ((h % 8) * 4)) &&& 15)) % 23) * 2)) &&& 3))) (by decide +kernel)
 theorem s4 : Slice true R T 0xffff0000ffff 5 :=
   slice_correct (ms := fixRows 16 0) (by decide +kernel)
     (by decide +kernel) (proper_of _ (by decide)) Source38533B1.low
 def p4 : Pool R T := checkedPool s4 []
   (0xffff0000ffff, 5, 0, [0xaaaaaaaaaaaaaaaa, 0xcccccccccccccccc, 0xf0f0f0f0f0f0f0f0, 0xff00ff00ff00ff00, 0xffff0000ffff0000]) (by decide +kernel)
 def v2 : Closed T 7 := closeState (raw := R) properPN 7 [w0, w1, w2, w3, w4]
-  (fun h => chooseRoute #[p0, p1, p2, p4, p3] #[v1, v0] ((((((0x5414a149840800 : Nat) <<< 64) ||| 0x2002020b1418480) >>> (((h / 14 + (((0x80e04033210101 : Nat) >>> ((h % 14) * 4)) &&& 15)) % 41) * 3)) &&& 7))) (by decide +kernel)
+  (fun h => chooseRoute #[usePool p0, usePool p1, usePool p2, usePool p4, usePool p3] #[v1, v0] ((((((0x5414a149840800 : Nat) <<< 64) ||| 0x2002020b1418480) >>> (((h / 14 + (((0x80e04033210101 : Nat) >>> ((h % 14) * 4)) &&& 15)) % 41) * 3)) &&& 7))) (by decide +kernel)
 theorem low : Lower true R T 8 :=
   fromClosed v2 (by decide +kernel) [(0xaaaaaaaaaaaaaaaa, 2, 3), (0xcccccccccccccccc, 1, 3), (0xf0f0f0f0f0f0f0f0, 1, 5), (0xff00ff00ff00ff00, 6, 14), (0xffff0000ffff0000, 6, 22)]
     (proper_of _ (by decide)) (by decide +kernel) (by decide)
