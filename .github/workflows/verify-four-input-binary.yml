@@ -1,9 +1,9 @@
-name: Check the four-input binary-gate lower bounds
+name: Check the signed symmetries of four-input circuits
 
 on:
   push:
     branches:
-      - ci/four-input-binary-bounds
+      - ci/four-input-signed-symmetry
     paths: ['lean/PEqualNP/Research/FourInputBinary.lean', '.github/workflows/verify-four-input-binary.yml']
 
 permissions:
@@ -40,14 +40,7 @@ jobs:
         run: |
           set -o pipefail
           lake build PEqualNP.Defs
-          python3 - <<'PROOF'
-          from pathlib import Path
-          import os
-          src=Path('PEqualNP/Research/FourInputBinary.lean').read_text()
-          dst=Path(os.environ['RUNNER_TEMP'])/'FourInputSoundness.lean'
-          dst.write_text(src.split('def fourBank :',1)[0]+'\nend FourInputs\nend PEqualNP.Research.FourInputBinary\n')
-          PROOF
-          if ! { lake env lean -j2 "$RUNNER_TEMP/FourInputSoundness.lean" && lake env lean -j2 --profile -Dprofiler.threshold=1000 PEqualNP/Research/FourInputBinary.lean; } 2>&1 | tee "$RUNNER_TEMP/four-input.log"; then
+          if ! lake env lean -j1 --profile -Dprofiler.threshold=1000 PEqualNP/Research/FourInputBinary.lean 2>&1 | tee "$RUNNER_TEMP/four-input.log"; then
             python3 - <<'PYERROR'
           import os
           from pathlib import Path
