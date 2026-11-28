@@ -1,9 +1,9 @@
-name: Check deletion of an essential input gate
+name: Check transfer of a nine-gate signed restriction
 
 on:
   push:
     branches:
-      - ci/essential-input-deletion
+      - ci/signed-restriction-transfer
     paths: ['lean/PEqualNP/Research/FourInputBinary.lean', '.github/workflows/verify-four-input-binary.yml']
 
 permissions:
@@ -13,7 +13,7 @@ jobs:
   proof:
     if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Fetch the fork commit
         run: |
@@ -35,7 +35,7 @@ jobs:
         working-directory: lean
         run: lake exe cache get
 
-      - name: Check deletion of an essential input gate and the eleven applications
+      - name: Check transfer of a nine-gate signed restriction and the eleven applications
         working-directory: lean
         run: |
           set -o pipefail
