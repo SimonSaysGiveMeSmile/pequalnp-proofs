@@ -1,9 +1,9 @@
-name: Check 42 additional cube restrictions for 43368
+name: Replay the ordered circuit certificates for 43368
 
 on:
   push:
     branches:
-      - ci/identified-cubes43368
+      - ci/ordered-circuit-checks43368
     paths: ['lean/PEqualNP/Outside/L_meta_43368.lean', '.github/workflows/verify-circuit43368.yml']
 
 concurrency:

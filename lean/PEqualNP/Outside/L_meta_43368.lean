@@ -5098,6 +5098,9 @@ lemma gradeWeak {z h t : ℕ} (floor : Imp [] z h) : HasGrade t (z,h-t) := by
   obtain ⟨k,v,S,hk,_,_,hS,hl⟩ := st.liveCount
   exact floor k (by omega) (hl.sol.mono le_rfl hS)
 def floorGroup : List (ℕ × ℕ) := [(0,12)]
+-- Check successive finite obstructions in a fixed order. Each conjunction records
+-- two adjacent gate-budget results. This ordering follows the observation in
+-- Anton Eklund’s L-meta-49427, https://github.com/open-goat/pequalnp-proofs/pull/56860.
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma floorTest : floorGroup.all (fun e => okE [] (pr cut3 e.1) e) = true := by decide +kernel
@@ -5504,52 +5507,84 @@ lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
   · exact InversionFree.extraGrade 1 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p0 : BinarySearch.chk [] table1 0 12 1 0x400 0 = false := by decide +kernel
+private theorem gcheck1p0WithPrevious : (floorGroup.all (fun e => okE [] (pr cut3 e.1) e) = true) ∧ (BinarySearch.chk [] table1 0 12 1 0x400 0 = false) :=
+  ⟨floorTest, by decide +kernel⟩
+lemma gcheck1p0 : BinarySearch.chk [] table1 0 12 1 0x400 0 = false := gcheck1p0WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p1 : BinarySearch.chk [] table1 0 12 1 0x1000 0 = false := by decide +kernel
+private theorem gcheck1p1WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x400 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x1000 0 = false) :=
+  ⟨gcheck1p0, by decide +kernel⟩
+lemma gcheck1p1 : BinarySearch.chk [] table1 0 12 1 0x1000 0 = false := gcheck1p1WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p2 : BinarySearch.chk [] table1 0 12 1 0x4000 0 = false := by decide +kernel
+private theorem gcheck1p2WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x1000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x4000 0 = false) :=
+  ⟨gcheck1p1, by decide +kernel⟩
+lemma gcheck1p2 : BinarySearch.chk [] table1 0 12 1 0x4000 0 = false := gcheck1p2WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p3 : BinarySearch.chk [] table1 0 12 1 0x20000 0 = false := by decide +kernel
+private theorem gcheck1p3WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x4000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x20000 0 = false) :=
+  ⟨gcheck1p2, by decide +kernel⟩
+lemma gcheck1p3 : BinarySearch.chk [] table1 0 12 1 0x20000 0 = false := gcheck1p3WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p4 : BinarySearch.chk [] table1 0 12 1 0x40000 0 = false := by decide +kernel
+private theorem gcheck1p4WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x20000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x40000 0 = false) :=
+  ⟨gcheck1p3, by decide +kernel⟩
+lemma gcheck1p4 : BinarySearch.chk [] table1 0 12 1 0x40000 0 = false := gcheck1p4WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p5 : BinarySearch.chk [] table1 0 12 1 0x80000 0 = false := by decide +kernel
+private theorem gcheck1p5WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x40000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x80000 0 = false) :=
+  ⟨gcheck1p4, by decide +kernel⟩
+lemma gcheck1p5 : BinarySearch.chk [] table1 0 12 1 0x80000 0 = false := gcheck1p5WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p6 : BinarySearch.chk [] table1 0 12 1 0x100000 0 = false := by decide +kernel
+private theorem gcheck1p6WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x80000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x100000 0 = false) :=
+  ⟨gcheck1p5, by decide +kernel⟩
+lemma gcheck1p6 : BinarySearch.chk [] table1 0 12 1 0x100000 0 = false := gcheck1p6WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p7 : BinarySearch.chk [] table1 0 12 1 0x200000 0 = false := by decide +kernel
+private theorem gcheck1p7WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x100000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x200000 0 = false) :=
+  ⟨gcheck1p6, by decide +kernel⟩
+lemma gcheck1p7 : BinarySearch.chk [] table1 0 12 1 0x200000 0 = false := gcheck1p7WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p8 : BinarySearch.chk [] table1 0 12 1 0x400000 0 = false := by decide +kernel
+private theorem gcheck1p8WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x200000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x400000 0 = false) :=
+  ⟨gcheck1p7, by decide +kernel⟩
+lemma gcheck1p8 : BinarySearch.chk [] table1 0 12 1 0x400000 0 = false := gcheck1p8WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p9 : BinarySearch.chk [] table1 0 12 1 0x1000000 0 = false := by decide +kernel
+private theorem gcheck1p9WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x400000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x1000000 0 = false) :=
+  ⟨gcheck1p8, by decide +kernel⟩
+lemma gcheck1p9 : BinarySearch.chk [] table1 0 12 1 0x1000000 0 = false := gcheck1p9WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p10 : BinarySearch.chk [] table1 0 12 1 0x4000000 0 = false := by decide +kernel
+private theorem gcheck1p10WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x1000000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x4000000 0 = false) :=
+  ⟨gcheck1p9, by decide +kernel⟩
+lemma gcheck1p10 : BinarySearch.chk [] table1 0 12 1 0x4000000 0 = false := gcheck1p10WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p11 : BinarySearch.chk [] table1 0 12 1 0x8000000 0 = false := by decide +kernel
+private theorem gcheck1p11WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x4000000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x8000000 0 = false) :=
+  ⟨gcheck1p10, by decide +kernel⟩
+lemma gcheck1p11 : BinarySearch.chk [] table1 0 12 1 0x8000000 0 = false := gcheck1p11WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p12 : BinarySearch.chk [] table1 0 12 1 0x10000000 0 = false := by decide +kernel
+private theorem gcheck1p12WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x8000000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x10000000 0 = false) :=
+  ⟨gcheck1p11, by decide +kernel⟩
+lemma gcheck1p12 : BinarySearch.chk [] table1 0 12 1 0x10000000 0 = false := gcheck1p12WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p13 : BinarySearch.chk [] table1 0 12 1 0x200000000 0 = false := by decide +kernel
+private theorem gcheck1p13WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x10000000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x200000000 0 = false) :=
+  ⟨gcheck1p12, by decide +kernel⟩
+lemma gcheck1p13 : BinarySearch.chk [] table1 0 12 1 0x200000000 0 = false := gcheck1p13WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p14 : BinarySearch.chk [] table1 0 12 1 0x400000000 0 = false := by decide +kernel
+private theorem gcheck1p14WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x200000000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x400000000 0 = false) :=
+  ⟨gcheck1p13, by decide +kernel⟩
+lemma gcheck1p14 : BinarySearch.chk [] table1 0 12 1 0x400000000 0 = false := gcheck1p14WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p15 : BinarySearch.chk [] table1 0 12 1 0x79e281abff 1 = false := by decide +kernel
+private theorem gcheck1p15WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x400000000 0 = false) ∧ (BinarySearch.chk [] table1 0 12 1 0x79e281abff 1 = false) :=
+  ⟨gcheck1p14, by decide +kernel⟩
+lemma gcheck1p15 : BinarySearch.chk [] table1 0 12 1 0x79e281abff 1 = false := gcheck1p15WithPrevious.2
 def gm1 : List (ℕ × ℕ) := [(0x400,0), (0x1000,0), (0x4000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x100000,0), (0x200000,0), (0x400000,0), (0x1000000,0), (0x4000000,0), (0x8000000,0), (0x10000000,0), (0x200000000,0), (0x400000000,0), (0x79e281abff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5653,52 +5688,84 @@ lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
   · exact InversionFree.extraGrade 2 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p0 : BinarySearch.chk [] table2 0 12 2 0x400 0 = false := by decide +kernel
+private theorem gcheck2p0WithPrevious : (BinarySearch.chk [] table1 0 12 1 0x79e281abff 1 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x400 0 = false) :=
+  ⟨gcheck1p15, by decide +kernel⟩
+lemma gcheck2p0 : BinarySearch.chk [] table2 0 12 2 0x400 0 = false := gcheck2p0WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p1 : BinarySearch.chk [] table2 0 12 2 0x1000 0 = false := by decide +kernel
+private theorem gcheck2p1WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x400 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x1000 0 = false) :=
+  ⟨gcheck2p0, by decide +kernel⟩
+lemma gcheck2p1 : BinarySearch.chk [] table2 0 12 2 0x1000 0 = false := gcheck2p1WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p2 : BinarySearch.chk [] table2 0 12 2 0x4000 0 = false := by decide +kernel
+private theorem gcheck2p2WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x1000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x4000 0 = false) :=
+  ⟨gcheck2p1, by decide +kernel⟩
+lemma gcheck2p2 : BinarySearch.chk [] table2 0 12 2 0x4000 0 = false := gcheck2p2WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p3 : BinarySearch.chk [] table2 0 12 2 0x20000 0 = false := by decide +kernel
+private theorem gcheck2p3WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x4000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x20000 0 = false) :=
+  ⟨gcheck2p2, by decide +kernel⟩
+lemma gcheck2p3 : BinarySearch.chk [] table2 0 12 2 0x20000 0 = false := gcheck2p3WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p4 : BinarySearch.chk [] table2 0 12 2 0x40000 0 = false := by decide +kernel
+private theorem gcheck2p4WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x20000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x40000 0 = false) :=
+  ⟨gcheck2p3, by decide +kernel⟩
+lemma gcheck2p4 : BinarySearch.chk [] table2 0 12 2 0x40000 0 = false := gcheck2p4WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p5 : BinarySearch.chk [] table2 0 12 2 0x80000 0 = false := by decide +kernel
+private theorem gcheck2p5WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x40000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x80000 0 = false) :=
+  ⟨gcheck2p4, by decide +kernel⟩
+lemma gcheck2p5 : BinarySearch.chk [] table2 0 12 2 0x80000 0 = false := gcheck2p5WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p6 : BinarySearch.chk [] table2 0 12 2 0x100000 0 = false := by decide +kernel
+private theorem gcheck2p6WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x80000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x100000 0 = false) :=
+  ⟨gcheck2p5, by decide +kernel⟩
+lemma gcheck2p6 : BinarySearch.chk [] table2 0 12 2 0x100000 0 = false := gcheck2p6WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p7 : BinarySearch.chk [] table2 0 12 2 0x200000 0 = false := by decide +kernel
+private theorem gcheck2p7WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x100000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x200000 0 = false) :=
+  ⟨gcheck2p6, by decide +kernel⟩
+lemma gcheck2p7 : BinarySearch.chk [] table2 0 12 2 0x200000 0 = false := gcheck2p7WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p8 : BinarySearch.chk [] table2 0 12 2 0x400000 0 = false := by decide +kernel
+private theorem gcheck2p8WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x200000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x400000 0 = false) :=
+  ⟨gcheck2p7, by decide +kernel⟩
+lemma gcheck2p8 : BinarySearch.chk [] table2 0 12 2 0x400000 0 = false := gcheck2p8WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p9 : BinarySearch.chk [] table2 0 12 2 0x1000000 0 = false := by decide +kernel
+private theorem gcheck2p9WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x400000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x1000000 0 = false) :=
+  ⟨gcheck2p8, by decide +kernel⟩
+lemma gcheck2p9 : BinarySearch.chk [] table2 0 12 2 0x1000000 0 = false := gcheck2p9WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p10 : BinarySearch.chk [] table2 0 12 2 0x4000000 0 = false := by decide +kernel
+private theorem gcheck2p10WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x1000000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x4000000 0 = false) :=
+  ⟨gcheck2p9, by decide +kernel⟩
+lemma gcheck2p10 : BinarySearch.chk [] table2 0 12 2 0x4000000 0 = false := gcheck2p10WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p11 : BinarySearch.chk [] table2 0 12 2 0x8000000 0 = false := by decide +kernel
+private theorem gcheck2p11WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x4000000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x8000000 0 = false) :=
+  ⟨gcheck2p10, by decide +kernel⟩
+lemma gcheck2p11 : BinarySearch.chk [] table2 0 12 2 0x8000000 0 = false := gcheck2p11WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p12 : BinarySearch.chk [] table2 0 12 2 0x10000000 0 = false := by decide +kernel
+private theorem gcheck2p12WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x8000000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x10000000 0 = false) :=
+  ⟨gcheck2p11, by decide +kernel⟩
+lemma gcheck2p12 : BinarySearch.chk [] table2 0 12 2 0x10000000 0 = false := gcheck2p12WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p13 : BinarySearch.chk [] table2 0 12 2 0x200000000 0 = false := by decide +kernel
+private theorem gcheck2p13WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x10000000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x200000000 0 = false) :=
+  ⟨gcheck2p12, by decide +kernel⟩
+lemma gcheck2p13 : BinarySearch.chk [] table2 0 12 2 0x200000000 0 = false := gcheck2p13WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p14 : BinarySearch.chk [] table2 0 12 2 0x400000000 0 = false := by decide +kernel
+private theorem gcheck2p14WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x200000000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x400000000 0 = false) :=
+  ⟨gcheck2p13, by decide +kernel⟩
+lemma gcheck2p14 : BinarySearch.chk [] table2 0 12 2 0x400000000 0 = false := gcheck2p14WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p15 : BinarySearch.chk [] table2 0 12 2 0x79e281abff 1 = false := by decide +kernel
+private theorem gcheck2p15WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x400000000 0 = false) ∧ (BinarySearch.chk [] table2 0 12 2 0x79e281abff 1 = false) :=
+  ⟨gcheck2p14, by decide +kernel⟩
+lemma gcheck2p15 : BinarySearch.chk [] table2 0 12 2 0x79e281abff 1 = false := gcheck2p15WithPrevious.2
 def gm2 : List (ℕ × ℕ) := [(0x400,0), (0x1000,0), (0x4000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x100000,0), (0x200000,0), (0x400000,0), (0x1000000,0), (0x4000000,0), (0x8000000,0), (0x10000000,0), (0x200000000,0), (0x400000000,0), (0x79e281abff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5802,52 +5869,84 @@ lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
   · exact InversionFree.extraGrade 3 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p0 : BinarySearch.chk [] table3 0 12 3 0x400 0 = false := by decide +kernel
+private theorem gcheck3p0WithPrevious : (BinarySearch.chk [] table2 0 12 2 0x79e281abff 1 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x400 0 = false) :=
+  ⟨gcheck2p15, by decide +kernel⟩
+lemma gcheck3p0 : BinarySearch.chk [] table3 0 12 3 0x400 0 = false := gcheck3p0WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p1 : BinarySearch.chk [] table3 0 12 3 0x1000 0 = false := by decide +kernel
+private theorem gcheck3p1WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x400 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x1000 0 = false) :=
+  ⟨gcheck3p0, by decide +kernel⟩
+lemma gcheck3p1 : BinarySearch.chk [] table3 0 12 3 0x1000 0 = false := gcheck3p1WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p2 : BinarySearch.chk [] table3 0 12 3 0x4000 0 = false := by decide +kernel
+private theorem gcheck3p2WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x1000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x4000 0 = false) :=
+  ⟨gcheck3p1, by decide +kernel⟩
+lemma gcheck3p2 : BinarySearch.chk [] table3 0 12 3 0x4000 0 = false := gcheck3p2WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p3 : BinarySearch.chk [] table3 0 12 3 0x20000 0 = false := by decide +kernel
+private theorem gcheck3p3WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x4000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x20000 0 = false) :=
+  ⟨gcheck3p2, by decide +kernel⟩
+lemma gcheck3p3 : BinarySearch.chk [] table3 0 12 3 0x20000 0 = false := gcheck3p3WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p4 : BinarySearch.chk [] table3 0 12 3 0x40000 0 = false := by decide +kernel
+private theorem gcheck3p4WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x20000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x40000 0 = false) :=
+  ⟨gcheck3p3, by decide +kernel⟩
+lemma gcheck3p4 : BinarySearch.chk [] table3 0 12 3 0x40000 0 = false := gcheck3p4WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p5 : BinarySearch.chk [] table3 0 12 3 0x80000 0 = false := by decide +kernel
+private theorem gcheck3p5WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x40000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x80000 0 = false) :=
+  ⟨gcheck3p4, by decide +kernel⟩
+lemma gcheck3p5 : BinarySearch.chk [] table3 0 12 3 0x80000 0 = false := gcheck3p5WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p6 : BinarySearch.chk [] table3 0 12 3 0x100000 0 = false := by decide +kernel
+private theorem gcheck3p6WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x80000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x100000 0 = false) :=
+  ⟨gcheck3p5, by decide +kernel⟩
+lemma gcheck3p6 : BinarySearch.chk [] table3 0 12 3 0x100000 0 = false := gcheck3p6WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p7 : BinarySearch.chk [] table3 0 12 3 0x200000 0 = false := by decide +kernel
+private theorem gcheck3p7WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x100000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x200000 0 = false) :=
+  ⟨gcheck3p6, by decide +kernel⟩
+lemma gcheck3p7 : BinarySearch.chk [] table3 0 12 3 0x200000 0 = false := gcheck3p7WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p8 : BinarySearch.chk [] table3 0 12 3 0x400000 0 = false := by decide +kernel
+private theorem gcheck3p8WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x200000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x400000 0 = false) :=
+  ⟨gcheck3p7, by decide +kernel⟩
+lemma gcheck3p8 : BinarySearch.chk [] table3 0 12 3 0x400000 0 = false := gcheck3p8WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p9 : BinarySearch.chk [] table3 0 12 3 0x1000000 0 = false := by decide +kernel
+private theorem gcheck3p9WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x400000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x1000000 0 = false) :=
+  ⟨gcheck3p8, by decide +kernel⟩
+lemma gcheck3p9 : BinarySearch.chk [] table3 0 12 3 0x1000000 0 = false := gcheck3p9WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p10 : BinarySearch.chk [] table3 0 12 3 0x4000000 0 = false := by decide +kernel
+private theorem gcheck3p10WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x1000000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x4000000 0 = false) :=
+  ⟨gcheck3p9, by decide +kernel⟩
+lemma gcheck3p10 : BinarySearch.chk [] table3 0 12 3 0x4000000 0 = false := gcheck3p10WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p11 : BinarySearch.chk [] table3 0 12 3 0x8000000 0 = false := by decide +kernel
+private theorem gcheck3p11WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x4000000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x8000000 0 = false) :=
+  ⟨gcheck3p10, by decide +kernel⟩
+lemma gcheck3p11 : BinarySearch.chk [] table3 0 12 3 0x8000000 0 = false := gcheck3p11WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p12 : BinarySearch.chk [] table3 0 12 3 0x10000000 0 = false := by decide +kernel
+private theorem gcheck3p12WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x8000000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x10000000 0 = false) :=
+  ⟨gcheck3p11, by decide +kernel⟩
+lemma gcheck3p12 : BinarySearch.chk [] table3 0 12 3 0x10000000 0 = false := gcheck3p12WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p13 : BinarySearch.chk [] table3 0 12 3 0x200000000 0 = false := by decide +kernel
+private theorem gcheck3p13WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x10000000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x200000000 0 = false) :=
+  ⟨gcheck3p12, by decide +kernel⟩
+lemma gcheck3p13 : BinarySearch.chk [] table3 0 12 3 0x200000000 0 = false := gcheck3p13WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p14 : BinarySearch.chk [] table3 0 12 3 0x400000000 0 = false := by decide +kernel
+private theorem gcheck3p14WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x200000000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x400000000 0 = false) :=
+  ⟨gcheck3p13, by decide +kernel⟩
+lemma gcheck3p14 : BinarySearch.chk [] table3 0 12 3 0x400000000 0 = false := gcheck3p14WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p15 : BinarySearch.chk [] table3 0 12 3 0x79e281abff 1 = false := by decide +kernel
+private theorem gcheck3p15WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x400000000 0 = false) ∧ (BinarySearch.chk [] table3 0 12 3 0x79e281abff 1 = false) :=
+  ⟨gcheck3p14, by decide +kernel⟩
+lemma gcheck3p15 : BinarySearch.chk [] table3 0 12 3 0x79e281abff 1 = false := gcheck3p15WithPrevious.2
 def gm3 : List (ℕ × ℕ) := [(0x400,0), (0x1000,0), (0x4000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x100000,0), (0x200000,0), (0x400000,0), (0x1000000,0), (0x4000000,0), (0x8000000,0), (0x10000000,0), (0x200000000,0), (0x400000000,0), (0x79e281abff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5876,10 +5975,14 @@ lemma invalid3 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact BinarySearch.rejectMinimum (Q := table3) (Z := 0) (L := 13) (by decide +kernel) (by decide) (by decide) theGrades3 sw hl iroot gm3 gm3covers checked3
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck4p0 : chk [] (pr cut3 0) 0 12 4 0x0 1 = false := by decide +kernel
+private theorem gcheck4p0WithPrevious : (BinarySearch.chk [] table3 0 12 3 0x79e281abff 1 = false) ∧ (chk [] (pr cut3 0) 0 12 4 0x0 1 = false) :=
+  ⟨gcheck3p15, by decide +kernel⟩
+lemma gcheck4p0 : chk [] (pr cut3 0) 0 12 4 0x0 1 = false := gcheck4p0WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck4p1 : chk [] (pr cut3 0) 0 12 4 0x7fffffffff 0 = false := by decide +kernel
+private theorem gcheck4p1WithPrevious : (chk [] (pr cut3 0) 0 12 4 0x0 1 = false) ∧ (chk [] (pr cut3 0) 0 12 4 0x7fffffffff 0 = false) :=
+  ⟨gcheck4p0, by decide +kernel⟩
+lemma gcheck4p1 : chk [] (pr cut3 0) 0 12 4 0x7fffffffff 0 = false := gcheck4p1WithPrevious.2
 def gm4 : List (ℕ × ℕ) := [(0x0,1), (0x7fffffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5894,10 +5997,14 @@ lemma invalid4 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm4, gm4covers, checked4⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck5p0 : chk [] (pr cut3 0) 0 12 5 0x0 1 = false := by decide +kernel
+private theorem gcheck5p0WithPrevious : (chk [] (pr cut3 0) 0 12 4 0x7fffffffff 0 = false) ∧ (chk [] (pr cut3 0) 0 12 5 0x0 1 = false) :=
+  ⟨gcheck4p1, by decide +kernel⟩
+lemma gcheck5p0 : chk [] (pr cut3 0) 0 12 5 0x0 1 = false := gcheck5p0WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck5p1 : chk [] (pr cut3 0) 0 12 5 0x7fffffffff 0 = false := by decide +kernel
+private theorem gcheck5p1WithPrevious : (chk [] (pr cut3 0) 0 12 5 0x0 1 = false) ∧ (chk [] (pr cut3 0) 0 12 5 0x7fffffffff 0 = false) :=
+  ⟨gcheck5p0, by decide +kernel⟩
+lemma gcheck5p1 : chk [] (pr cut3 0) 0 12 5 0x7fffffffff 0 = false := gcheck5p1WithPrevious.2
 def gm5 : List (ℕ × ℕ) := [(0x0,1), (0x7fffffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5912,10 +6019,14 @@ lemma invalid5 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm5, gm5covers, checked5⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck6p0 : chk [] (pr cut3 0) 0 12 6 0x0 1 = false := by decide +kernel
+private theorem gcheck6p0WithPrevious : (chk [] (pr cut3 0) 0 12 5 0x7fffffffff 0 = false) ∧ (chk [] (pr cut3 0) 0 12 6 0x0 1 = false) :=
+  ⟨gcheck5p1, by decide +kernel⟩
+lemma gcheck6p0 : chk [] (pr cut3 0) 0 12 6 0x0 1 = false := gcheck6p0WithPrevious.2
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck6p1 : chk [] (pr cut3 0) 0 12 6 0x7fffffffff 0 = false := by decide +kernel
+private theorem gcheck6p1WithPrevious : (chk [] (pr cut3 0) 0 12 6 0x0 1 = false) ∧ (chk [] (pr cut3 0) 0 12 6 0x7fffffffff 0 = false) :=
+  ⟨gcheck6p0, by decide +kernel⟩
+lemma gcheck6p1 : chk [] (pr cut3 0) 0 12 6 0x7fffffffff 0 = false := gcheck6p1WithPrevious.2
 def gm6 : List (ℕ × ℕ) := [(0x0,1), (0x7fffffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5930,7 +6041,9 @@ lemma invalid6 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm6, gm6covers, checked6⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck7p0 : chk [] (pr cut3 0) 0 12 7 0x7fffffffff 1 = false := by decide +kernel
+private theorem gcheck7p0WithPrevious : (chk [] (pr cut3 0) 0 12 6 0x7fffffffff 0 = false) ∧ (chk [] (pr cut3 0) 0 12 7 0x7fffffffff 1 = false) :=
+  ⟨gcheck6p1, by decide +kernel⟩
+lemma gcheck7p0 : chk [] (pr cut3 0) 0 12 7 0x7fffffffff 1 = false := gcheck7p0WithPrevious.2
 def gm7 : List (ℕ × ℕ) := [(0x7fffffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5943,7 +6056,9 @@ lemma invalid7 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm7, gm7covers, checked7⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck8p0 : chk [] (pr cut3 0) 0 12 8 0x7fffffffff 1 = false := by decide +kernel
+private theorem gcheck8p0WithPrevious : (chk [] (pr cut3 0) 0 12 7 0x7fffffffff 1 = false) ∧ (chk [] (pr cut3 0) 0 12 8 0x7fffffffff 1 = false) :=
+  ⟨gcheck7p0, by decide +kernel⟩
+lemma gcheck8p0 : chk [] (pr cut3 0) 0 12 8 0x7fffffffff 1 = false := gcheck8p0WithPrevious.2
 def gm8 : List (ℕ × ℕ) := [(0x7fffffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5956,7 +6071,9 @@ lemma invalid8 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm8, gm8covers, checked8⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck9p0 : chk [] (pr cut3 0) 0 12 9 0x7fffffffff 1 = false := by decide +kernel
+private theorem gcheck9p0WithPrevious : (chk [] (pr cut3 0) 0 12 8 0x7fffffffff 1 = false) ∧ (chk [] (pr cut3 0) 0 12 9 0x7fffffffff 1 = false) :=
+  ⟨gcheck8p0, by decide +kernel⟩
+lemma gcheck9p0 : chk [] (pr cut3 0) 0 12 9 0x7fffffffff 1 = false := gcheck9p0WithPrevious.2
 def gm9 : List (ℕ × ℕ) := [(0x7fffffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5969,7 +6086,9 @@ lemma invalid9 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm9, gm9covers, checked9⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck10p0 : chk [] (pr cut3 0) 0 12 10 0x7fffffffff 1 = false := by decide +kernel
+private theorem gcheck10p0WithPrevious : (chk [] (pr cut3 0) 0 12 9 0x7fffffffff 1 = false) ∧ (chk [] (pr cut3 0) 0 12 10 0x7fffffffff 1 = false) :=
+  ⟨gcheck9p0, by decide +kernel⟩
+lemma gcheck10p0 : chk [] (pr cut3 0) 0 12 10 0x7fffffffff 1 = false := gcheck10p0WithPrevious.2
 def gm10 : List (ℕ × ℕ) := [(0x7fffffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5982,7 +6101,9 @@ lemma invalid10 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm10, gm10covers, checked10⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck11p0 : chk [] (pr cut3 0) 0 12 11 0x7fffffffff 1 = false := by decide +kernel
+private theorem gcheck11p0WithPrevious : (chk [] (pr cut3 0) 0 12 10 0x7fffffffff 1 = false) ∧ (chk [] (pr cut3 0) 0 12 11 0x7fffffffff 1 = false) :=
+  ⟨gcheck10p0, by decide +kernel⟩
+lemma gcheck11p0 : chk [] (pr cut3 0) 0 12 11 0x7fffffffff 1 = false := gcheck11p0WithPrevious.2
 def gm11 : List (ℕ × ℕ) := [(0x7fffffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5995,7 +6116,9 @@ lemma invalid11 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 13) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm11, gm11covers, checked11⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck12p0 : chk [] (pr cut3 0) 0 12 12 0x7fffffffff 1 = false := by decide +kernel
+private theorem gcheck12p0WithPrevious : (chk [] (pr cut3 0) 0 12 11 0x7fffffffff 1 = false) ∧ (chk [] (pr cut3 0) 0 12 12 0x7fffffffff 1 = false) :=
+  ⟨gcheck11p0, by decide +kernel⟩
+lemma gcheck12p0 : chk [] (pr cut3 0) 0 12 12 0x7fffffffff 1 = false := gcheck12p0WithPrevious.2
 def gm12 : List (ℕ × ℕ) := [(0x7fffffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
