@@ -216,7 +216,7 @@ lemma safeShort {m T : ℕ} {bad : ℕ → Bool} (ht : bad T = true) :
     intro hit
     obtain ⟨fresh, found⟩ := Bool.and_eq_true_iff.mp hit
     rcases hh with old | rest
-    · simp [old] at fresh
+    · exact (show y ∉ S by simpa using fresh) (List.contains_iff_mem.1 old)
     · rw [safeShort ht (k+1) _ rest] at found
       contradiction
 
@@ -274,9 +274,8 @@ lemma noFourSteps (branch : safeScan 65535 forbidden 3 normBank = true) {T q u A
   induction st with
   | done hit =>
     intro cover _
-    have inside := List.contains_iff_mem.2 (cover _ hit)
-    have hnot := (Bool.and_eq_true_iff.mp ht).1
-    simp [inside] at hnot
+    have hnot : T ∉ fourBank := by simpa using (Bool.and_eq_true_iff.mp ht).1
+    exact hnot (cover _ hit)
   | un ha _ ih =>
     intro cover cap
     apply ih ?_ (by omega)
@@ -324,7 +323,7 @@ lemma noFourSteps (branch : safeScan 65535 forbidden 3 normBank = true) {T q u A
       have excluded := safeShort badT 3 normBank branch
       rw [hmask] at reach
       rw [excluded] at reach
-      contradiction
+      cases reach
 
 def hardFunctions : List ℕ := [23, 279, 283, 287, 303, 319, 383, 447, 895, 1919, 1983, 6015, 6079, 6143]
 set_option maxRecDepth 100000 in
