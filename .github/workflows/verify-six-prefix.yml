@@ -37,3 +37,6 @@ jobs:
       - name: Verify the seven-prefix witness in Lean
         working-directory: lean
         run: lake build PEqualNP.Research.SixPrefixCatalogueExample
+      - name: Verify the obstruction on five selected prefix rows
+        working-directory: lean
+        run: lake build PEqualNP.Research.SixPrefixCatalogueObstruction
