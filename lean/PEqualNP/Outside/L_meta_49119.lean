@@ -4062,6 +4062,10 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem rootMask_eq : mz 0 = rootMask := by rfl
 
+theorem rootMaskedInputs_eq : avl (PZ rt) rootMask (rawL []) = rootInputs := by
+  rw [← rootMask_eq]
+  exact rootInputs_eq
+
 def rootFlags : ℕ := 0x4210842108421084210842108421084210
 
 set_option maxRecDepth 100000 in
@@ -4083,7 +4087,7 @@ noncomputable def rootSearch12 (t H ph : ℕ) : Bool :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem rootSearch12_eq (t H ph : ℕ) : chk [] rt 0 12 t H ph = rootSearch12 t H ph := by
-  simp only [chk, rootSearch12, rootInputs_eq, rootLive_eq, rootMask_eq, rootFlags_eq, rootBudget12_eq, rootExtras_eq]
+  simp only [chk, rootSearch12, rootInputs_eq, rootMaskedInputs_eq, rootLive_eq, rootMask_eq, rootFlags_eq, rootBudget12_eq, rootExtras_eq]
 
 def rootBudget13 : ℕ := 0x5ad6b5ad6b5ad7b5ed39ce74a56b5b56b3
 
@@ -4098,7 +4102,7 @@ noncomputable def rootSearch13 (t H ph : ℕ) : Bool :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem rootSearch13_eq (t H ph : ℕ) : chk [] rt 0 13 t H ph = rootSearch13 t H ph := by
-  simp only [chk, rootSearch13, rootInputs_eq, rootLive_eq, rootMask_eq, rootFlags_eq, rootBudget13_eq, rootExtras_eq]
+  simp only [chk, rootSearch13, rootInputs_eq, rootMaskedInputs_eq, rootLive_eq, rootMask_eq, rootFlags_eq, rootBudget13_eq, rootExtras_eq]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem k12t0c0 : chk [] rt 0 12 0 (0x555555555) 0 = false := by
