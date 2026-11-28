@@ -1,0 +1,76 @@
+name: Check the 32-by-32 AND/OR circuit
+
+on:
+  push:
+    branches:
+      - ci/proof-59370
+    paths: ['lean/PEqualNP/Outside/L_meta_*.lean', '.github/workflows/verify-graph-59370.yml', '.github/graph-59370-statement.json']
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    name: Verify L-meta-59370
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0]
+    timeout-minutes: 30
+    steps:
+      - name: Fetch the fork commit
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install the repository's pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+
+
+      - name: Fetch the pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Build the pinned project checker
+        working-directory: lean
+        run: lake build checklemma PEqualNP.Defs
+
+      - name: Check the assigned circuit statements
+        env:
+          SHARD: ${{ matrix.group }}
+        run: |
+          python3 - <<'PYCI'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          base=Path.cwd()
+          root=base/'lean'
+          tmp=Path(os.environ['RUNNER_TEMP'])
+          terms=json.loads((base/'.github/graph-59370-statement.json').read_text())[int(os.environ['SHARD'])]
+          allowed=tmp/'allowed.json'
+          allowed.write_text(json.dumps(['PEqualNP.Defs']))
+          for unit,goal in terms.items():
+              module='PEqualNP.Outside.'+unit.replace('-','_')
+              source=Path('lean') / (module.replace('.','/')+'.lean')
+              claim=tmp/(unit+'.txt')
+              claim.write_text(goal+'\n')
+              for cmd,where in [
+                  (['node','.github/scripts/outside-guard.mjs','imports',str(source),str(allowed),str(source),'check'],base),
+                  (['lake','build',module],root),
+                  (['lake','env','.lake/build/bin/checklemma',module,str(claim),'check'],root)
+              ]:
+                  result=subprocess.run(cmd,cwd=where,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+                  if result.returncode:
+                      error=result.stdout[-6000:].replace('%','%25').replace('\n','%0A')
+                      print(f'::error title={unit}::{error}',flush=True)
+                      sys.exit(result.returncode)
+              print(f'::notice title=Accepted circuit::{unit}',flush=True)
+          PYCI
