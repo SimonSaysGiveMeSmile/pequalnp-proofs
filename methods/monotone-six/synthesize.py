@@ -128,7 +128,13 @@ def decode(n, k, vs, model):
 
 def main():
     bound = int(sys.argv[1])
-    table = int(sys.argv[2])
+    original_table = int(sys.argv[2])
+    order = sys.argv[3]
+    inputs = [int(i) for i in order]
+    table = 0
+    for new_row in range(64):
+        original_row = sum(((new_row >> i) & 1) << old for i, old in enumerate(inputs))
+        table |= ((original_table >> original_row) & 1) << new_row
     rows = []
     for a in range(64):
         value = (table >> a) & 1
@@ -136,21 +142,22 @@ def main():
         if all(((table >> b) & 1) != value for b in adjacent):
             rows.append(a)
     formula, selectors = encode(6, table, bound, rows, allow_not=False)
+    for active in selectors[3]:
+        formula.add([active])
     cnf = Path("monotone.cnf")
     with cnf.open("w") as fp:
         print("p cnf", formula.nv, len(formula.cls), file=fp)
         fp.writelines(" ".join(map(str,c))+" 0\n" for c in formula.cls)
-    model_file=Path("circuit.model")
-    run=subprocess.run(["minisat","-verb=0","-cpu-lim=210",str(cnf),str(model_file)],check=False)
-    if not model_file.exists():
-        print("::notice title=Monotone search::No model was returned within the allotted time.");return
-    model=model_file.read_text().split()
-    if not model or model[0]!="SAT":
-        print("::notice title=Monotone search::The solver returned "+(model[0] if model else "unknown"))
+    run = subprocess.run(["cadical", "-q", "-t", "420", str(cnf)], capture_output=True, text=True)
+    status = next((line for line in run.stdout.splitlines() if line.startswith("s ")), "unknown")
+    if run.returncode != 10:
+        print("::notice title=Monotone search::" + status + " for input order " + order)
         return
-    positive={int(v) for v in model[1:] if int(v)>0}
+    positive = {int(v) for line in run.stdout.splitlines() if line.startswith("v ")
+                for v in line[2:].split() if int(v) > 0}
     candidate=decode(6,bound,selectors,positive)
-    gates=[["and" if op==AND else "or",*args] for op,args in candidate["code"]]
+    gates=[["and" if op==AND else "or",*(inputs[i] if i < 6 else i for i in args)]
+           for op,args in candidate["code"]]
     print("::notice title=Monotone gate list::"+json.dumps(gates,separators=(",",":")))
 
 if __name__ == "__main__":

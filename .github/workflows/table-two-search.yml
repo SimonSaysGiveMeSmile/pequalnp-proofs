@@ -9,10 +9,10 @@ jobs:
   synthesize:
     if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     strategy:
       matrix:
-        gates: [9, 10]
+        order: ['012345', '543210', '341205']
     steps:
       - name: Fetch the search program
         run: |
@@ -22,5 +22,5 @@ jobs:
       - name: Find a circuit
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install -y minisat
-          python3 methods/monotone-six/synthesize.py ${{ matrix.gates }} 18368752325201807496
+          sudo apt-get -qq install -y cadical
+          python3 methods/monotone-six/synthesize.py 10 18368752325201807496 '${{ matrix.order }}'
