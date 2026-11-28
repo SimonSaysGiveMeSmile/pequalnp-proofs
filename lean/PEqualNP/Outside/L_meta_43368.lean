@@ -4,22 +4,22 @@ import PEqualNP.Defs
 -- restriction table, and monotone circuit below are assembled for L-meta-43368.
 -- The 13-gate witness adapts Gabriel Luiz Freitas Almeida's L-meta-45550
 -- (PR #52861) by swapping inputs 1 and 2 and changing one operand of wire 14.
--- Alongside the coordinate faces, this proof checks the restrictions x0 = x5, x4 = x5, x3 = x5, x3 = x4.
+-- Alongside the coordinate faces, this proof checks the restrictions x0 = x5.
 -- Numerical restriction bounds were also drawn from these checked units:
--- 42054, 42086, 42174, 42438, 44502, 44504, 44590, 44594, 44596, 44604, 44636.
+-- 42054, 42086, 42174, 44504, 44590, 44594, 44596, 44604.
 
 
 namespace PEqualNP.Outside.L_meta_43368
-def bigNat_0 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd7ffbffd6dff) 64) 0xbbffdffeb77ffb77) 64) 0x76affbbaed7ffb6b) 64) 0xffdfff7ffb5bffef) 64) 0xffbffedafffb6fff) 64) 0x0
-def bigNat_1 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x44512800494) 64) 0x20008004a40010) 64) 0x40012500049000) 64) 0x0
-def bigNat_2 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x100080) 64) 0x400280040029200) 64) 0x4400200148800488) 64) 0x8950000000000000) 64) 0x0) 64) 0x0) 64) 0x0
-def bigNat_3 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3ff00003) 64) 0xffc0efff00e0c400) 64) 0x802e04017005) 64) 0x802e230250094027) 64) 0x8940b0240b400000) 64) 0x3a51d) 64) 0x28e952d2969525b2) 64) 0x89a35d9a17766817) 64) 0x16ad28020d7ff86b) 64) 0xffc0007ffb180000) 64) 0x3ffeda00036fff) 64) 0xaaaaaaaaaaaaaaaa
-def bigNat_4 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff8) 64) 0x7ff8180007ff8) 64) 0x600000e0e1000) 64) 0x30c2250211480aa) 64) 0x429048148052a148) 64) 0x1205464854800000) 64) 0x44b22) 64) 0x5b92c125ad2c4c55) 64) 0x9255c22e3108b971) 64) 0x72a25838e1000308) 64) 0x1fff000340000f) 64) 0xff8000dafffb6fff) 64) 0xcccccccccccccccc
-def bigNat_5 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff0000) 64) 0xfff0000c00007ffb) 64) 0xffd00fff600ec000) 64) 0x3015849a4c28e153) 64) 0xc55e0b28f8a3428d) 64) 0x184a7a0ca7000000) 64) 0x87273) 64) 0x911c85b909c86869) 64) 0x227993cc802f3320) 64) 0x76039380ec000360) 64) 0x1fff7ff85bffe0) 64) 0xc2fff86000) 64) 0xf0f0f0f0f0f0f0f0
-def bigNat_6 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffe0000000) 64) 0xfff7ffa000070000) 64) 0xfff6ee00000) 64) 0x554008c26d4e3260) 64) 0x8984014d193464d1) 64) 0x80531c6131000000) 64) 0xe9e44) 64) 0xf22785cf2e79008f) 64) 0x389e84f4a233f377) 64) 0x2004f3ba0000036b) 64) 0xffc00000005bffef) 64) 0xffbffe02fffb0000) 64) 0xff00ff00ff00ff00
-def bigNat_7 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffefff7ffa) 64) 0x77ffb) 64) 0xffd6e00000000000) 64) 0x665daf1c0070c383) 64) 0xe180a71e1c7871e) 64) 0x1b1c6001c6000000) 64) 0xf1c78) 64) 0xe3c7160e3070010e) 64) 0x3b1f18f8b743c242) 64) 0x8e3baed7ff800) 64) 0x5bffef) 64) 0xffbffed800000000) 64) 0xffff0000ffff0000
-def bigNat_8 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffefff7ffa) 64) 0xfff7ffadbff00000) 64) 0x0) 64) 0x77592fe0697f03fc) 64) 0xfe0607e01f807e0) 64) 0x1f8001f8000000) 64) 0xfe07f) 64) 0x3f817f03f816df0) 64) 0x3e01f00047c0004) 64) 0x440f03baed7ffb6b) 64) 0xffdfff7ffb000000) 64) 0x0) 64) 0xffffffff00000000
-def bigNat_9 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd7ffbffd6dff) 64) 0xbbffdffeb77ffb77) 64) 0x76affbbaed7ffb6b) 64) 0xffdfff7ffb5bffef) 64) 0xffbffedafffb6fff) 64) 0xfeeaeae8fe88c888
+def bigNat_0 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffef) 64) 0xff7ffafff7ffadbf) 64) 0xffff7ffffbfffffd) 64) 0xffeffffefffff77f) 64) 0xfff7ffbffffbffff) 64) 0xddffffdfffff6fff) 64) 0xfefffff5fffffbff) 64) 0xefffbbffeefffdff) 64) 0xf77fff7ffefffffd) 64) 0xfff6fffefffdffff) 64) 0xfbffefffbfffff7f) 64) 0xfefffb7ffffbffff) 64) 0xdfff6d7ffffb6fff) 64) 0x0
+def bigNat_1 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x400) 64) 0x1000440011000200) 64) 0x880008001000002) 64) 0x9000100020000) 64) 0x400100040000080) 64) 0x100048000040000) 64) 0x2000928000049000) 64) 0x0
+def bigNat_2 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x20010) 64) 0x80050008005240) 64) 0x800004000002) 64) 0x10000100000880) 64) 0x8004000040000) 64) 0x2200002000009000) 64) 0x100000a00000000) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0
+def bigNat_3 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfffffc) 64) 0x7ff80) 64) 0x1c00001f) 64) 0xfe00000000007000) 64) 0x180000000) 64) 0x10000008002000) 64) 0x800010004000090) 64) 0x80000928040001) 64) 0x401000012240800) 64) 0x58024420800200) 64) 0xc09100048800278) 64) 0x9409100481680000) 64) 0x74a3) 64) 0xa51d2a5a52d2a4bf) 64) 0xfec57fff13eff635) 64) 0xd9afffe0fffe277f) 64) 0xff0766bfff83fff8) 64) 0x5dfffc1fff616fff) 64) 0xe0fffe15fff62bff) 64) 0xefff83ffe0fffdff) 64) 0xf07fff7ffefffffd) 64) 0xfff0fffefffdffff) 64) 0xfbffe0003fffff7f) 64) 0xfe00030000000000) 64) 0x1fff6d0000036fff) 64) 0xaaaaaaaaaaaaaaaa
+def bigNat_4 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ff) 64) 0xe0001ffe06000000) 64) 0xffffff00000) 64) 0x3ffffc0000000) 64) 0xfffff0000) 64) 0x7ffffc000003ff) 64) 0xffc0000002950a54) 64) 0x2951852a14a8c24) 64) 0xa929509242a14a88) 64) 0x515252a144894295) 64) 0xaa42891492950a5) 64) 0x40524542922a1481) 64) 0x205245490a900000) 64) 0x8964) 64) 0x4b725824b5a589aa) 64) 0xab6b5555aab55b5c) 64) 0x22eaaab6aaab7155) 64) 0x55b08baaaadaaaad) 64) 0xc55556d555b72aaa) 64) 0xb6aaab75555b5bff) 64) 0xe00003ffee0001ff) 64) 0xf700007ffe000001) 64) 0xfff60000fffc0000) 64) 0x3ffefff8000007f) 64) 0xfefff8000003ffff) 64) 0xc0006d7ffffb6fff) 64) 0xcccccccccccccccc
+def bigNat_5 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3ffc00) 64) 0x3ffc00030000000) 64) 0xffffff7ffbf) 64) 0xfff800000000001f) 64) 0xfeffffe000000000) 64) 0x7ffffdbffff800) 64) 0x3260c98) 64) 0x63260064c1931539) 64) 0x303261238cc19312) 64) 0x666064c287318326) 64) 0x153c54e6703260c9) 64) 0x8ca399851ccc28d1) 64) 0x84a3998194e00000) 64) 0x10e4e) 64) 0x722390b721390d33) 64) 0x33b26666cb399d99) 64) 0x3cccccdacccd9066) 64) 0x66d2f333336b3336) 64) 0x81999b5999db6ccc) 64) 0xdacccda1999d93ff) 64) 0xefffb800000001ff) 64) 0xf77fff0000000001) 64) 0xfff6fffe00000000) 64) 0x3ffefffbfffff00) 64) 0xfffb7ffff80000) 64) 0x617ffff86000) 64) 0xf0f0f0f0f0f0f0f0
+def bigNat_6 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff800000) 64) 0x3ffdffe80000001) 64) 0xffffe00000000000) 64) 0x1f) 64) 0xfeffffefffff77ff) 64) 0xff00000000000000) 64) 0x43810e0) 64) 0xa4382a87021c0041) 64) 0xc04382340f021c1a) 64) 0x87828704e83e0438) 64) 0x260899078043810e) 64) 0x5341e09a0f04d18) 64) 0x5341e0c26200000) 64) 0x1d3c8) 64) 0x9e44f0b9e5cf203c) 64) 0x3c3e7878fbc1e1e8) 64) 0x4f4f0f1ef0f1d278) 64) 0x78f33f3c3c7bc3c7) 64) 0xdde1e3de1e1e0f0f) 64) 0x1ef0f1e1e1e1f3ff) 64) 0xefffbbffeefffc00) 64) 0x1) 64) 0xfff6fffefffdffff) 64) 0xf800000000000000) 64) 0xfffb7ffffbffff) 64) 0xdfff017ffffb0000) 64) 0xff00ff00ff00ff00
+def bigNat_7 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ffbffdff) 64) 0xe800000000000001) 64) 0xffffeffffff7ffbf) 64) 0xfffbffffddffffc0) 64) 0x0) 64) 0x0) 64) 0x7c01f00) 64) 0xc7c032f803e01d7e) 64) 0x17c03c7f003e000) 64) 0xf800f8070fc007c0) 64) 0x3830e1f8007c01f0) 64) 0x9c7e00e3f0071e1) 64) 0xb1c7e00038c00000) 64) 0x1e38f) 64) 0x1c78e2c1c60e003f) 64) 0xc03c7f80f3fe01f1) 64) 0x8f8ff01cff01e77f) 64) 0x80e43c3fc073fc07) 64) 0x9fe039fe01c0ff0) 64) 0x1cff01c1fe01e3ff) 64) 0xefffbbffeefffdff) 64) 0xf77fff7ffefffffc) 64) 0x0) 64) 0x0) 64) 0xfffb7ffffbffff) 64) 0xdfff6c0000000000) 64) 0xffff0000ffff0000
+def bigNat_8 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ffbffdff) 64) 0xebffdffeb6fffffc) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x8002000) 64) 0xe8003b0004001980) 64) 0x18003f80004001b) 64) 0x30007f0000800) 64) 0x3fc0fe0001800200) 64) 0x1f8000fc0007e00) 64) 0x1f800003f000000) 64) 0x1fc0f) 64) 0xe07f02fe07f02dbf) 64) 0xffc07fff03fffe01) 64) 0xf00fffe0fffe047f) 64) 0xff07c03fff83fff8) 64) 0x11fffc1fffe04fff) 64) 0xe0fffe01fffe03ff) 64) 0xefffbbffeefffdff) 64) 0xf77fff7ffefffffd) 64) 0xfff6fffefffdffff) 64) 0xfbffefffbfffff7f) 64) 0xfe00000000000000) 64) 0x0) 64) 0xffffffff00000000
+def bigNat_9 : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffef) 64) 0xff7ffafff7ffadbf) 64) 0xffff7ffffbfffffd) 64) 0xffeffffefffff77f) 64) 0xfff7ffbffffbffff) 64) 0xddffffdfffff6fff) 64) 0xfefffff5fffffbff) 64) 0xefffbbffeefffdff) 64) 0xf77fff7ffefffffd) 64) 0xfff6fffefffdffff) 64) 0xfbffefffbfffff7f) 64) 0xfefffb7ffffbffff) 64) 0xdfff6d7ffffb6fff) 64) 0xfeeaeae8fe88c888
 variable {R : ℕ → ℕ}
 def op (d : Bool) (a b : ℕ) : ℕ := bif d then a ||| b else a &&& b
 lemma op_comm (d : Bool) (a b : ℕ) : op d a b = op d b a := by
@@ -1023,7 +1023,7 @@ structure X where
 structure Cm where
   a : List Nat
   b : List Nat
-def NN : Nat := 405
+def NN : Nat := 850
 def AA : Nat := bigNat_0
 def HX : Nat := bigNat_1
 def HY : Nat := bigNat_2
@@ -1171,8 +1171,8 @@ lemma uq_of {d : Bool} {l i : ℕ} {v : List W} {S : Finset ℕ} (h : Rep v S) {
   have := hp.forall hw hw' (fun e => hne (by rw [e]))
   simp only [sp_bit, hl, hs, Bool.true_and, true_and] at this
   simpa using this
-def segsX : List (ℕ × ℕ) := [(63, 76), (76, 79), (79, 82), (82, 96), (96, 98), (98, 101), (101, 104), (104, 118), (118, 132), (132, 146), (146, 149), (149, 151), (151, 154), (154, 167), (167, 181), (181, 194), (194, 196), (196, 199), (199, 202), (202, 215), (215, 217), (217, 220), (220, 224), (224, 226), (226, 230), (230, 234)]
-def segsY : List (ℕ × ℕ) := [(234, 244), (244, 246), (246, 248), (248, 251), (251, 255), (255, 259), (259, 263), (263, 266), (266, 279), (279, 283), (283, 286), (286, 288), (288, 301), (301, 314), (314, 318), (318, 329), (329, 332), (332, 335), (335, 337), (337, 350), (350, 363), (363, 365), (365, 378), (378, 391), (391, 404)]
+def segsX : List (ℕ × ℕ) := [(63, 76), (76, 79), (79, 82), (82, 103), (103, 105), (105, 108), (108, 111), (111, 125), (125, 146), (146, 167), (167, 170), (170, 184), (184, 199), (199, 222), (222, 236), (236, 250), (250, 273), (273, 288), (288, 304), (304, 307), (307, 321), (321, 344), (344, 359), (359, 375), (375, 379), (379, 393), (393, 408), (408, 412), (412, 426), (426, 430), (430, 444), (444, 458)]
+def segsY : List (ℕ × ℕ) := [(458, 481), (481, 483), (483, 504), (504, 524), (524, 527), (527, 549), (549, 569), (569, 573), (573, 594), (594, 614), (614, 627), (627, 647), (647, 651), (651, 672), (672, 692), (692, 705), (705, 730), (730, 751), (751, 774), (774, 777), (777, 780), (780, 782), (782, 795), (795, 808), (808, 810), (810, 823), (823, 836), (836, 849)]
 def segOk (s : ℕ × ℕ) : Bool := decide (s.1 < s.2) && decide (AA % 2 ^ s.2 + 2 ^ (s.1 + 1) = 2 ^ s.2 + AA % 2 ^ s.1) &&
   !AA.testBit s.1 && !AA.testBit s.2
 set_option maxRecDepth 100000 in
@@ -3019,9 +3019,9 @@ def rawG : List ℕ := rawL six
 def FPM : ℕ := 2 ^ 64 - 1
 def FULL : ℕ := 2 ^ NN - 1
 def TG : ℕ := bigNat_9
-def cutMasks : List ℕ := [(Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3a51d) 64) 0x28e952d2969525ff) 64) 0x89a35ffe177ff817) 64) 0x16ad28020d7ff86b) 64) 0xffc02c7ffb181280) 64) 0x4a3ffeda05836fff) 64) 0xaaaaaaaaaaaaaaaa), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x44b22) 64) 0x5bffc125bffc4c55) 64) 0x93ffc22e3108b971) 64) 0x72a25838e1128308) 64) 0xa41fff148340a40f) 64) 0xff8a40dafffb6fff) 64) 0xcccccccccccccccc), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x8727f) 64) 0xf91c87ff89c86869) 64) 0x23ffdffe807ffb20) 64) 0x76039380ec24d361) 64) 0x471fff7ff85bffe5) 64) 0x1a1468c2fff86538) 64) 0xf0f0f0f0f0f0f0f0), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff44) 64) 0xf22787ffbffd008f) 64) 0x389e84f4a27ffb77) 64) 0x2004f3ba0046136b) 64) 0xffd3044c205bffef) 64) 0xffbffe02fffb0988) 64) 0xff00ff00ff00ff00), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd60e3070010e) 64) 0x3bffdffeb743c242) 64) 0x8e3baed7ff803) 64) 0x861c1870c05bffef) 64) 0xffbffed8e3000e30) 64) 0xffff0000ffff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd7ffbffd6dff) 64) 0x83e01f00047c0004) 64) 0x440f03baed7ffb6b) 64) 0xffdfff7ffb03f00f) 64) 0xc03f0000fc000fc0) 64) 0xffffffff00000000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fffff) 64) 0xfffffffffffffe4d) 64) 0x7fffe265f88997f8) 64) 0xf9dffffffbfe8fdf) 64) 0xf47ffffe8ee7ffff) 64) 0xfffec3b5fffedfa5) 64) 0x5555555555555555), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fffff) 64) 0xfc6d3fffd2d3f3ff) 64) 0xfdaa3fffcfffff8f) 64) 0x8f7fffe79efffef7) 64) 0xfffaadfffdbffffd) 64) 0x6affff6fd5cdbd5b) 64) 0x3333333333333333), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1fff8c) 64) 0x6ffffa46ffff9fff) 64) 0xfd866c337fd0ccff) 64) 0x89fffe7f53fffd9f) 64) 0xfff561d50fa6b83f) 64) 0xffffff3dac2f9fff) 64) 0xf0f0f0f0f0f0f0f), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1161ff) 64) 0xfffffa30d186ffff) 64) 0xc7ffffffffcc0c88) 64) 0xfffffd55fffffc95) 64) 0x8e7ffffffff59736) 64) 0x5cd973fd671cffff) 64) 0xff00ff00ff00ff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x10e387) 64) 0x1c38efffffffffff) 64) 0xc4e0e70748ffffff) 64) 0xfffffccd12871fff) 64) 0xffffffffffac70f1) 64) 0xc3c70f27ffffffff) 64) 0xffff0000ffff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x101f80) 64) 0xfc07e80fc07e920f) 64) 0xffffffffffffffff) 64) 0xfffffc453680fcb4) 64) 0x7e01f80fcffffff) 64) 0xffffffffffffffff) 64) 0xffffffff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfff7f) 64) 0xfbffd7ffbffd6c42) 64) 0x8a435ffe177ff817) 64) 0x56a22bbaed7e736b) 64) 0xf39fff7e721be28f) 64) 0x8a3ffedaf9836fff) 64) 0x55555555aaaaaaaa), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0xfc07) 64) 0xe03f07ffbffd6dff) 64) 0xbbffdffeb73fc246) 64) 0x4407e0882407e36b) 64) 0xffdfff7ffb5bffef) 64) 0xffbffed81f0001f0) 64) 0xffffffff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x17e7f) 64) 0xfbffd23f11f86dff) 64) 0xbb7e9bf4a67ffb77) 64) 0x640bf110ed7ff821) 64) 0x899fff7ffb5bffef) 64) 0xffbffe02fffb0648) 64) 0xff00ffff00ff00), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1827f) 64) 0xfbffd7ffbffd0181) 64) 0x3ffdffeb77ffb77) 64) 0x200c1198ed7ffb6b) 64) 0xffcf1c3ce059e7c7) 64) 0x9f1e7cdafffb07b8) 64) 0xffff0000ffff00)]
+def cutMasks : List ℕ := [(Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x74a3) 64) 0xa51d2a5a52d2a4bf) 64) 0xffff7fff13eff635) 64) 0xffefffe0fffe277f) 64) 0xff07ffbfff83fff8) 64) 0x5dfffc1fff616fff) 64) 0xe0fffe15fff62bff) 64) 0xefff83ffe0fffdff) 64) 0xf07fff7ffefffffd) 64) 0xfff0fffefffdffff) 64) 0xfbffe0163fffff7f) 64) 0xfe80030244001220) 64) 0x1fff6d0244036fff) 64) 0xaaaaaaaaaaaaaaaa), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x8964) 64) 0x4b7ff824b7ff89aa) 64) 0xab6b5555abfffffc) 64) 0x22eaaab6fffff155) 64) 0x55b08baaaadbffff) 64) 0xc55556dfffff2aaa) 64) 0xb6fffff5555b5bff) 64) 0xe29503ffee14a9ff) 64) 0xf7092a7ffe2490a9) 64) 0xfff61454fffc5122) 64) 0x53ffefff8a24527f) 64) 0xfefff8149153ffff) 64) 0xc5206d7ffffb6fff) 64) 0xcccccccccccccccc), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x10e4f) 64) 0xff2390fff1390d33) 64) 0x33b26666cbfffffd) 64) 0xffeffffecccd9066) 64) 0x66d7ffbffffb3336) 64) 0x81999b5fffff6fff) 64) 0xfecccda1999d93ff) 64) 0xefffb8c9801931ff) 64) 0xf77fff0c9848e331) 64) 0xfff6fffe1930a1cc) 64) 0x63ffefffbfffff0c) 64) 0x98fffb7ffff94733) 64) 0xa34617ffff86538) 64) 0xf0f0f0f0f0f0f0f0), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffe8) 64) 0x9e44f0fff7ffa03c) 64) 0x3c3e7ffffbc1e1e8) 64) 0x4f4f0f1ef0f1d278) 64) 0x78f7ffbffffbffff) 64) 0xddffffde1e1e0f0f) 64) 0x1ef0f1e1e1e1f3ff) 64) 0xefffbbffeefffc87) 64) 0x107010e08d03c1) 64) 0xfff6fffefffdffff) 64) 0xf90e09822641e010) 64) 0xe0fffb7ffffbffff) 64) 0xdfff017ffffb0988) 64) 0xff00ff00ff00ff00), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffef) 64) 0xff7ffac1c60e003f) 64) 0xc03c7ffffbfffffd) 64) 0xffeffffefffff77f) 64) 0xfff43c3fc073fc07) 64) 0x9fe039fe01c0ff0) 64) 0x1cff01c1fe01e3ff) 64) 0xefffbbffeefffdff) 64) 0xf77fff7ffefffffc) 64) 0xf8003e003e01c3f0) 64) 0x1f00e0c387e001f) 64) 0xfffb7ffffbffff) 64) 0xdfff6c71f8000e30) 64) 0xffff0000ffff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffef) 64) 0xff7ffafff7ffadbf) 64) 0xffff7fff03fffe01) 64) 0xf00fffe0fffe047f) 64) 0xff07c03fff83fff8) 64) 0x11fffc1fffe04fff) 64) 0xe0fffe01fffe03ff) 64) 0xefffbbffeefffdff) 64) 0xf77fff7ffefffffd) 64) 0xfff6fffefffdffff) 64) 0xfbffefffbfffff7f) 64) 0xfe80007e0003f000) 64) 0x1f80007e00000fc0) 64) 0xffffffff00000000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3ffff) 64) 0xffffffffffffffc0) 64) 0x13afffffffffffe) 64) 0x265ffffffffff8ff) 64) 0xfff8997fffffffff) 64) 0xe3ffffffffff9fff) 64) 0xfffffffbfffffdff) 64) 0xf7fffdffffbffeff) 64) 0xffdbffdffffdb5fe) 64) 0xffffbeffbffffb76) 64) 0xfdffffffff6ef7df) 64) 0xfffffcffffffffff) 64) 0xff61dafffffedfa5) 64) 0x5555555555555555), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3ffff) 64) 0xff8da7fffa5a7e7f) 64) 0xfffffffffd4aa4a3) 64) 0xffffffff55548fff) 64) 0xfffffffffffd5552) 64) 0x3fffffeaaa48ffff) 64) 0xff55548fffffff5a) 64) 0xbfffff5ab9ffffad) 64) 0x5cffffb5abffffff) 64) 0xad5dffff6b57ffff) 64) 0xff5abd56ffffffb5) 64) 0xabd6afffffff5b75) 64) 0x7fffb7eb6eadbd5b) 64) 0x3333333333333333), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x3fff1) 64) 0x8dffff48dffff3ff) 64) 0xfffffffffcc66266) 64) 0xc3333325ffffffff) 64) 0xfffd0ccccc97ffff) 64) 0xffffffe666249333) 64) 0x25ffffffffffff36) 64) 0x7cd9e7ffffffff9b) 64) 0x3ab1b3ffffffffff) 64) 0x9b3b6667ffffffff) 64) 0xff367ab0eac663ff) 64) 0xffcd9cd7199fffff) 64) 0xffff9ed7199f9fff) 64) 0xf0f0f0f0f0f0f0f), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x22c3f) 64) 0xffffff461a30dfff) 64) 0xffff878707ffffff) 64) 0xffffffffffffffff) 64) 0xfffcc0c3c3843c38) 64) 0x221e1c3fffffffff) 64) 0xfffffffffffffef1) 64) 0xfbc7d6f1f55e3fff) 64) 0xffffffffffffffff) 64) 0x78f95e1f5e3ec5f0) 64) 0x7fffffffffffffff) 64) 0xffbc7eb2f87d97c3) 64) 0xecb9feb2f87cffff) 64) 0xff00ff00ff00ff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x21c70) 64) 0xe3871dffffffffff) 64) 0xffff807f0c01fe0e) 64) 0x70700fe300fe1880) 64) 0x7f1fffffffffffff) 64) 0xffffffffffffffff) 64) 0xfffffffffffffe0f) 64) 0xf83fce0ff341ff07) 64) 0xf8a07fa0ff0e03ff) 64) 0xffffffffffffffff) 64) 0xffffffffffffffff) 64) 0xff83fd8e07fc703f) 64) 0xe38793ffffffffff) 64) 0xffff0000ffff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x203f0) 64) 0x1f80fd01f80fd240) 64) 0x3fffffffffffff) 64) 0xffffffffffffffff) 64) 0xffffffffffffffff) 64) 0xffffffffffffffff) 64) 0xfffffffffffffdff) 64) 0xf7ffc5fff13ffeff) 64) 0xf99fff9fff01fffe) 64) 0xfff93fff3ffe03ff) 64) 0xfdfff00fc07fff9f) 64) 0xffffffffffffffff) 64) 0xffffffffffffffff) 64) 0xffffffff), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffef) 64) 0xff7ffafff7ffad80) 64) 0x105000010100835) 64) 0xffe0000000002700) 64) 0x7ff8000000000) 64) 0x5c00000000816000) 64) 0x1400082800) 64) 0x38000e800000) 64) 0x744004000fc4a00) 64) 0x681008001f889) 64) 0xfffbf110840) 64) 0x37c4403e220) 64) 0x1fff6d7c44036fff) 64) 0x55555555aaaaaaaa)]
 def exclusions : List ℕ := []
-def kz (Z : ℕ) : ℕ := (List.range 16).foldr (fun i x => bif Nat.testBit Z i then Nat.lor x (cutMasks.getD i 0) else x) 0
+def kz (Z : ℕ) : ℕ := (List.range 13).foldr (fun i x => bif Nat.testBit Z i then Nat.lor x (cutMasks.getD i 0) else x) 0
 def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.xor (kz Z) FULL)
 def fz (Z : ℕ) : ℕ := Nat.land FPM (Nat.xor (kz Z) FULL)
 def mz (Z : ℕ) : ℕ := Nat.lor (Nat.lor (lz Z) (fz Z)) (Nat.shiftLeft (lz Z) NN)
@@ -3758,34 +3758,8 @@ def row3g36 : List (ℕ × ℕ) := [(4225, 2), (4228, 2), (4240, 2), (4353, 2)]
 def row3g37 : List (ℕ × ℕ) := [(4354, 2), (4368, 2), (4480, 1), (4609, 4)]
 def row3g38 : List (ℕ × ℕ) := [(4610, 2), (4612, 2), (4624, 2), (4736, 2)]
 def row3g39 : List (ℕ × ℕ) := [(4864, 2), (5121, 2), (5122, 2), (5124, 2)]
-def row3g40 : List (ℕ × ℕ) := [(5248, 1), (5376, 1), (5632, 2), (8195, 2)]
-def row3g41 : List (ℕ × ℕ) := [(8197, 2), (8198, 1), (8201, 2), (8202, 1)]
-def row3g42 : List (ℕ × ℕ) := [(8204, 2), (8209, 2), (8212, 1), (8216, 1)]
-def row3g43 : List (ℕ × ℕ) := [(8260, 1), (8264, 1), (8321, 4), (8324, 2)]
-def row3g44 : List (ℕ × ℕ) := [(8328, 2), (8336, 2), (8449, 4), (8450, 2)]
-def row3g45 : List (ℕ × ℕ) := [(8456, 4), (8464, 2), (8512, 1), (8576, 2)]
-def row3g46 : List (ℕ × ℕ) := [(8705, 4), (8706, 2), (8708, 4), (8720, 2)]
-def row3g47 : List (ℕ × ℕ) := [(8768, 1), (8832, 2), (8960, 1), (9217, 4)]
-def row3g48 : List (ℕ × ℕ) := [(9218, 2), (9220, 2), (9224, 2), (9344, 2)]
-def row3g49 : List (ℕ × ℕ) := [(9472, 2), (9728, 2), (16387, 2), (16389, 2)]
-def row3g50 : List (ℕ × ℕ) := [(16390, 1), (16396, 1), (16401, 2), (16402, 1)]
-def row3g51 : List (ℕ × ℕ) := [(16404, 2), (16408, 1), (16452, 1), (16464, 1)]
-def row3g52 : List (ℕ × ℕ) := [(16513, 2), (16516, 2), (16528, 2), (16641, 2)]
-def row3g53 : List (ℕ × ℕ) := [(16642, 2), (16648, 1), (16656, 4), (16704, 1)]
-def row3g54 : List (ℕ × ℕ) := [(16768, 1), (16897, 4), (16898, 2), (16900, 2)]
-def row3g55 : List (ℕ × ℕ) := [(16912, 2), (17024, 2), (17152, 2), (17409, 2)]
-def row3g56 : List (ℕ × ℕ) := [(17410, 2), (17412, 4), (17416, 1), (17472, 1)]
-def row3g57 : List (ℕ × ℕ) := [(17536, 1), (17664, 2), (17920, 2), (32771, 1)]
-def row3g58 : List (ℕ × ℕ) := [(32773, 1), (32774, 1), (32777, 2), (32778, 2)]
-def row3g59 : List (ℕ × ℕ) := [(32780, 1), (32801, 2), (32802, 2), (32804, 4)]
-def row3g60 : List (ℕ × ℕ) := [(32808, 1), (32834, 2), (32836, 1), (32840, 2)]
-def row3g61 : List (ℕ × ℕ) := [(32864, 1), (32897, 2), (32900, 1), (32904, 2)]
-def row3g62 : List (ℕ × ℕ) := [(32928, 1), (33025, 2), (33026, 2), (33032, 4)]
-def row3g63 : List (ℕ × ℕ) := [(33056, 2), (33088, 2), (33152, 2), (33281, 1)]
-def row3g64 : List (ℕ × ℕ) := [(33282, 1), (33284, 1), (33312, 2), (34817, 4)]
-def row3g65 : List (ℕ × ℕ) := [(34818, 4), (34820, 4), (34824, 4), (34880, 2)]
-def row3g66 : List (ℕ × ℕ) := [(34944, 2), (35072, 2), (35328, 2)]
-def rt3 : List (ℕ × ℕ) := row3g0 ++ row3g1 ++ row3g2 ++ row3g3 ++ row3g4 ++ row3g5 ++ row3g6 ++ row3g7 ++ row3g8 ++ row3g9 ++ row3g10 ++ row3g11 ++ row3g12 ++ row3g13 ++ row3g14 ++ row3g15 ++ row3g16 ++ row3g17 ++ row3g18 ++ row3g19 ++ row3g20 ++ row3g21 ++ row3g22 ++ row3g23 ++ row3g24 ++ row3g25 ++ row3g26 ++ row3g27 ++ row3g28 ++ row3g29 ++ row3g30 ++ row3g31 ++ row3g32 ++ row3g33 ++ row3g34 ++ row3g35 ++ row3g36 ++ row3g37 ++ row3g38 ++ row3g39 ++ row3g40 ++ row3g41 ++ row3g42 ++ row3g43 ++ row3g44 ++ row3g45 ++ row3g46 ++ row3g47 ++ row3g48 ++ row3g49 ++ row3g50 ++ row3g51 ++ row3g52 ++ row3g53 ++ row3g54 ++ row3g55 ++ row3g56 ++ row3g57 ++ row3g58 ++ row3g59 ++ row3g60 ++ row3g61 ++ row3g62 ++ row3g63 ++ row3g64 ++ row3g65 ++ row3g66
+def row3g40 : List (ℕ × ℕ) := [(5248, 1), (5376, 1), (5632, 2)]
+def rt3 : List (ℕ × ℕ) := row3g0 ++ row3g1 ++ row3g2 ++ row3g3 ++ row3g4 ++ row3g5 ++ row3g6 ++ row3g7 ++ row3g8 ++ row3g9 ++ row3g10 ++ row3g11 ++ row3g12 ++ row3g13 ++ row3g14 ++ row3g15 ++ row3g16 ++ row3g17 ++ row3g18 ++ row3g19 ++ row3g20 ++ row3g21 ++ row3g22 ++ row3g23 ++ row3g24 ++ row3g25 ++ row3g26 ++ row3g27 ++ row3g28 ++ row3g29 ++ row3g30 ++ row3g31 ++ row3g32 ++ row3g33 ++ row3g34 ++ row3g35 ++ row3g36 ++ row3g37 ++ row3g38 ++ row3g39 ++ row3g40
 def row2g0 : List (ℕ × ℕ) := [(3, 2), (5, 2), (6, 5), (9, 2)]
 def row2g1 : List (ℕ × ℕ) := [(10, 3), (12, 3), (17, 3), (18, 3)]
 def row2g2 : List (ℕ × ℕ) := [(20, 3), (24, 5), (33, 5), (34, 3)]
@@ -3803,19 +3777,12 @@ def row2g13 : List (ℕ × ℕ) := [(2056, 5), (2064, 5), (2112, 3), (2176, 3)]
 def row2g14 : List (ℕ × ℕ) := [(2304, 3), (2560, 5), (3072, 5), (4097, 5)]
 def row2g15 : List (ℕ × ℕ) := [(4098, 6), (4100, 6), (4104, 3), (4112, 6)]
 def row2g16 : List (ℕ × ℕ) := [(4160, 3), (4224, 3), (4352, 3), (4608, 5)]
-def row2g17 : List (ℕ × ℕ) := [(5120, 3), (8193, 7), (8194, 3), (8196, 5)]
-def row2g18 : List (ℕ × ℕ) := [(8200, 5), (8208, 3), (8256, 1), (8320, 5)]
-def row2g19 : List (ℕ × ℕ) := [(8448, 5), (8704, 5), (9216, 5), (16385, 5)]
-def row2g20 : List (ℕ × ℕ) := [(16386, 3), (16388, 5), (16392, 1), (16400, 5)]
-def row2g21 : List (ℕ × ℕ) := [(16448, 1), (16512, 3), (16640, 5), (16896, 5)]
-def row2g22 : List (ℕ × ℕ) := [(17408, 5), (32769, 5), (32770, 5), (32772, 4)]
-def row2g23 : List (ℕ × ℕ) := [(32776, 5), (32800, 5), (32832, 3), (32896, 3)]
-def row2g24 : List (ℕ × ℕ) := [(33024, 5), (33280, 2), (34816, 7)]
-def rt2 : List (ℕ × ℕ) := row2g0 ++ row2g1 ++ row2g2 ++ row2g3 ++ row2g4 ++ row2g5 ++ row2g6 ++ row2g7 ++ row2g8 ++ row2g9 ++ row2g10 ++ row2g11 ++ row2g12 ++ row2g13 ++ row2g14 ++ row2g15 ++ row2g16 ++ row2g17 ++ row2g18 ++ row2g19 ++ row2g20 ++ row2g21 ++ row2g22 ++ row2g23 ++ row2g24
+def row2g17 : List (ℕ × ℕ) := [(5120, 3)]
+def rt2 : List (ℕ × ℕ) := row2g0 ++ row2g1 ++ row2g2 ++ row2g3 ++ row2g4 ++ row2g5 ++ row2g6 ++ row2g7 ++ row2g8 ++ row2g9 ++ row2g10 ++ row2g11 ++ row2g12 ++ row2g13 ++ row2g14 ++ row2g15 ++ row2g16 ++ row2g17
 def row1g0 : List (ℕ × ℕ) := [(1, 7), (2, 7), (4, 8), (8, 7)]
 def row1g1 : List (ℕ × ℕ) := [(16, 8), (32, 7), (64, 6), (128, 5)]
 def row1g2 : List (ℕ × ℕ) := [(256, 7), (512, 7), (1024, 8), (2048, 9)]
-def row1g3 : List (ℕ × ℕ) := [(4096, 9), (8192, 8), (16384, 8), (32768, 8)]
+def row1g3 : List (ℕ × ℕ) := [(4096, 9)]
 def rt1 : List (ℕ × ℕ) := row1g0 ++ row1g1 ++ row1g2 ++ row1g3
 def pr (T : List (ℕ × ℕ)) (Z : ℕ) : List (ℕ × ℕ) := T.filter (fun e => Nat.beq (Nat.land Z e.1) Z && !Nat.beq Z e.1)
 def rt : List (ℕ × ℕ) := (rt1 ++ rt2 ++ rt3).filter (fun e => decide (6 ≤ e.2) && (decide (e.1 < 4096) || e.1 % 4096 == 0))
@@ -3952,86 +3919,8 @@ theorem row3g39ok : row3g39.all (fun e => okE [] (pr [] e.1) e) = true := by dec
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem row3g40ok : row3g40.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g41ok : row3g41.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g42ok : row3g42.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g43ok : row3g43.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g44ok : row3g44.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g45ok : row3g45.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g46ok : row3g46.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g47ok : row3g47.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g48ok : row3g48.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g49ok : row3g49.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g50ok : row3g50.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g51ok : row3g51.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g52ok : row3g52.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g53ok : row3g53.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g54ok : row3g54.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g55ok : row3g55.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g56ok : row3g56.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g57ok : row3g57.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g58ok : row3g58.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g59ok : row3g59.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g60ok : row3g60.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g61ok : row3g61.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g62ok : row3g62.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g63ok : row3g63.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g64ok : row3g64.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g65ok : row3g65.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row3g66ok : row3g66.all (fun e => okE [] (pr [] e.1) e) = true := by decide +kernel
 theorem r3 : rt3.all (fun e => okE [] (pr [] e.1) e) = true := by
-  simp only [rt3, List.all_append, Bool.and_true, row3g0ok, row3g1ok, row3g2ok, row3g3ok, row3g4ok, row3g5ok, row3g6ok, row3g7ok, row3g8ok, row3g9ok, row3g10ok, row3g11ok, row3g12ok, row3g13ok, row3g14ok, row3g15ok, row3g16ok, row3g17ok, row3g18ok, row3g19ok, row3g20ok, row3g21ok, row3g22ok, row3g23ok, row3g24ok, row3g25ok, row3g26ok, row3g27ok, row3g28ok, row3g29ok, row3g30ok, row3g31ok, row3g32ok, row3g33ok, row3g34ok, row3g35ok, row3g36ok, row3g37ok, row3g38ok, row3g39ok, row3g40ok, row3g41ok, row3g42ok, row3g43ok, row3g44ok, row3g45ok, row3g46ok, row3g47ok, row3g48ok, row3g49ok, row3g50ok, row3g51ok, row3g52ok, row3g53ok, row3g54ok, row3g55ok, row3g56ok, row3g57ok, row3g58ok, row3g59ok, row3g60ok, row3g61ok, row3g62ok, row3g63ok, row3g64ok, row3g65ok, row3g66ok]
+  simp only [rt3, List.all_append, Bool.and_true, row3g0ok, row3g1ok, row3g2ok, row3g3ok, row3g4ok, row3g5ok, row3g6ok, row3g7ok, row3g8ok, row3g9ok, row3g10ok, row3g11ok, row3g12ok, row3g13ok, row3g14ok, row3g15ok, row3g16ok, row3g17ok, row3g18ok, row3g19ok, row3g20ok, row3g21ok, row3g22ok, row3g23ok, row3g24ok, row3g25ok, row3g26ok, row3g27ok, row3g28ok, row3g29ok, row3g30ok, row3g31ok, row3g32ok, row3g33ok, row3g34ok, row3g35ok, row3g36ok, row3g37ok, row3g38ok, row3g39ok, row3g40ok]
 lemma i3 : ∀ e ∈ rt3, Imp [] e.1 e.2 := okAll (T := []) r3 (by simp)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -4087,29 +3976,8 @@ theorem row2g16ok : row2g16.all (fun e => okE [] (pr rt3 e.1) e) = true := by de
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem row2g17ok : row2g17.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row2g18ok : row2g18.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row2g19ok : row2g19.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row2g20ok : row2g20.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row2g21ok : row2g21.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row2g22ok : row2g22.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row2g23ok : row2g23.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem row2g24ok : row2g24.all (fun e => okE [] (pr rt3 e.1) e) = true := by decide +kernel
 theorem r2 : rt2.all (fun e => okE [] (pr rt3 e.1) e) = true := by
-  simp only [rt2, List.all_append, Bool.and_true, row2g0ok, row2g1ok, row2g2ok, row2g3ok, row2g4ok, row2g5ok, row2g6ok, row2g7ok, row2g8ok, row2g9ok, row2g10ok, row2g11ok, row2g12ok, row2g13ok, row2g14ok, row2g15ok, row2g16ok, row2g17ok, row2g18ok, row2g19ok, row2g20ok, row2g21ok, row2g22ok, row2g23ok, row2g24ok]
+  simp only [rt2, List.all_append, Bool.and_true, row2g0ok, row2g1ok, row2g2ok, row2g3ok, row2g4ok, row2g5ok, row2g6ok, row2g7ok, row2g8ok, row2g9ok, row2g10ok, row2g11ok, row2g12ok, row2g13ok, row2g14ok, row2g15ok, row2g16ok, row2g17ok]
 lemma i2 : ∀ e ∈ rt2, Imp [] e.1 e.2 := okAll r2 i3
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
