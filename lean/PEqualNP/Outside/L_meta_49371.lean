@@ -5123,6 +5123,31 @@ lemma gradeWeak {z h t : ℕ} (floor : Imp [] z h) : HasGrade t (z,h-t) := by
   have huq := st.signCount
   obtain ⟨k,v,S,hk,_,_,hS,hl⟩ := st.liveCount
   exact floor k (by omega) (hl.sol.mono le_rfl hS)
+-- Share the initial wire values among the first-gate cases. All constants are
+-- identified by kernel equality with the original search definitions.
+def gradedRootLive : ℕ := 0x7ff7ff7ff7ffdffefff7ffdffeadffefff5ffefffadfff5b6dffbff7fff7fff77fff76eed7fffeffffbbaffffdbfffebffff7fffdffff0000000000000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedRootLive_eq : lz 0 = gradedRootLive := by rfl
+def gradedRootMask : ℕ := 0x7ff7ff7ff7ffdffefff7ffdffeadffefff5ffefffadfff5b6dffbff7fff7fff77fff76eed7fffeffffbbaffffdbfffebffff7fffdffff00000000000000007ff7ff7ff7ffdffefff7ffdffeadffefff5ffefffadfff5b6dffbff7fff7fff77fff76eed7fffeffffbbaffffdbfffebffff7fffdffffffffffffffffffff
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedRootMask_eq : mz 0 = gradedRootMask := by rfl
+def gradedRootInputs : List W := [⟨0x7ff7ff7ff7ffdffefff7ffdffeac0000000000000000000000000007f807f8077f8066ecd7fe00ffc0000ff0003fc003fc007f801fe0000000000000000007e07e07e07f81fc0fe07f81fc0adf00f801f00fc001f800009f03e07fff7fff77fff76eed7fffeffff800000000000000000000000000ffffffff00000000, 0x10000008000000010000000000000000000000400000000800000020000010000008000000000002000000, 0x4210842108421084200000000000000000000108421084210800000000000000000000000000000000000000080000000000000, 0x4210842108421084210000008000000010000108421084210800000400000000800000020000010000008000080000002000000, 0x3⟩,
+  ⟨0x7ff7ff7ff7ffc000000000000001ffefff5ffefffac000000000000787878786787876000781e0f03c3b2f0fc1bc3f03c3c078781e1e000000000000000007987987987e61c30e187861c3001cf0e785cf0f3c2dc700201cc3987fff7fff77fff760000000000003baffffdbfffe00000000000000ffff0000ffff0000, 0x40000400000000000000000000000800000000080000000000000000000040000001000000800000400000000000100000, 0x4210800000000000010842108421080000000100000000000042108421084000000000000000000000000000004000000000000, 0x4210840000400000010842108421080000800100000080000042108421084000040000001000000800000400004000000100000, 0x3⟩,
+  ⟨0x7ff0000000001ffefff7ffc00001ffefff400000001fff5b0000000476447645476400cec471908e3232a8ee3023b08a3b38476711d9000000000000000007166166167059b2cd967659a2c018ecc7658ccc3309a6e5b418b3167fff7fff7000000eec0000000003baffffc00000bffff7fffc0000ff00ff00ff00ff00, 0x4000000000020000000000000400000000040000000004000000000020000000000000000080000040000000000000000008000, 0x42108000000010842000000004200000008000000000040000000000210842108000000000000000000000200000000000, 0x4000042108020000010842000400004200040008000004000040000020000210842108000080000040000000000200000008000, 0x3⟩,
+  ⟨0x7ff0000001ffe0000001ffe81ffe0001ffefff81fff406c0000024dc24dc024dc50aa124d78492e2b8499a1926c8926f424dc0937c00000000000000004c55c55454d1578ab454d1578a896cab4516aabaa8174d506d62ac57fff000007fff70ee17fffe00003b80000180000bffff00001fffff0f0f0f0f0f0f0f0, 0x200002000000000000800000020080000000000000000200000000001000000002000000000000002000020000000000000400, 0x421080000000100000004010842000400000000002000000000200000000421084200000000000000010000000000, 0x200002000421080000800100020084010842000400000200002000001000200002000421084200002000020000010000000400, 0x3⟩,
+  ⟨0x7ff0000000fff0001ffe20000fff1ffe000200001861ff80012b212b2012b204609128c4259918225509095a40958e12b284aca00000000000000002af32f3af2abce5e7af2abcf5e24d9e6ef0dbe64fa4c9f5964d79af00007fff07fff06e0d00000ffffb8200001bfffebffff7fffdffffcccccccccccccccc, 0x10000100001000200040000000000000000000000000010000000000080000000100000004000000000001000000000000020, 0x4000000008421000210842000020000000000100000000010000000400000010842100000000000800000000, 0x10000100001004200040008421000210842000020000010000100000080010000100400004010842100001000000800000020, 0x3⟩,
+  ⟨0x7ffc0000007ffc0000c0000000000fff8dfff030dff800090e090e3090e320640923c1247018120f88485c84862090d82436000000000000000017b0fb0fb17ec1f60fb17ec1f6ac3761bb43761fdac3fb0b2c3d87b0000000070000760ed7fffeffff83affffdbfffe800007fffdffffaaaaaaaaaaaaaaaa, 0x800008000084000002100001004200002000000000000800000000004000000008000000200000100000000000000000001, 0x200000000000080000000000001000000000008000000000000000000000000000008421000000040000000, 0x800008000084200002100001084200002000001000000800008000004000000008000000200000108421000000040000001, 0x3⟩]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedRootInputs_eq : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+def gradedRootFlags : ℕ := 0x42108421084210842108421084210842108421084210842108421084210842108421084210842108421084210842108421084210
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedRootFlags_eq : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+theorem gradedEmptyExtras : pwr [] 0 = 0 := rfl
+
 def floorGroup : List (ℕ × ℕ) := [(0,13)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5227,52 +5252,101 @@ lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
   exact sg1cut3 v hv
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p0 : BinarySearch.chk [] table1 0 13 1 0x2 0 = false := by decide +kernel
+theorem gradedBase1Inputs : avl (PZ (table1)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p1 : BinarySearch.chk [] table1 0 13 1 0x4 0 = false := by decide +kernel
+theorem gradedBase1Flags : pL ((table1).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget1 : ℕ := 0x6318c6318c6b5ac635ad6b18d6b58deb5bdeb55adef9bdef7adeb7cdef7bd6f9c5ef7be6f8bdef7bdad7bdef994a739d294a52d4
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p2 : BinarySearch.chk [] table1 0 13 1 0x8 0 = false := by decide +kernel
+theorem gradedBaseBudget1_eq : pL ((table1).map fun e => 16 + (13 - 1 - e.2)) = gradedBaseBudget1 := by rfl
+noncomputable def gradedBase1 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget1 fun B => st 0 fun p =>
+    anySub (pos 1) l v 0 (fun r => BinarySearch.startv l m g B 13 1 p H ph r))
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p3 : BinarySearch.chk [] table1 0 13 1 0x10 0 = false := by decide +kernel
+theorem gradedBase1_eq (H ph : ℕ) : BinarySearch.chk [] (table1) 0 13 1 H ph = gradedBase1 H ph := by
+  simp only [BinarySearch.chk, gradedBase1, gradedRootLive_eq, gradedRootMask_eq, gradedBase1Inputs, gradedBase1Flags, gradedBaseBudget1_eq, gradedEmptyExtras]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p4 : BinarySearch.chk [] table1 0 13 1 0x20 0 = false := by decide +kernel
+lemma gcheck1p0 : BinarySearch.chk [] table1 0 13 1 0x2 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p5 : BinarySearch.chk [] table1 0 13 1 0x40 0 = false := by decide +kernel
+lemma gcheck1p1 : BinarySearch.chk [] table1 0 13 1 0x4 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p6 : BinarySearch.chk [] table1 0 13 1 0x400 0 = false := by decide +kernel
+lemma gcheck1p2 : BinarySearch.chk [] table1 0 13 1 0x8 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p7 : BinarySearch.chk [] table1 0 13 1 0x8000 0 = false := by decide +kernel
+lemma gcheck1p3 : BinarySearch.chk [] table1 0 13 1 0x10 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p8 : BinarySearch.chk [] table1 0 13 1 0x20000 0 = false := by decide +kernel
+lemma gcheck1p4 : BinarySearch.chk [] table1 0 13 1 0x20 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p9 : BinarySearch.chk [] table1 0 13 1 0x40000 0 = false := by decide +kernel
+lemma gcheck1p5 : BinarySearch.chk [] table1 0 13 1 0x40 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p10 : BinarySearch.chk [] table1 0 13 1 0x80000 0 = false := by decide +kernel
+lemma gcheck1p6 : BinarySearch.chk [] table1 0 13 1 0x400 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p11 : BinarySearch.chk [] table1 0 13 1 0x200000 0 = false := by decide +kernel
+lemma gcheck1p7 : BinarySearch.chk [] table1 0 13 1 0x8000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p12 : BinarySearch.chk [] table1 0 13 1 0x800000 0 = false := by decide +kernel
+lemma gcheck1p8 : BinarySearch.chk [] table1 0 13 1 0x20000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p13 : BinarySearch.chk [] table1 0 13 1 0x1000000 0 = false := by decide +kernel
+lemma gcheck1p9 : BinarySearch.chk [] table1 0 13 1 0x40000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p14 : BinarySearch.chk [] table1 0 13 1 0x2000000 0 = false := by decide +kernel
+lemma gcheck1p10 : BinarySearch.chk [] table1 0 13 1 0x80000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck1p15 : BinarySearch.chk [] table1 0 13 1 0x4517b81 1 = false := by decide +kernel
+lemma gcheck1p11 : BinarySearch.chk [] table1 0 13 1 0x200000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck1p12 : BinarySearch.chk [] table1 0 13 1 0x800000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck1p13 : BinarySearch.chk [] table1 0 13 1 0x1000000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck1p14 : BinarySearch.chk [] table1 0 13 1 0x2000000 0 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck1p15 : BinarySearch.chk [] table1 0 13 1 0x4517b81 1 = false := by
+  rw [gradedBase1_eq]
+  decide +kernel
 def gm1 : List (ℕ × ℕ) := [(0x2,0), (0x4,0), (0x8,0), (0x10,0), (0x20,0), (0x40,0), (0x400,0), (0x8000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x200000,0), (0x800000,0), (0x1000000,0), (0x2000000,0), (0x4517b81,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5398,52 +5472,101 @@ lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
   exact sg2cut3 v hv
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x2 0 = false := by decide +kernel
+theorem gradedBase2Inputs : avl (PZ (table2)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p1 : BinarySearch.chk [] table2 0 13 2 0x4 0 = false := by decide +kernel
+theorem gradedBase2Flags : pL ((table2).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget2 : ℕ := 0x6318c6318c6b5ac635ad6b18d6b58deb5bdeb55adef9bdef7adeb7cdef7bd6f9c5ef7be6f8bdef7bdad7bdef994a739d294a52d4
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p2 : BinarySearch.chk [] table2 0 13 2 0x8 0 = false := by decide +kernel
+theorem gradedBaseBudget2_eq : pL ((table2).map fun e => 16 + (13 - 2 - e.2)) = gradedBaseBudget2 := by rfl
+noncomputable def gradedBase2 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget2 fun B => st 0 fun p =>
+    anySub (pos 2) l v 0 (fun r => BinarySearch.startv l m g B 13 2 p H ph r))
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p3 : BinarySearch.chk [] table2 0 13 2 0x10 0 = false := by decide +kernel
+theorem gradedBase2_eq (H ph : ℕ) : BinarySearch.chk [] (table2) 0 13 2 H ph = gradedBase2 H ph := by
+  simp only [BinarySearch.chk, gradedBase2, gradedRootLive_eq, gradedRootMask_eq, gradedBase2Inputs, gradedBase2Flags, gradedBaseBudget2_eq, gradedEmptyExtras]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p4 : BinarySearch.chk [] table2 0 13 2 0x20 0 = false := by decide +kernel
+lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x2 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p5 : BinarySearch.chk [] table2 0 13 2 0x40 0 = false := by decide +kernel
+lemma gcheck2p1 : BinarySearch.chk [] table2 0 13 2 0x4 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p6 : BinarySearch.chk [] table2 0 13 2 0x400 0 = false := by decide +kernel
+lemma gcheck2p2 : BinarySearch.chk [] table2 0 13 2 0x8 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p7 : BinarySearch.chk [] table2 0 13 2 0x8000 0 = false := by decide +kernel
+lemma gcheck2p3 : BinarySearch.chk [] table2 0 13 2 0x10 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p8 : BinarySearch.chk [] table2 0 13 2 0x20000 0 = false := by decide +kernel
+lemma gcheck2p4 : BinarySearch.chk [] table2 0 13 2 0x20 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p9 : BinarySearch.chk [] table2 0 13 2 0x40000 0 = false := by decide +kernel
+lemma gcheck2p5 : BinarySearch.chk [] table2 0 13 2 0x40 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p10 : BinarySearch.chk [] table2 0 13 2 0x80000 0 = false := by decide +kernel
+lemma gcheck2p6 : BinarySearch.chk [] table2 0 13 2 0x400 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p11 : BinarySearch.chk [] table2 0 13 2 0x200000 0 = false := by decide +kernel
+lemma gcheck2p7 : BinarySearch.chk [] table2 0 13 2 0x8000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p12 : BinarySearch.chk [] table2 0 13 2 0x800000 0 = false := by decide +kernel
+lemma gcheck2p8 : BinarySearch.chk [] table2 0 13 2 0x20000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p13 : BinarySearch.chk [] table2 0 13 2 0x1000000 0 = false := by decide +kernel
+lemma gcheck2p9 : BinarySearch.chk [] table2 0 13 2 0x40000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p14 : BinarySearch.chk [] table2 0 13 2 0x2000000 0 = false := by decide +kernel
+lemma gcheck2p10 : BinarySearch.chk [] table2 0 13 2 0x80000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck2p15 : BinarySearch.chk [] table2 0 13 2 0x4517b81 1 = false := by decide +kernel
+lemma gcheck2p11 : BinarySearch.chk [] table2 0 13 2 0x200000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck2p12 : BinarySearch.chk [] table2 0 13 2 0x800000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck2p13 : BinarySearch.chk [] table2 0 13 2 0x1000000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck2p14 : BinarySearch.chk [] table2 0 13 2 0x2000000 0 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck2p15 : BinarySearch.chk [] table2 0 13 2 0x4517b81 1 = false := by
+  rw [gradedBase2_eq]
+  decide +kernel
 def gm2 : List (ℕ × ℕ) := [(0x2,0), (0x4,0), (0x8,0), (0x10,0), (0x20,0), (0x40,0), (0x400,0), (0x8000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x200000,0), (0x800000,0), (0x1000000,0), (0x2000000,0), (0x4517b81,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5569,52 +5692,101 @@ lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
   exact sg3cut3 v hv
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x2 0 = false := by decide +kernel
+theorem gradedBase3Inputs : avl (PZ (table3)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p1 : BinarySearch.chk [] table3 0 13 3 0x4 0 = false := by decide +kernel
+theorem gradedBase3Flags : pL ((table3).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget3 : ℕ := 0x6318c6318c6b5ac635ad6b18d6b58d6b5ad6b55adef9bdef7adeb7cdef7bd6f9c5ef7be6f8bdef7bdad7bdef994a739d294a52d4
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p2 : BinarySearch.chk [] table3 0 13 3 0x8 0 = false := by decide +kernel
+theorem gradedBaseBudget3_eq : pL ((table3).map fun e => 16 + (13 - 3 - e.2)) = gradedBaseBudget3 := by rfl
+noncomputable def gradedBase3 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget3 fun B => st 0 fun p =>
+    anySub (pos 3) l v 0 (fun r => BinarySearch.startv l m g B 13 3 p H ph r))
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p3 : BinarySearch.chk [] table3 0 13 3 0x10 0 = false := by decide +kernel
+theorem gradedBase3_eq (H ph : ℕ) : BinarySearch.chk [] (table3) 0 13 3 H ph = gradedBase3 H ph := by
+  simp only [BinarySearch.chk, gradedBase3, gradedRootLive_eq, gradedRootMask_eq, gradedBase3Inputs, gradedBase3Flags, gradedBaseBudget3_eq, gradedEmptyExtras]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p4 : BinarySearch.chk [] table3 0 13 3 0x20 0 = false := by decide +kernel
+lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x2 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p5 : BinarySearch.chk [] table3 0 13 3 0x40 0 = false := by decide +kernel
+lemma gcheck3p1 : BinarySearch.chk [] table3 0 13 3 0x4 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p6 : BinarySearch.chk [] table3 0 13 3 0x400 0 = false := by decide +kernel
+lemma gcheck3p2 : BinarySearch.chk [] table3 0 13 3 0x8 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p7 : BinarySearch.chk [] table3 0 13 3 0x8000 0 = false := by decide +kernel
+lemma gcheck3p3 : BinarySearch.chk [] table3 0 13 3 0x10 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p8 : BinarySearch.chk [] table3 0 13 3 0x20000 0 = false := by decide +kernel
+lemma gcheck3p4 : BinarySearch.chk [] table3 0 13 3 0x20 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p9 : BinarySearch.chk [] table3 0 13 3 0x40000 0 = false := by decide +kernel
+lemma gcheck3p5 : BinarySearch.chk [] table3 0 13 3 0x40 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p10 : BinarySearch.chk [] table3 0 13 3 0x80000 0 = false := by decide +kernel
+lemma gcheck3p6 : BinarySearch.chk [] table3 0 13 3 0x400 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p11 : BinarySearch.chk [] table3 0 13 3 0x200000 0 = false := by decide +kernel
+lemma gcheck3p7 : BinarySearch.chk [] table3 0 13 3 0x8000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p12 : BinarySearch.chk [] table3 0 13 3 0x800000 0 = false := by decide +kernel
+lemma gcheck3p8 : BinarySearch.chk [] table3 0 13 3 0x20000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p13 : BinarySearch.chk [] table3 0 13 3 0x1000000 0 = false := by decide +kernel
+lemma gcheck3p9 : BinarySearch.chk [] table3 0 13 3 0x40000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p14 : BinarySearch.chk [] table3 0 13 3 0x2000000 0 = false := by decide +kernel
+lemma gcheck3p10 : BinarySearch.chk [] table3 0 13 3 0x80000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck3p15 : BinarySearch.chk [] table3 0 13 3 0x4517b81 1 = false := by decide +kernel
+lemma gcheck3p11 : BinarySearch.chk [] table3 0 13 3 0x200000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck3p12 : BinarySearch.chk [] table3 0 13 3 0x800000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck3p13 : BinarySearch.chk [] table3 0 13 3 0x1000000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck3p14 : BinarySearch.chk [] table3 0 13 3 0x2000000 0 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck3p15 : BinarySearch.chk [] table3 0 13 3 0x4517b81 1 = false := by
+  rw [gradedBase3_eq]
+  decide +kernel
 def gm3 : List (ℕ × ℕ) := [(0x2,0), (0x4,0), (0x8,0), (0x10,0), (0x20,0), (0x40,0), (0x400,0), (0x8000,0), (0x20000,0), (0x40000,0), (0x80000,0), (0x200000,0), (0x800000,0), (0x1000000,0), (0x2000000,0), (0x4517b81,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5643,10 +5815,31 @@ lemma invalid3 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact BinarySearch.rejectMinimum (Q := table3) (Z := 0) (L := 14) (by decide +kernel) (by decide) (by decide) theGrades3 sw hl iroot gm3 gm3covers checked3
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck4p0 : chk [] (pr cut3 0) 0 13 4 0x0 1 = false := by decide +kernel
+theorem gradedBase4Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck4p1 : chk [] (pr cut3 0) 0 13 4 0x7ffffff 0 = false := by decide +kernel
+theorem gradedBase4Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget4 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget4_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget4 := by rfl
+noncomputable def gradedBase4 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget4 fun B => st 0 fun p =>
+    anySub (pos 4) l v 0 (fun r => startv l m g B 13 4 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase4_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 4 H ph = gradedBase4 H ph := by
+  simp only [chk, gradedBase4, gradedRootLive_eq, gradedRootMask_eq, gradedBase4Inputs, gradedBase4Flags, gradedBaseBudget4_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck4p0 : chk [] (pr cut3 0) 0 13 4 0x0 1 = false := by
+  rw [gradedBase4_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck4p1 : chk [] (pr cut3 0) 0 13 4 0x7ffffff 0 = false := by
+  rw [gradedBase4_eq]
+  decide +kernel
 def gm4 : List (ℕ × ℕ) := [(0x0,1), (0x7ffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5661,10 +5854,31 @@ lemma invalid4 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm4, gm4covers, checked4⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck5p0 : chk [] (pr cut3 0) 0 13 5 0x0 1 = false := by decide +kernel
+theorem gradedBase5Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck5p1 : chk [] (pr cut3 0) 0 13 5 0x7ffffff 0 = false := by decide +kernel
+theorem gradedBase5Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget5 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget5_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget5 := by rfl
+noncomputable def gradedBase5 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget5 fun B => st 0 fun p =>
+    anySub (pos 5) l v 0 (fun r => startv l m g B 13 5 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase5_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 5 H ph = gradedBase5 H ph := by
+  simp only [chk, gradedBase5, gradedRootLive_eq, gradedRootMask_eq, gradedBase5Inputs, gradedBase5Flags, gradedBaseBudget5_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck5p0 : chk [] (pr cut3 0) 0 13 5 0x0 1 = false := by
+  rw [gradedBase5_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck5p1 : chk [] (pr cut3 0) 0 13 5 0x7ffffff 0 = false := by
+  rw [gradedBase5_eq]
+  decide +kernel
 def gm5 : List (ℕ × ℕ) := [(0x0,1), (0x7ffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5679,10 +5893,31 @@ lemma invalid5 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm5, gm5covers, checked5⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck6p0 : chk [] (pr cut3 0) 0 13 6 0x0 1 = false := by decide +kernel
+theorem gradedBase6Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck6p1 : chk [] (pr cut3 0) 0 13 6 0x7ffffff 0 = false := by decide +kernel
+theorem gradedBase6Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget6 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget6_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget6 := by rfl
+noncomputable def gradedBase6 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget6 fun B => st 0 fun p =>
+    anySub (pos 6) l v 0 (fun r => startv l m g B 13 6 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase6_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 6 H ph = gradedBase6 H ph := by
+  simp only [chk, gradedBase6, gradedRootLive_eq, gradedRootMask_eq, gradedBase6Inputs, gradedBase6Flags, gradedBaseBudget6_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck6p0 : chk [] (pr cut3 0) 0 13 6 0x0 1 = false := by
+  rw [gradedBase6_eq]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck6p1 : chk [] (pr cut3 0) 0 13 6 0x7ffffff 0 = false := by
+  rw [gradedBase6_eq]
+  decide +kernel
 def gm6 : List (ℕ × ℕ) := [(0x0,1), (0x7ffffff,0)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5697,7 +5932,26 @@ lemma invalid6 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm6, gm6covers, checked6⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck7p0 : chk [] (pr cut3 0) 0 13 7 0x7ffffff 1 = false := by decide +kernel
+theorem gradedBase7Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase7Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget7 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget7_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget7 := by rfl
+noncomputable def gradedBase7 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget7 fun B => st 0 fun p =>
+    anySub (pos 7) l v 0 (fun r => startv l m g B 13 7 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase7_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 7 H ph = gradedBase7 H ph := by
+  simp only [chk, gradedBase7, gradedRootLive_eq, gradedRootMask_eq, gradedBase7Inputs, gradedBase7Flags, gradedBaseBudget7_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck7p0 : chk [] (pr cut3 0) 0 13 7 0x7ffffff 1 = false := by
+  rw [gradedBase7_eq]
+  decide +kernel
 def gm7 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5710,7 +5964,26 @@ lemma invalid7 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm7, gm7covers, checked7⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck8p0 : chk [] (pr cut3 0) 0 13 8 0x7ffffff 1 = false := by decide +kernel
+theorem gradedBase8Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase8Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget8 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget8_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget8 := by rfl
+noncomputable def gradedBase8 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget8 fun B => st 0 fun p =>
+    anySub (pos 8) l v 0 (fun r => startv l m g B 13 8 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase8_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 8 H ph = gradedBase8 H ph := by
+  simp only [chk, gradedBase8, gradedRootLive_eq, gradedRootMask_eq, gradedBase8Inputs, gradedBase8Flags, gradedBaseBudget8_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck8p0 : chk [] (pr cut3 0) 0 13 8 0x7ffffff 1 = false := by
+  rw [gradedBase8_eq]
+  decide +kernel
 def gm8 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5723,7 +5996,26 @@ lemma invalid8 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm8, gm8covers, checked8⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck9p0 : chk [] (pr cut3 0) 0 13 9 0x7ffffff 1 = false := by decide +kernel
+theorem gradedBase9Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase9Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget9 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget9_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget9 := by rfl
+noncomputable def gradedBase9 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget9 fun B => st 0 fun p =>
+    anySub (pos 9) l v 0 (fun r => startv l m g B 13 9 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase9_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 9 H ph = gradedBase9 H ph := by
+  simp only [chk, gradedBase9, gradedRootLive_eq, gradedRootMask_eq, gradedBase9Inputs, gradedBase9Flags, gradedBaseBudget9_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck9p0 : chk [] (pr cut3 0) 0 13 9 0x7ffffff 1 = false := by
+  rw [gradedBase9_eq]
+  decide +kernel
 def gm9 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5736,7 +6028,26 @@ lemma invalid9 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm9, gm9covers, checked9⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck10p0 : chk [] (pr cut3 0) 0 13 10 0x7ffffff 1 = false := by decide +kernel
+theorem gradedBase10Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase10Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget10 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget10_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget10 := by rfl
+noncomputable def gradedBase10 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget10 fun B => st 0 fun p =>
+    anySub (pos 10) l v 0 (fun r => startv l m g B 13 10 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase10_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 10 H ph = gradedBase10 H ph := by
+  simp only [chk, gradedBase10, gradedRootLive_eq, gradedRootMask_eq, gradedBase10Inputs, gradedBase10Flags, gradedBaseBudget10_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck10p0 : chk [] (pr cut3 0) 0 13 10 0x7ffffff 1 = false := by
+  rw [gradedBase10_eq]
+  decide +kernel
 def gm10 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5749,7 +6060,26 @@ lemma invalid10 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm10, gm10covers, checked10⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck11p0 : chk [] (pr cut3 0) 0 13 11 0x7ffffff 1 = false := by decide +kernel
+theorem gradedBase11Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase11Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget11 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget11_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget11 := by rfl
+noncomputable def gradedBase11 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget11 fun B => st 0 fun p =>
+    anySub (pos 11) l v 0 (fun r => startv l m g B 13 11 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase11_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 11 H ph = gradedBase11 H ph := by
+  simp only [chk, gradedBase11, gradedRootLive_eq, gradedRootMask_eq, gradedBase11Inputs, gradedBase11Flags, gradedBaseBudget11_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck11p0 : chk [] (pr cut3 0) 0 13 11 0x7ffffff 1 = false := by
+  rw [gradedBase11_eq]
+  decide +kernel
 def gm11 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5762,7 +6092,26 @@ lemma invalid11 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm11, gm11covers, checked11⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck12p0 : chk [] (pr cut3 0) 0 13 12 0x7ffffff 1 = false := by decide +kernel
+theorem gradedBase12Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase12Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget12 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget12_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget12 := by rfl
+noncomputable def gradedBase12 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget12 fun B => st 0 fun p =>
+    anySub (pos 12) l v 0 (fun r => startv l m g B 13 12 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase12_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 12 H ph = gradedBase12 H ph := by
+  simp only [chk, gradedBase12, gradedRootLive_eq, gradedRootMask_eq, gradedBase12Inputs, gradedBase12Flags, gradedBaseBudget12_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck12p0 : chk [] (pr cut3 0) 0 13 12 0x7ffffff 1 = false := by
+  rw [gradedBase12_eq]
+  decide +kernel
 def gm12 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5775,7 +6124,26 @@ lemma invalid12 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 
   exact imp_of_live (Q := (pr cut3 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => bounds3 e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm12, gm12covers, checked12⟩)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma gcheck13p0 : chk [] (pr cut3 0) 0 13 13 0x7ffffff 1 = false := by decide +kernel
+theorem gradedBase13Inputs : avl (PZ (pr cut3 0)) gradedRootMask (rawL []) = gradedRootInputs := by rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase13Flags : pL ((pr cut3 0).map fun _ => 16) = gradedRootFlags := by rfl
+def gradedBaseBudget13 : ℕ := 0x6739ce739cef7bce77bdef39def79e6f7ce6f76b631ac6318b62d8d6318c5b1ace318c6b19c6318c5ef8c631a9ce94a56b5ad6f5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBaseBudget13_eq : pL ((pr cut3 0).map fun e => 16 + (13 - e.2)) = gradedBaseBudget13 := by rfl
+noncomputable def gradedBase13 (H ph : ℕ) : Bool :=
+  frc gradedRootInputs (fun v => st gradedRootLive fun l => st gradedRootMask fun m => st gradedRootFlags fun g => st gradedBaseBudget13 fun B => st 0 fun p =>
+    anySub (pos 13) l v 0 (fun r => startv l m g B 13 13 p H ph r))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem gradedBase13_eq (H ph : ℕ) : chk [] (pr cut3 0) 0 13 13 H ph = gradedBase13 H ph := by
+  simp only [chk, gradedBase13, gradedRootLive_eq, gradedRootMask_eq, gradedBase13Inputs, gradedBase13Flags, gradedBaseBudget13_eq, gradedEmptyExtras]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma gcheck13p0 : chk [] (pr cut3 0) 0 13 13 0x7ffffff 1 = false := by
+  rw [gradedBase13_eq]
+  decide +kernel
 def gm13 : List (ℕ × ℕ) := [(0x7ffffff,1)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

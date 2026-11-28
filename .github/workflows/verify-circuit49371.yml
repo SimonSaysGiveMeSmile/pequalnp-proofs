@@ -50,7 +50,7 @@ jobs:
 
       - name: Check the circuit comparison by inverter count
         env:
-          LEAN_NUM_THREADS: "1"
+          LEAN_NUM_THREADS: "2"
         working-directory: lean
         run: |
           set -o pipefail
