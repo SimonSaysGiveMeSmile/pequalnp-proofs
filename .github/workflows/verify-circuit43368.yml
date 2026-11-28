@@ -1,9 +1,9 @@
-name: Replay the ordered circuit certificates for 43368
+name: Verify the signed-circuit lower bound for 43368
 
 on:
   push:
     branches:
-      - ci/ordered-circuit-checks43368
+      - ci/signed-clashes43368
     paths: ['lean/PEqualNP/Outside/L_meta_43368.lean', '.github/workflows/verify-circuit43368.yml']
 
 concurrency:
@@ -48,13 +48,29 @@ jobs:
         working-directory: lean
         run: lake build checklemma PEqualNP.Defs
 
-      - name: Check the circuit comparison by inverter count
+      - name: Verify pairwise wire conflicts and restricted circuit bounds
         env:
           LEAN_NUM_THREADS: "1"
         working-directory: lean
         run: |
           set -o pipefail
-          if /usr/bin/time -v lake build PEqualNP.Outside.L_meta_43368 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+          (
+            start=$(date +%s)
+            while sleep 80; do
+              elapsed=$(( $(date +%s) - start ))
+              memory=$(awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo)
+              last=$(grep -Eo '(namespace (Shape[0-9]+(Images)?|Through[345]|Root)|theorem (roots|block[0-9]+|allNodes|covered|geometry|targets|lower|sound)|error: .{0,190})' "$RUNNER_TEMP/density.log" | tail -1 || true)
+              if [ -n "$last" ]; then
+                printf '::notice title=Most recent Lean search declaration::%s\n' "$last"
+              fi
+              peak=$(ps -eo rss= | awk '{if ($1>m)m=$1} END {print int(m/1024)}')
+              printf '::notice title=Lean compiler resources::Elapsed %ss. Host has %s MiB available. Largest process uses %s MiB.\n' "$elapsed" "$memory" "$peak"
+            done
+          ) &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+          mkdir -p .lake/build/lib/lean/PEqualNP/Outside
+          if /usr/bin/time -v lake env lean -j1 -Dtrace.Elab.command=true -o .lake/build/lib/lean/PEqualNP/Outside/L_meta_43368.olean PEqualNP/Outside/L_meta_43368.lean 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
           fi
           python3 - <<'PYERROR'
@@ -62,7 +78,7 @@ jobs:
           from pathlib import Path
 
           lines = (Path(os.environ['RUNNER_TEMP']) / 'density.log').read_text().splitlines()
-          errors = [i for i,line in enumerate(lines) if line.lstrip().startswith('error: PEqualNP/')]
+          errors = [i for i,line in enumerate(lines) if ('error:' in line[:160] or line.lstrip().startswith('error: PEqualNP/'))]
           pieces = []
           for index, start in enumerate(errors):
               end = min(start + 55, errors[index + 1] if index + 1 < len(errors) else len(lines))
