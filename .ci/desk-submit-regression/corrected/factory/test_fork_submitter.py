@@ -103,6 +103,20 @@ class Submissions(unittest.TestCase):
             self.assertEqual(racemon.renew_before_pr(LEASE) is None, allowed)
         self.assertEqual(web.call_args.args[0].get_method(), "POST")
 
+    def test_native_submit_sees_the_renewed_expiry(self):
+        folder = self.root / ".pnp"
+        folder.mkdir()
+        path = folder / (STEP + ".json")
+        expired = {"id": LEASE, "expires_at": "2000-01-01T00:00:00Z"}
+        path.write_text(json.dumps({"gap": {"id": STEP}, "lease": expired, "note": "preserve"}))
+        self.patch(racemon, "prs", return_value=[])
+        self.patch(racemon, "desk", return_value=("leased", None))
+        stamp = (datetime.now(timezone.utc) + timedelta(minutes=20)).isoformat()
+        body = json.dumps({"lease": {"id": LEASE, "expires_at": stamp}}).encode()
+        self.patch(racemon, "urlopen", return_value=io.BytesIO(body))
+        self.assertIsNone(racemon.before_worktree_pr(self.root, STEP))
+        self.assertEqual(json.loads(path.read_bytes()), {"gap": {"id": STEP}, "lease": dict(expired, expires_at=stamp), "note": "preserve"})
+
     def test_desk_pause_survives_other_workers_and_shorter_retries(self):
         body = io.BytesIO(b'{"retry_after_s":180,"error":"account paused"}')
         self.patch(racemon, "urlopen", side_effect=HTTPError("desk", 429, "throttled", {}, body))

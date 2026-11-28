@@ -13,6 +13,7 @@ Never touches a step for which WE already have a PR.  Stop: touch pipeline/RACEM
 import glob, json, os, re, subprocess, sys, time
 import fcntl
 import math
+import tempfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -134,7 +135,7 @@ def note_desk_pause(output):
         pause_until(datetime.fromisoformat(match[1].replace("Z", "+00:00")).timestamp())
 
 
-def renew_before_pr(lease):
+def renew_before_pr(lease, update=None):
     """Return a reason to stop unless the desk confirms this exact lease is live."""
     if not isinstance(lease, str) or not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", lease):
         return "missing or invalid lease"
@@ -146,6 +147,8 @@ def renew_before_pr(lease):
         expires = datetime.fromisoformat(renewed["expires_at"].replace("Z", "+00:00"))
         if renewed["id"] != lease or expires <= datetime.now(timezone.utc):
             return "desk did not renew this lease"
+        if update is not None:
+            update(renewed["expires_at"])
     except HTTPError as exc:
         if exc.code == 429:
             try:
@@ -161,7 +164,7 @@ def renew_before_pr(lease):
     return None
 
 
-def before_pr(step, lease):
+def before_pr(step, lease, update=None):
     """Check the public record and renew the assignment immediately before publication."""
     if pause_left():
         return "desk submissions paused"
@@ -175,18 +178,28 @@ def before_pr(step, lease):
     state, reason = desk(step)
     if state not in ("leased", "open") or reason == "resting_after_submit":
         return "desk status " + str(reason or state or "unavailable")
-    return renew_before_pr(lease)
+    return renew_before_pr(lease) if update is None else renew_before_pr(lease, update)
 
 
 def before_worktree_pr(wt, step):
+    path = Path(wt) / ".pnp" / (step + ".json")
     try:
-        assignment = json.loads((Path(wt) / ".pnp" / (step + ".json")).read_bytes())
+        assignment = json.loads(path.read_bytes())
         if assignment["gap"]["id"] != step:
             return "desk receipt names a different unit"
         lease = assignment["lease"]["id"]
     except (OSError, ValueError, KeyError, TypeError):
         return "desk receipt unavailable"
-    return before_pr(step, lease)
+    def sync_expiry(stamp):
+        current = json.loads(path.read_bytes())
+        if current["gap"]["id"] != step or current["lease"]["id"] != lease:
+            raise ValueError("the worktree now holds a different assignment")
+        current["lease"]["expires_at"] = stamp
+        with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False) as tmp:
+            json.dump(current, tmp)
+        os.replace(tmp.name, path)
+
+    return before_pr(step, lease, sync_expiry)
 
 
 @contextmanager
