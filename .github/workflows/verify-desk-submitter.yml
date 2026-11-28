@@ -1,0 +1,38 @@
+name: Desk submission regression
+on:
+  push:
+    branches: [ci/desk-submitter-recovery]
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Read the regression fixtures at the pushed commit
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin "${GITHUB_SHA}"
+          git checkout FETCH_HEAD -- .ci/desk-submit-regression/
+          mkdir -p "$RUNNER_TEMP/fixtures"
+          echo '# Production ledger is outside the mocked publication boundary.' > "$RUNNER_TEMP/fixtures/ledger.py"
+      - name: Reproduce the false no-PR result in the old submitter
+        working-directory: .ci/desk-submit-regression/before
+        run: |
+          cp ../corrected/factory/test_fork_submitter.py factory/
+          export PYTHONPATH="$PWD:$RUNNER_TEMP/fixtures"
+          set +e
+          python3 factory/test_fork_submitter.py LookupRegression.test_failed_search_is_unknown > "$RUNNER_TEMP/baseline.log" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/baseline.log"
+          test "$result" = 1
+          grep -F 'AssertionError: [] is not None' "$RUNNER_TEMP/baseline.log"
+      - name: Check the corrected relay and its native callers
+        working-directory: .ci/desk-submit-regression/corrected
+        run: |
+          export PYTHONPATH="$PWD:$RUNNER_TEMP/fixtures"
+          python3 -m compileall -q .
+          python3 factory/test_fork_submitter.py -v
