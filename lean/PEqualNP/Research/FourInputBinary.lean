@@ -64,7 +64,7 @@ lemma safeOne {m T : ℕ} {bad : ℕ → Bool} {S : List ℕ}
     unfold oneMore at h1
     obtain ⟨a,ha,inner⟩ := List.any_eq_true.1 h1
     obtain ⟨b,hb,hit⟩ := List.any_eq_true.1 inner
-    have xy := Bool.and_eq_true.1 (List.all_eq_true.1 (List.all_eq_true.1 h a ha) b hb)
+    have xy := Bool.and_eq_true_iff.mp (List.all_eq_true.1 (List.all_eq_true.1 h a ha) b hb)
     obtain ⟨an,ac⟩ := safeNe xy.1 ht
     obtain ⟨on0,oc⟩ := safeNe xy.2 ht
     simp [winPair,an,ac,on0,oc] at hit
@@ -73,13 +73,13 @@ lemma safeShort {m T : ℕ} {bad : ℕ → Bool} (ht : bad T = true) :
     ∀ (k : ℕ) (S : List ℕ), safeScan m bad k S = true → shortScan m T k S = false
   | 0, S, h => safeAbsent h ht
   | 1, S, h => by
-    obtain ⟨hw,hp⟩ := Bool.and_eq_true.1 h
+    obtain ⟨hw,hp⟩ := Bool.and_eq_true_iff.mp h
     simp only [shortScan, safeAbsent hw ht, safeOne hp ht, Bool.or_self]
   | k+2, S, h => by
-    obtain ⟨hw,hc⟩ := Bool.and_eq_true.1 h
+    obtain ⟨hw,hc⟩ := Bool.and_eq_true_iff.mp h
     simp only [shortScan, safeAbsent hw ht, Bool.false_or, List.any_eq_false]
     intro y hy
-    have hh := Bool.or_eq_true.1 (List.all_eq_true.1 hc y hy)
+    have hh := Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy)
     rcases hh with old | rest
     · simp [old]
     · simp [safeShort ht (k+1) _ rest]
@@ -89,10 +89,10 @@ lemma cutSafe {m k : ℕ} {bad : ℕ → Bool} {S cover : List ℕ}
     (hc : (cleanOptions m S).all (fun y => S.contains y || cover.contains y) = true)
     (child : ∀ y ∈ cover, safeScan m bad (k+1) (y :: (y ^^^ m) :: S) = true) :
     safeScan m bad (k+2) S = true := by
-  refine Bool.and_eq_true.2 ⟨hw,List.all_eq_true.2 (fun y hy => ?_)⟩
-  rcases Bool.or_eq_true.1 (List.all_eq_true.1 hc y hy) with old | new
-  · exact Bool.or_eq_true.2 (Or.inl old)
-  · exact Bool.or_eq_true.2 (Or.inr (child _ (List.contains_iff_mem.1 new)))
+  refine Bool.and_eq_true_iff.mpr ⟨hw,List.all_eq_true.2 (fun y hy => ?_)⟩
+  rcases Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy) with old | new
+  · exact Bool.or_eq_true_iff.mpr (Or.inl old)
+  · exact Bool.or_eq_true_iff.mpr (Or.inr (child _ (List.contains_iff_mem.1 new)))
 
 def fourBank : List ℕ := [0, 65535, 43690, 21845, 52428, 13107, 61680, 3855, 65280, 255]
 def forbiddenBlocks : Array ℕ := #[0x800000, 0x800000000000000080000000000000008000800088800000, 0x0, 0x80000000000000000000000000000000, 0x0, 0x0, 0x0, 0x800000000000000080000000000000000000000000000000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x8000000000000000800000000000000080000000000000000000000000000000]
