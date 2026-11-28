@@ -1,5 +1,8 @@
 import PEqualNP.Defs
 
+-- The three-input majority minor and its four-binary-gate lower bound follow TSGut, L-meta-45698 (#56494).
+-- We independently generate the input embeddings in this table.
+
 -- The graded finite search and its soundness proof adapt isavita’s L-meta-49117 (#56408).
 -- The upper bound uses a 14-gate adaptation of willakone’s L-meta-48298 (#53746). We recompute the masks and restriction prices for this table.
 -- Other checked sources for the numerical face bounds: 42054, 42174, 42438, 44386, 44506, 44508, 44540.
@@ -5221,6 +5224,304 @@ set_option maxHeartbeats 0 in
 lemma sg1face3part2Test : face3part2.all (gradeTest 1 cut2) = true := by decide +kernel
 lemma sg1face3part2 : ∀ e ∈ face3part2, HasGrade 1 (gradedRow 1 e) := addGrades face3part2Bound sg1cut2 sg1face3part2Test
 lemma sg1cut3 : ∀ e ∈ cut3, HasGrade 1 (gradedRow 1 e) := joinGrades (joinGrades sg1face3part0 (joinGrades sg1face3part1 sg1face3part2)) sg1cut2
+namespace InversionFree
+def bitsAt : List ℕ → ℕ → ℕ
+  | [], _ => 0
+  | i :: is, x => Nat.bit (x.testBit i) (bitsAt is x)
+
+lemma bitsAt_zero (is : List ℕ) : bitsAt is 0 = 0 := by
+  induction is with
+  | nil => simp [bitsAt,op]
+  | cons i is ih => simp [bitsAt, ih, Nat.bit]
+
+lemma bitsAt_xor (is : List ℕ) (a b : ℕ) : bitsAt is (a ^^^ b) = bitsAt is a ^^^ bitsAt is b := by
+  induction is with
+  | nil => simp [bitsAt,op]
+  | cons i is ih => simp only [bitsAt, Nat.testBit_xor, Nat.xor_bit, ih]
+
+lemma bitsAt_op (is : List ℕ) (d : Bool) (a b : ℕ) : bitsAt is (op d a b) = op d (bitsAt is a) (bitsAt is b) := by
+  cases d <;> induction is with
+  | nil => simp [bitsAt,op]
+  | cons i is ih =>
+      simp only [op, Bool.cond_false, Bool.cond_true, bitsAt, Nat.land_bit, Nat.lor_bit,
+        Nat.testBit_and, Nat.testBit_or] at ih ⊢
+      rw [ih]
+
+def wireOptions (ws : List ℕ) : List ℕ :=
+  ws.flatMap (fun a => ws.flatMap (fun b => [a &&& b, a ||| b]))
+
+lemma mem_wireOptions {ws : List ℕ} {a b : ℕ} (ha : a ∈ ws) (hb : b ∈ ws) (d : Bool) :
+    op d a b ∈ wireOptions ws := by
+  rw [wireOptions, List.mem_flatMap]
+  refine ⟨a,ha, List.mem_flatMap.2 ⟨b,hb,?_⟩⟩
+  cases d <;> simp [op]
+
+def InvClosed (m : ℕ) (S : List ℕ) : Prop := ∀ x ∈ S, x ^^^ m ∈ S
+
+lemma closed_extend {m : ℕ} {S : List ℕ} (cl : InvClosed m S) (y : ℕ) :
+    InvClosed m (y :: (y ^^^ m) :: S) := by
+  intro x hx
+  rcases List.mem_cons.1 hx with rfl | hx
+  · simp
+  rcases List.mem_cons.1 hx with rfl | hx
+  · simp [Nat.xor_assoc]
+  exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (cl x hx))
+
+def winPair (m T a b : ℕ) : Bool :=
+  (a &&& b == T) || (a ||| b == T) || (a &&& b == T ^^^ m) || (a ||| b == T ^^^ m)
+
+def oneMore (m T : ℕ) (S : List ℕ) : Bool :=
+  S.any fun a => S.any fun b => winPair m T a b
+
+lemma oneMore_hit {m T a b : ℕ} {S : List ℕ} (ha : a ∈ S) (hb : b ∈ S) (d : Bool)
+    (hit : op d a b = T ∨ op d a b ^^^ m = T) : oneMore m T S = true := by
+  have eq : op d a b = T ∨ op d a b = T ^^^ m := hit.imp_right fun h => by simp [← h]
+  unfold oneMore
+  refine List.any_eq_true.2 ⟨a,ha,List.any_eq_true.2 ⟨b,hb,?_⟩⟩
+  rcases eq with eq | eq <;> cases d <;> simp_all [op,winPair]
+
+def cleanWire (m y : ℕ) : ℕ := min y (y ^^^ m)
+lemma cleanWire_cases (m y : ℕ) : cleanWire m y = y ∨ cleanWire m y = y ^^^ m := by
+  unfold cleanWire
+  rw [Nat.min_def]
+  split <;> simp
+
+def cleanOptions (m : ℕ) (S : List ℕ) :=
+  ((wireOptions S).map (cleanWire m)).eraseDups
+
+lemma cleanInOptions {m a b : ℕ} {S : List ℕ} (ha : a ∈ S) (hb : b ∈ S) (d : Bool) :
+  cleanWire m (op d a b) ∈ cleanOptions m S := by
+  simp only [cleanOptions,List.mem_eraseDups,List.mem_map]
+  exact ⟨_,mem_wireOptions ha hb d,rfl⟩
+
+def shortScan (m T : ℕ) : ℕ → List ℕ → Bool
+  | 0, S => S.contains T
+  | 1, S => S.contains T || oneMore m T S
+  | k+2, S => S.contains T || (cleanOptions m S).any (fun y =>
+      !S.contains y && shortScan m T (k+1) (y :: (y ^^^ m) :: S))
+
+lemma shortScan_mem {m T : ℕ} {S : List ℕ} (h : T ∈ S) (k : ℕ) : shortScan m T k S = true := by
+  cases k with
+  | zero => simp [shortScan,h]
+  | succ k => cases k <;> simp [shortScan,h]
+
+lemma clean_covered {m y : ℕ} {S : List ℕ} (cl : InvClosed m S)
+    (h : cleanWire m y ∈ S) : y ∈ S := by
+  rcases cleanWire_cases m y with e | e <;> rw [e] at h
+  · exact h
+  · simpa using cl _ h
+
+lemma clean_ext_mem (m y : ℕ) (S : List ℕ) :
+    y ∈ cleanWire m y :: (cleanWire m y ^^^ m) :: S := by
+  rcases cleanWire_cases m y with h | h <;> simp [h]
+
+lemma Steps.projectShort {m T q u A} (st : Steps m T q u A) (rows : List ℕ) :
+    ∀ (S : List ℕ) (k : ℕ), InvClosed (bitsAt rows m) S →
+      (∀ x ∈ A, bitsAt rows x ∈ S) → q ≤ k + u → shortScan (bitsAt rows m) (bitsAt rows T) k S = true := by
+  induction st with
+  | done h => intro S k _ cover _; exact shortScan_mem (cover _ h) k
+  | @un q u A a ha h ih =>
+    intro S k cl cover cap
+    apply ih S k cl _ (by omega)
+    intro x hx
+    rcases hx with rfl | hx
+    · rw [bitsAt_xor]; exact cl _ (cover a ha)
+    · exact cover _ hx
+  | @bi q u A d a b ha hb h ih =>
+    intro S k cl cover cap
+    let mask := bitsAt rows m
+    let v := op d (bitsAt rows a) (bitsAt rows b)
+    let y := cleanWire mask v
+    have ev : bitsAt rows (op d a b) = v := bitsAt_op _ _ _ _
+    by_cases used : y ∈ S
+    · apply ih S k cl _ (by omega)
+      intro x hx
+      rcases hx with rfl | hx
+      · rw [ev]; exact clean_covered cl used
+      · exact cover _ hx
+    · have sign := h.signCount
+      have cov : ∀ x ∈ insert (op d a b) A, bitsAt rows x ∈ y :: (y ^^^ mask) :: S := by
+        intro x hx
+        rcases hx with rfl | hx
+        · rw [ev]; exact clean_ext_mem _ _ _
+        · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (cover x hx))
+      cases k with
+      | zero => omega
+      | succ k =>
+        have child := ih _ k (closed_extend cl y) cov (by omega)
+        cases k with
+        | zero =>
+          simp only [shortScan,List.contains_iff_mem,List.mem_cons] at child
+          simp only [shortScan,Bool.or_eq_true,List.contains_iff_mem]
+          rcases child with e | e | e
+          · right; apply oneMore_hit (cover _ ha) (cover _ hb) d
+            rcases cleanWire_cases mask v with ee | ee <;> dsimp [y] at e <;> rw [ee] at e
+            · exact Or.inl e.symm
+            · exact Or.inr e.symm
+          · right; apply oneMore_hit (cover _ ha) (cover _ hb) d
+            rcases cleanWire_cases mask v with ee | ee <;> dsimp [y] at e <;> rw [ee] at e
+            · exact Or.inr e.symm
+            · exact Or.inl (by simpa [v,mask] using e.symm)
+          · exact Or.inl e
+        | succ k =>
+          simp only [shortScan,Bool.or_eq_true,List.any_eq_true,Bool.and_eq_true]
+          exact Or.inr ⟨y,cleanInOptions (cover _ ha) (cover _ hb) d, by simpa using used,child⟩
+
+lemma shortScan_split {m T k : ℕ} {S cover : List ℕ} (hT : T ∉ S)
+    (hc : (cleanOptions m S).all (fun y => S.contains y || cover.contains y) = true)
+    (reject : ∀ y ∈ cover, shortScan m T (k+1) (y :: (y ^^^ m) :: S) = false) :
+    shortScan m T (k+2) S = false := by
+  simp only [shortScan, Bool.or_eq_false_iff, List.any_eq_false]
+  constructor
+  · simpa using hT
+  · intro y hy hnew
+    have cases := List.all_eq_true.1 hc y hy
+    simp only [Bool.or_eq_true, List.contains_iff_mem] at cases
+    rcases cases with old | h
+    · simp [old] at hnew
+    · simp [reject y h] at hnew
+
+def smallBank : List Nat := [0, 255, 170, 85, 204, 51, 240, 15]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first0 : shortScan 255 23 2 (3 :: (3 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first1 : shortScan 255 23 2 (5 :: (5 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first2 : shortScan 255 23 2 (10 :: (10 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first3 : shortScan 255 23 2 (12 :: (12 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first4 : shortScan 255 23 2 (17 :: (17 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first5 : shortScan 255 23 2 (34 :: (34 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first6 : shortScan 255 23 2 (48 :: (48 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first7 : shortScan 255 23 2 (63 :: (63 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first8 : shortScan 255 23 2 (68 :: (68 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first9 : shortScan 255 23 2 (80 :: (80 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first10 : shortScan 255 23 2 (95 :: (95 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first11 : shortScan 255 23 2 (119 :: (119 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem forbidsMajority : shortScan 255 23 3 smallBank = false := by
+  apply shortScan_split (cover := [3, 5, 10, 12, 17, 34, 48, 63, 68, 80, 95, 119]) (by decide +kernel) (by decide +kernel)
+  intro y hy
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hy
+  rcases hy with h | h | h | h | h | h | h | h | h | h | h | h
+  · subst y; exact first0
+  · subst y; exact first1
+  · subst y; exact first2
+  · subst y; exact first3
+  · subst y; exact first4
+  · subst y; exact first5
+  · subst y; exact first6
+  · subst y; exact first7
+  · subst y; exact first8
+  · subst y; exact first9
+  · subst y; exact first10
+  · subst y; exact first11
+def sampleOK (z : ℕ) (rows : List ℕ) : Bool :=
+  (bitsAt rows (mz z) == 255) && (bitsAt rows (tz z) == 23) &&
+  (rawL []).all (fun w => smallBank.contains (bitsAt rows (w &&& mz z)))
+
+lemma majoritySampleGrade {z : ℕ} {rows : List ℕ} (check : sampleOK z rows = true) (t : ℕ) :
+    HasGrade t (z,4) := by
+  simp only [sampleOK,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.contains_iff_mem] at check
+  obtain ⟨⟨hm,ht⟩,hw⟩ := check
+  have fixed : smallBank.all (fun w => smallBank.contains (w ^^^ 255)) = true := by decide +kernel
+  have cl : InvClosed (bitsAt rows (mz z)) smallBank := by
+    rw [hm]
+    intro x hx
+    exact List.contains_iff_mem.1 (List.all_eq_true.1 fixed x hx)
+  intro q u _ hq st
+  change q < 4+u at hq
+  change Steps (mz z) (tz z) q u (C (mz z) (WZ [] z)) at st
+  have cover : ∀ x ∈ C (mz z) (WZ [] z), bitsAt rows x ∈ smallBank := by
+    intro x hx
+    rcases hx with ⟨w,hw0,rfl⟩ | h
+    · exact hw w hw0
+    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h
+      rcases h with rfl | rfl
+      · rw [bitsAt_zero]; decide
+      · rw [hm]; decide
+  have done := Steps.projectShort st rows smallBank 3 cl cover (by omega)
+  rw [hm,ht,forbidsMajority] at done
+  contradiction
+
+def minorPart0 : List (ℕ × List ℕ) := [(1, [62, 58, 54, 50, 30, 26, 22, 18]), (2, [61, 60, 45, 44, 29, 28, 13, 12]), (4, [27, 25, 19, 17, 11, 9, 3, 1]), (8, [39, 37, 35, 33, 7, 5, 3, 1]), (16, [39, 37, 35, 33, 7, 5, 3, 1]), (32, [27, 25, 19, 17, 11, 9, 3, 1]), (64, [27, 25, 19, 17, 11, 9, 3, 1]), (68, [27, 25, 19, 17, 11, 9, 3, 1])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart0Ok : minorPart0.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart1 : List (ℕ × List ℕ) := [(80, [39, 37, 35, 33, 7, 5, 3, 1]), (96, [27, 25, 19, 17, 11, 9, 3, 1]), (128, [62, 58, 54, 50, 30, 26, 22, 18]), (129, [62, 58, 54, 50, 30, 26, 22, 18]), (132, [51, 58, 35, 42, 19, 26, 3, 10]), (136, [51, 54, 35, 38, 19, 22, 3, 6]), (144, [15, 14, 11, 10, 7, 6, 3, 2]), (160, [15, 14, 11, 10, 7, 6, 3, 2])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart1Ok : minorPart1.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart2 : List (ℕ × List ℕ) := [(256, [62, 60, 54, 52, 30, 28, 22, 20]), (257, [62, 60, 54, 52, 30, 28, 22, 20]), (258, [61, 60, 45, 44, 29, 28, 13, 12]), (264, [55, 54, 53, 52, 23, 22, 21, 20]), (272, [47, 46, 45, 44, 7, 6, 5, 4]), (288, [31, 30, 29, 28, 23, 22, 21, 20]), (512, [62, 60, 58, 56, 30, 28, 26, 24]), (513, [62, 60, 58, 56, 30, 28, 26, 24])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart2Ok : minorPart2.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart3 : List (ℕ × List ℕ) := [(514, [61, 60, 45, 44, 29, 28, 13, 12]), (516, [59, 58, 57, 56, 43, 42, 41, 40]), (528, [47, 46, 45, 44, 43, 42, 41, 40]), (544, [31, 30, 29, 28, 11, 10, 9, 8]), (768, [61, 60, 45, 44, 29, 28, 13, 12]), (1024, [62, 58, 54, 50, 30, 26, 22, 18]), (1025, [62, 58, 54, 50, 30, 26, 22, 18]), (1026, [61, 60, 53, 52, 29, 28, 21, 20])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart3Ok : minorPart3.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart4 : List (ℕ × List ℕ) := [(1028, [59, 58, 57, 56, 51, 50, 49, 48]), (1032, [55, 54, 53, 52, 23, 22, 21, 20]), (1056, [31, 30, 29, 28, 23, 22, 21, 20]), (1152, [62, 58, 54, 50, 30, 26, 22, 18]), (1153, [62, 58, 54, 50, 30, 26, 22, 18]), (1280, [62, 60, 54, 52, 30, 28, 22, 20]), (1281, [62, 60, 54, 52, 30, 28, 22, 20]), (1536, [62, 60, 58, 56, 30, 28, 26, 24])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart4Ok : minorPart4.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart5 : List (ℕ × List ℕ) := [(1537, [62, 60, 58, 56, 30, 28, 26, 24]), (2048, [62, 58, 54, 50, 46, 42, 38, 34]), (2049, [62, 58, 54, 50, 46, 42, 38, 34]), (2050, [61, 60, 57, 56, 45, 44, 41, 40]), (2052, [59, 58, 57, 56, 43, 42, 41, 40]), (2056, [55, 54, 53, 52, 51, 50, 49, 48]), (2064, [47, 46, 45, 44, 43, 42, 41, 40]), (2176, [62, 58, 54, 50, 46, 42, 38, 34])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart5Ok : minorPart5.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart6 : List (ℕ × List ℕ) := [(2177, [62, 58, 54, 50, 46, 42, 38, 34]), (2304, [62, 60, 54, 52, 46, 44, 38, 36]), (2305, [62, 60, 54, 52, 46, 44, 38, 36]), (2560, [62, 60, 58, 56, 46, 44, 42, 40]), (2561, [62, 60, 58, 56, 46, 44, 42, 40]), (2562, [61, 60, 57, 56, 45, 44, 41, 40]), (2564, [59, 58, 57, 56, 43, 42, 41, 40]), (2576, [47, 46, 45, 44, 43, 42, 41, 40])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart6Ok : minorPart6.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart7 : List (ℕ × List ℕ) := [(3072, [62, 60, 58, 56, 54, 52, 50, 48]), (3073, [62, 60, 58, 56, 54, 52, 50, 48]), (3074, [61, 60, 57, 56, 53, 52, 49, 48]), (3076, [59, 58, 57, 56, 51, 50, 49, 48]), (3080, [55, 54, 53, 52, 51, 50, 49, 48])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart7Ok : minorPart7.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorRows := minorPart0 ++ minorPart1 ++ minorPart2 ++ minorPart3 ++ minorPart4 ++ minorPart5 ++ minorPart6 ++ minorPart7
+lemma minorRowsOk : minorRows.all (fun p => sampleOK p.1 p.2) = true := by
+  simp only [minorRows,List.all_append,minorPart0Ok, minorPart1Ok, minorPart2Ok, minorPart3Ok, minorPart4Ok, minorPart5Ok, minorPart6Ok, minorPart7Ok, Bool.and_self]
+def hasMinor (z : ℕ) : Bool := minorRows.any (fun p => p.1 == z)
+lemma minorGrade {z : ℕ} (h : hasMinor z = true) (t : ℕ) : HasGrade t (z,4) := by
+  obtain ⟨⟨f,rows⟩,hf,eq⟩ := List.any_eq_true.1 h
+  have fe : f = z := beq_iff_eq.1 eq
+  subst f
+  exact majoritySampleGrade (List.all_eq_true.1 minorRowsOk _ hf) t
+
+def strengthened (t : ℕ) (e : ℕ × ℕ) : ℕ × ℕ :=
+  (e.1, if hasMinor e.1 then max 4 (e.2+1-t) else e.2+1-t)
+
+lemma strengthenGrade {t : ℕ} {e : ℕ × ℕ} (base : HasGrade t (gradedRow t e)) :
+    HasGrade t (strengthened t e) := by
+  rcases e with ⟨z,h⟩
+  cases choice : hasMinor z with
+  | false => simpa [strengthened,gradedRow,choice] using base
+  | true =>
+    by_cases low : h+1-t ≤ 4
+    · simpa [strengthened,choice,max_eq_left low] using minorGrade choice t
+    · simpa [strengthened,gradedRow,choice,max_eq_right (by omega : 4 ≤ h+1-t)] using base
+
+end InversionFree
+
 def table1 := pr (cut3.map (gradedRow 1)) 0
 lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
   intro e he
@@ -5392,11 +5693,11 @@ set_option maxHeartbeats 0 in
 lemma sg2face3part2Test : face3part2.all (gradeTest 2 cut2) = true := by decide +kernel
 lemma sg2face3part2 : ∀ e ∈ face3part2, HasGrade 2 (gradedRow 2 e) := addGrades face3part2Bound sg2cut2 sg2face3part2Test
 lemma sg2cut3 : ∀ e ∈ cut3, HasGrade 2 (gradedRow 2 e) := joinGrades (joinGrades sg2face3part0 (joinGrades sg2face3part1 sg2face3part2)) sg2cut2
-def table2 := pr (cut3.map (gradedRow 2)) 0
+def table2 := pr (cut3.map (InversionFree.strengthened 2)) 0
 lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
   intro e he
   obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact sg2cut3 v hv
+  exact InversionFree.strengthenGrade (sg2cut3 v hv)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x2 0 = false := by decide +kernel
@@ -5563,11 +5864,11 @@ set_option maxHeartbeats 0 in
 lemma sg3face3part2Test : face3part2.all (gradeTest 3 cut2) = true := by decide +kernel
 lemma sg3face3part2 : ∀ e ∈ face3part2, HasGrade 3 (gradedRow 3 e) := addGrades face3part2Bound sg3cut2 sg3face3part2Test
 lemma sg3cut3 : ∀ e ∈ cut3, HasGrade 3 (gradedRow 3 e) := joinGrades (joinGrades sg3face3part0 (joinGrades sg3face3part1 sg3face3part2)) sg3cut2
-def table3 := pr (cut3.map (gradedRow 3)) 0
+def table3 := pr (cut3.map (InversionFree.strengthened 3)) 0
 lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
   intro e he
   obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact sg3cut3 v hv
+  exact InversionFree.strengthenGrade (sg3cut3 v hv)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x2 0 = false := by decide +kernel
