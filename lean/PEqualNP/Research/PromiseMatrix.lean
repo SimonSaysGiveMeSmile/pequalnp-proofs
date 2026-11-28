@@ -5036,17 +5036,17 @@ theorem allMemos : ∀ fuel ≤ 5, treeBlock 0 (kwTableSize (noMemo fuel)) (kwCh
 
 theorem matrixLower : MonoLower 16777215 baseWords 4095 6 := by
   apply lowerKW (stock := stock) (maps := maps) (levels := levels) (memo := noMemo) (hints := hints) (budget := 5) (by simp [maps]) _ _ _ _ _ rootsDone allLayers allMemos
-  · simp only [stock, List.mem_cons, List.not_mem_nil, or_false]
+  · simp only [stock, List.mem_cons, List.not_mem_nil, or_false, Masked, properWord]
     intro w h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-  · simp only [baseWords, List.mem_cons, List.not_mem_nil, or_false]
+  · simp only [baseWords, List.mem_cons, List.not_mem_nil, or_false, Masked, properWord]
     intro w h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
   · decide +kernel
-  · simp only [stock, List.mem_cons, List.not_mem_nil, or_false]
+  · simp only [stock, List.mem_cons, List.not_mem_nil, or_false, Masked, properWord]
     intro w h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-  · simp only [baseWords, List.mem_cons, List.not_mem_nil, or_false]
+  · simp only [baseWords, List.mem_cons, List.not_mem_nil, or_false, Masked, properWord]
     intro w h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
 
