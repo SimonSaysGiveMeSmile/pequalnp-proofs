@@ -1,0 +1,26 @@
+name: Search shorter monotone circuits on the minimal true and maximal false inputs
+on:
+  push:
+    branches: [ci/table-40235-live]
+    paths: ['.github/workflows/table-two-search.yml', 'methods/monotone-six/**']
+permissions:
+  contents: read
+jobs:
+  synthesize:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        gates: [9, 10]
+    steps:
+      - name: Fetch the search program
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD -- methods/monotone-six
+      - name: Find a circuit
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y minisat
+          python3 methods/monotone-six/synthesize.py ${{ matrix.gates }} 18368752325201807496
