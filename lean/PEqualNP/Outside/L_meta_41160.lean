@@ -2710,4 +2710,4 @@ end PEqualNP.Outside.L_meta_41160
 
 open PEqualNP.Outside.L_meta_41160 in
 theorem PEqualNP.Outside.L_meta_41160 : ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276808936 * 2 ^ 32 + 4271950976) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276808936 * 2 ^ 32 + 4271950976) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0) := by
-  exact solve (lower_weaken fullBound (by decide))
+  exact solve (PEqualNP.Outside.L_meta_41160.Model.lower_weaken fullBound (by decide))
