@@ -1,9 +1,9 @@
-name: Check the signed symmetries of four-input circuits
+name: Check deletion of an essential input gate
 
 on:
   push:
     branches:
-      - ci/four-input-signed-symmetry
+      - ci/essential-input-deletion
     paths: ['lean/PEqualNP/Research/FourInputBinary.lean', '.github/workflows/verify-four-input-binary.yml']
 
 permissions:
@@ -35,18 +35,12 @@ jobs:
         working-directory: lean
         run: lake exe cache get
 
-      - name: Check the projection search and all first-gate cases
+      - name: Check deletion of an essential input gate and the eleven applications
         working-directory: lean
         run: |
           set -o pipefail
           lake build PEqualNP.Defs
-          python3 - <<'SOUND'
-          import os
-          from pathlib import Path
-          text=Path('PEqualNP/Research/FourInputBinary.lean').read_text().split('-- Evaluate the remaining two gate choices',1)[0]
-          (Path(os.environ['RUNNER_TEMP'])/'FourInputSoundness.lean').write_text(text+'\nend FourInputs\nend InversionFree\nend PEqualNP.Research.FourInputBinary\n')
-          SOUND
-          if ! { lake env lean -j1 "$RUNNER_TEMP/FourInputSoundness.lean" && lake env lean -j1 --profile -Dprofiler.threshold=1000 PEqualNP/Research/FourInputBinary.lean; } 2>&1 | tee "$RUNNER_TEMP/four-input.log"; then
+          if ! lake env lean -j1 PEqualNP/Research/FourInputBinary.lean 2>&1 | tee "$RUNNER_TEMP/four-input.log"; then
             python3 - <<'PYERROR'
           import os
           from pathlib import Path
