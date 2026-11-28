@@ -1,9 +1,11 @@
 import Mathlib
 import PEqualNP.Defs
 
--- A 54-line Res(2) refutation of the pigeonhole principle for four pigeons and three holes.
+-- A 53-line Res(2) refutation of the pigeonhole principle for four pigeons and three holes.
 -- The checker and its soundness proof are adapted from willakone, L-pcx-199 (PR #14621).
--- The search started from Bastian Milan’s L-pcx-191 (PR #14605) and combined alternate deductions.
+-- Divide the pigeons into two pairs. For each hole, both pigeons of at least
+-- one pair avoid it. Each pair can avoid at most one of the three holes.
+-- Cutting on these two-literal conjunctions yields the empty line.
 
 namespace PEqualNP.Research.PHP43Res2_aux
 
@@ -79,60 +81,59 @@ theorem axPHP_sound (m n : ℕ) : ∀ C, axPHP m n C = true → C ∈ PHP m n :=
   · exact Or.inr ⟨i, i', j, hne, hC⟩
 
 def cert : List (KLine (Fin 4 × Fin 3) × KStep (Fin 4 × Fin 3)) := [
-  (∅, .cut 4 0 {((0, 0), false)}),
-  ({{((0, 0), true)}}, .cut 1 0 {((0, 2), false)}),
-  ({{((0, 0), true)}, {((0, 2), true)}}, .cut 1 32 {((0, 1), false)}),
-  ({{((0, 2), false)}}, .cut 20 2 {((1, 2), false), ((2, 2), false)}),
-  ({{((0, 1), false)}}, .cut 43 4 {((3, 1), false)}),
-  ({{((0, 0), false)}}, .cut 21 1 {((2, 0), false), ((3, 0), false)}),
-  ({{((0, 2), false)}, {((1, 2), true)}, {((2, 2), true)}}, .cut 38 1 {((3, 2), false)}),
-  ({{((0, 0), false)}, {((2, 0), true)}, {((3, 0), true)}}, .cut 45 2 {((1, 0), false)}),
-  ({{((1, 2), true)}, {((2, 2), true)}, {((3, 2), true)}}, .cut 11 3 {((2, 1), false)}),
-  ({{((0, 1), false)}, {((3, 1), true)}}, .cut 39 1 {((2, 1), false)}),
-  ({{((1, 0), true)}, {((2, 0), true)}, {((3, 0), true)}}, .cut 7 2 {((2, 1), false)}),
-  ({{((0, 1), false)}, {((2, 1), true)}, {((3, 1), true)}}, .cut 38 2 {((1, 1), false)}),
-  ({{((1, 2), true)}, {((2, 1), true)}, {((2, 2), true)}, {((3, 2), true)}}, .cut 2 20 {((2, 0), false)}),
-  ({{((1, 0), true)}, {((2, 0), true)}, {((2, 1), true)}, {((3, 0), true)}}, .cut 3 5 {((1, 2), false), ((3, 2), false)}),
-  ({{((1, 1), true)}, {((2, 1), true)}, {((3, 1), true)}}, .cut 8 1 {((2, 0), false)}),
-  ({{((1, 2), true)}, {((2, 0), false)}, {((3, 2), true)}}, .cut 10 3 {((1, 0), false), ((3, 0), false)}),
-  ({{((1, 1), true)}, {((2, 0), true)}, {((2, 1), true)}, {((3, 1), true)}}, .cut 0 11 {((1, 2), false), ((3, 2), false)}),
-  ({{((2, 0), true)}, {((2, 1), true)}, {((1, 2), false), ((3, 2), false)}}, .cut 3 15 {((2, 2), false)}),
-  ({{((1, 0), true)}, {((2, 1), false)}, {((3, 0), true)}}, .cut 3 10 {((1, 1), false), ((3, 1), false)}),
-  ({{((1, 0), true)}, {((1, 2), true)}, {((3, 0), true)}, {((3, 2), true)}}, .cut 14 5 {((1, 1), true)}),
-  ({{((1, 2), true)}, {((2, 1), false)}, {((3, 2), true)}}, .cut 1 7 {((1, 1), false), ((3, 1), false)}),
-  ({{((2, 2), false)}, {((1, 2), false), ((3, 2), false)}}, .ai 18 14 {((1, 2), false)} {((3, 2), false)}),
-  ({{((2, 1), false)}, {((1, 1), false), ((3, 1), false)}}, .ai 19 14 {((1, 1), false)} {((3, 1), false)}),
-  ({{((1, 1), true)}, {((2, 0), false)}, {((3, 1), true)}}, .cut 2 5 {((1, 0), false), ((3, 0), false)}),
-  ({{((0, 2), false)}, {((1, 2), false), ((2, 2), false)}}, .ai 22 21 {((1, 2), false)} {((2, 2), false)}),
-  ({{((1, 1), false)}, {((3, 0), true)}, {((3, 2), true)}}, .cut 15 6 {((3, 1), false)}),
-  ({{((2, 0), false)}, {((1, 0), false), ((3, 0), false)}}, .ai 17 11 {((1, 0), false)} {((3, 0), false)}),
-  ({{((0, 0), false)}, {((2, 0), false), ((3, 0), false)}}, .ai 24 23 {((2, 0), false)} {((3, 0), false)}),
-  ({{((1, 1), true)}, {((1, 2), true)}, {((3, 1), true)}, {((3, 2), true)}}, .cut 2 5 {((1, 0), false)}),
-  ({{((1, 0), true)}, {((1, 1), true)}, {((3, 0), true)}, {((3, 1), true)}}, .cut 4 0 {((1, 2), true)}),
-  ({{((1, 2), false)}, {((3, 0), true)}, {((3, 1), true)}}, .cut 8 1 {((3, 2), false)}),
-  ({{((1, 0), false)}, {((3, 1), true)}, {((3, 2), true)}}, .cut 11 0 {((3, 0), false)}),
-  ({{((3, 0), true)}, {((3, 1), true)}, {((3, 2), true)}}, .ax {((3, 0), true), ((3, 1), true), ((3, 2), true)}),
-  ({{((2, 0), true)}, {((2, 1), true)}, {((2, 2), true)}}, .ax {((2, 0), true), ((2, 1), true), ((2, 2), true)}),
-  ({{((1, 0), true)}, {((1, 1), true)}, {((1, 2), true)}}, .ax {((1, 0), true), ((1, 1), true), ((1, 2), true)}),
-  ({{((0, 0), true)}, {((0, 1), true)}, {((0, 2), true)}}, .ax {((0, 0), true), ((0, 1), true), ((0, 2), true)}),
+  (∅, .cut 13 0 {((2, 0), false), ((3, 0), false)}),
+  ({{((2, 0), true)}, {((3, 0), true)}}, .cut 8 0 {((0, 2), false), ((1, 2), false)}),
+  ({{((0, 2), true)}, {((1, 2), true)}, {((2, 0), true)}, {((3, 0), true)}}, .cut 3 0 {((0, 1), false), ((1, 1), false)}),
+  ({{((0, 1), true)}, {((0, 2), true)}, {((1, 1), true)}, {((1, 2), true)}}, .cut 34 0 {((1, 0), true)}),
+  ({{((0, 1), true)}, {((0, 2), true)}, {((1, 0), false)}}, .cut 32 0 {((0, 0), true)}),
+  ({{((0, 0), false)}, {((1, 0), false)}}, .ax {((0, 0), false), ((1, 0), false)}),
+  ({{((0, 1), false), ((1, 1), false)}, {((2, 0), true)}, {((3, 0), true)}}, .cut 19 0 {((2, 1), false), ((3, 1), false)}),
+  ({{((2, 0), true)}, {((2, 1), true)}, {((3, 0), true)}, {((3, 1), true)}}, .cut 13 0 {((3, 2), true)}),
+  ({{((2, 0), true)}, {((2, 1), true)}, {((3, 2), false)}}, .cut 11 0 {((2, 2), true)}),
   ({{((2, 2), false)}, {((3, 2), false)}}, .ax {((2, 2), false), ((3, 2), false)}),
+  ({{((0, 2), false), ((1, 2), false)}, {((2, 0), true)}, {((3, 0), true)}}, .cut 28 0 {((2, 2), false), ((3, 2), false)}),
+  ({{((2, 0), true)}, {((2, 2), true)}, {((3, 0), true)}, {((3, 2), true)}}, .cut 9 0 {((3, 1), true)}),
+  ({{((2, 0), true)}, {((2, 2), true)}, {((3, 1), false)}}, .cut 7 0 {((2, 1), true)}),
   ({{((2, 1), false)}, {((3, 1), false)}}, .ax {((2, 1), false), ((3, 1), false)}),
+  ({{((2, 0), false), ((3, 0), false)}}, .cut 31 0 {((0, 0), false), ((1, 0), false)}),
+  ({{((0, 0), true)}, {((1, 0), true)}}, .cut 17 0 {((2, 2), false), ((3, 2), false)}),
+  ({{((0, 0), true)}, {((1, 0), true)}, {((2, 2), true)}, {((3, 2), true)}}, .cut 5 0 {((2, 1), false), ((3, 1), false)}),
+  ({{((2, 1), true)}, {((2, 2), true)}, {((3, 1), true)}, {((3, 2), true)}}, .cut 3 0 {((3, 0), true)}),
+  ({{((2, 1), true)}, {((2, 2), true)}, {((3, 0), false)}}, .cut 1 0 {((2, 0), true)}),
   ({{((2, 0), false)}, {((3, 0), false)}}, .ax {((2, 0), false), ((3, 0), false)}),
-  ({{((1, 2), false)}, {((3, 2), false)}}, .ax {((1, 2), false), ((3, 2), false)}),
-  ({{((1, 2), false)}, {((2, 2), false)}}, .ax {((1, 2), false), ((2, 2), false)}),
+  ({{((2, 0), true)}, {((2, 1), true)}, {((2, 2), true)}}, .ax {((2, 0), true), ((2, 1), true), ((2, 2), true)}),
+  ({{((3, 0), true)}, {((3, 1), true)}, {((3, 2), true)}}, .ax {((3, 0), true), ((3, 1), true), ((3, 2), true)}),
+  ({{((0, 0), true)}, {((1, 0), true)}, {((2, 1), false), ((3, 1), false)}}, .cut 3 0 {((0, 1), false), ((1, 1), false)}),
+  ({{((0, 0), true)}, {((0, 1), true)}, {((1, 0), true)}, {((1, 1), true)}}, .cut 14 0 {((1, 2), true)}),
+  ({{((0, 0), true)}, {((0, 1), true)}, {((1, 2), false)}}, .cut 12 0 {((0, 2), true)}),
+  ({{((0, 2), false)}, {((1, 2), false)}}, .ax {((0, 2), false), ((1, 2), false)}),
+  ({{((0, 1), false), ((1, 1), false)}, {((2, 1), false), ((3, 1), false)}}, .ai 3 0 {((0, 1), false)} {((1, 1), false)}),
+  ({{((1, 1), false)}, {((2, 1), false), ((3, 1), false)}}, .ai 1 0 {((2, 1), false)} {((3, 1), false)}),
   ({{((1, 1), false)}, {((3, 1), false)}}, .ax {((1, 1), false), ((3, 1), false)}),
   ({{((1, 1), false)}, {((2, 1), false)}}, .ax {((1, 1), false), ((2, 1), false)}),
-  ({{((1, 0), false)}, {((3, 0), false)}}, .ax {((1, 0), false), ((3, 0), false)}),
-  ({{((1, 0), false)}, {((2, 0), false)}}, .ax {((1, 0), false), ((2, 0), false)}),
-  ({{((0, 2), false)}, {((3, 2), false)}}, .ax {((0, 2), false), ((3, 2), false)}),
-  ({{((0, 2), false)}, {((2, 2), false)}}, .ax {((0, 2), false), ((2, 2), false)}),
-  ({{((0, 2), false)}, {((1, 2), false)}}, .ax {((0, 2), false), ((1, 2), false)}),
+  ({{((0, 1), false)}, {((2, 1), false), ((3, 1), false)}}, .ai 1 0 {((2, 1), false)} {((3, 1), false)}),
   ({{((0, 1), false)}, {((3, 1), false)}}, .ax {((0, 1), false), ((3, 1), false)}),
   ({{((0, 1), false)}, {((2, 1), false)}}, .ax {((0, 1), false), ((2, 1), false)}),
+  ({{((0, 0), true)}, {((1, 0), true)}, {((2, 2), false), ((3, 2), false)}}, .cut 5 0 {((0, 2), false), ((1, 2), false)}),
+  ({{((0, 0), true)}, {((0, 2), true)}, {((1, 0), true)}, {((1, 2), true)}}, .cut 3 0 {((1, 1), true)}),
+  ({{((0, 0), true)}, {((0, 2), true)}, {((1, 1), false)}}, .cut 1 0 {((0, 1), true)}),
   ({{((0, 1), false)}, {((1, 1), false)}}, .ax {((0, 1), false), ((1, 1), false)}),
+  ({{((0, 0), true)}, {((0, 1), true)}, {((0, 2), true)}}, .ax {((0, 0), true), ((0, 1), true), ((0, 2), true)}),
+  ({{((1, 0), true)}, {((1, 1), true)}, {((1, 2), true)}}, .ax {((1, 0), true), ((1, 1), true), ((1, 2), true)}),
+  ({{((0, 2), false), ((1, 2), false)}, {((2, 2), false), ((3, 2), false)}}, .ai 3 0 {((0, 2), false)} {((1, 2), false)}),
+  ({{((1, 2), false)}, {((2, 2), false), ((3, 2), false)}}, .ai 1 0 {((2, 2), false)} {((3, 2), false)}),
+  ({{((1, 2), false)}, {((3, 2), false)}}, .ax {((1, 2), false), ((3, 2), false)}),
+  ({{((1, 2), false)}, {((2, 2), false)}}, .ax {((1, 2), false), ((2, 2), false)}),
+  ({{((0, 2), false)}, {((2, 2), false), ((3, 2), false)}}, .ai 1 0 {((2, 2), false)} {((3, 2), false)}),
+  ({{((0, 2), false)}, {((3, 2), false)}}, .ax {((0, 2), false), ((3, 2), false)}),
+  ({{((0, 2), false)}, {((2, 2), false)}}, .ax {((0, 2), false), ((2, 2), false)}),
+  ({{((0, 0), false), ((1, 0), false)}, {((2, 0), false), ((3, 0), false)}}, .ai 3 0 {((0, 0), false)} {((1, 0), false)}),
+  ({{((1, 0), false)}, {((2, 0), false), ((3, 0), false)}}, .ai 1 0 {((2, 0), false)} {((3, 0), false)}),
+  ({{((1, 0), false)}, {((3, 0), false)}}, .ax {((1, 0), false), ((3, 0), false)}),
+  ({{((1, 0), false)}, {((2, 0), false)}}, .ax {((1, 0), false), ((2, 0), false)}),
+  ({{((0, 0), false)}, {((2, 0), false), ((3, 0), false)}}, .ai 1 0 {((2, 0), false)} {((3, 0), false)}),
   ({{((0, 0), false)}, {((3, 0), false)}}, .ax {((0, 0), false), ((3, 0), false)}),
-  ({{((0, 0), false)}, {((2, 0), false)}}, .ax {((0, 0), false), ((2, 0), false)}),
-  ({{((0, 0), false)}, {((1, 0), false)}}, .ax {((0, 0), false), ((1, 0), false)})]
+  ({{((0, 0), false)}, {((2, 0), false)}}, .ax {((0, 0), false), ((2, 0), false)})]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -142,9 +143,9 @@ set_option maxRecDepth 100000 in
 theorem hm : (∅ : KLine (Fin 4 × Fin 3)) ∈ cert.map Prod.fst := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem hl : (cert.map Prod.fst).length ≤ 54 := by decide +kernel
+theorem hl : (cert.map Prod.fst).length ≤ 53 := by decide +kernel
 
 end PEqualNP.Research.PHP43Res2_aux
 
-theorem PEqualNP.Research.PHP43Res2 : ∃ π : List (PEqualNP.ProofComplexity.KLine (Fin 4 × Fin 3)), PEqualNP.ProofComplexity.IsResKRefutation 2 (PEqualNP.ProofComplexity.PHP 4 3) π ∧ π.length ≤ 54 := by
+theorem PEqualNP.Research.PHP43Res2 : ∃ π : List (PEqualNP.ProofComplexity.KLine (Fin 4 × Fin 3)), PEqualNP.ProofComplexity.IsResKRefutation 2 (PEqualNP.ProofComplexity.PHP 4 3) π ∧ π.length ≤ 53 := by
   exact ⟨PEqualNP.Research.PHP43Res2_aux.cert.map Prod.fst, ⟨PEqualNP.Research.PHP43Res2_aux.chkK_sound 2 _ (PEqualNP.Research.PHP43Res2_aux.axPHP 4 3) (PEqualNP.Research.PHP43Res2_aux.axPHP_sound 4 3) _ PEqualNP.Research.PHP43Res2_aux.hc, PEqualNP.Research.PHP43Res2_aux.hm⟩, PEqualNP.Research.PHP43Res2_aux.hl⟩
