@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - ci/table-40235-live
+    paths: ['lean/PEqualNP/Outside/L_meta_40235.lean', '.github/workflows/table-two.yml']
 
 permissions:
   contents: read
