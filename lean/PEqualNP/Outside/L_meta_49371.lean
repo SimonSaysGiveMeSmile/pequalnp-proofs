@@ -2990,12 +2990,12 @@ def FPM : ℕ := 2 ^ 64 - 1
 def FULL : ℕ := 2 ^ NN - 1
 def TG : ℕ := 0x7fff7fff7fff7fff7ffefffdfffbfff56fffdfffafffdfffadfff5b6dffbff7fff7fff7fbfffbfdbfdfdaffffdffff7fbfaffffdbfffebffff7fffdfffffee8e8a8ea88c880
 def kmGroup0 : Array Nat := #[0x0, 0x15db15bb16db7fff13f627edfff89fb561eec3dda1dedfffadfff0b2dff87b090e090e7f84873fd849fdaffffdffff08bfaffffdbfffe848627fffdffffaaaaaaaaaaaaaaaa, 0x2a6f2acf7fff2b6f2c9efffcb57bfff12633dfff8fffcccfa4c9f5965ff9af12b27fff12bfff899bfc49a25189ffff7f8a225509bfffebffff7fffdffffcccccccccccccccc, 0x0, 0x4fa57fff4da54da57ffe9d153a2bfff44fffd7a28fffdfff81fff506d62ac57fff24dc24bfffbfc3fdfc2ffffc925c7fbf8499a1926c8bffff24dc1fffff0f0f0f0f0f0f0f0, 0x0, 0x0, 0x0, 0x7fff7276713671367ffefffdfffba3600fffdfffac39987309fff5b418b3167fff7fff7fa3b22303fdfd88e3211c647fbfaffffc23b08bffff7fffd1d90ff00ff00ff00ff00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]
-def kmGroup1 : Array Nat := #[0x0, 0x7fff7fff7fff7fff7870f061e0c3c3800fffdfffafffdfffadc700201cc3987fff7fff7fbfffbfdbc1180f03c1e0787fbfaffffdbfffe3c3c078781e1e0ffff0000ffff0000, 0x0, 0xffffffffffffffffffffffffffffffffffffffcbffd9ffffdffffffffffffffffffffffffffffffffffffffffffffffcffdffffeffe5fffffffffffffffffffffff3333ffff, 0xffffffffffffffffffffb5e7fffffffffffff7ccfffffffffffffe7ffffffffffffddfffffffffffeffefffffffffffdffdfffffffffffeef7fdddfffff33ff33ff33ff33ff, 0xffffffffffffffffffffb7effffffffffffff7ddfffffffffffffefffffffffffffddfffffffffffeffffffffffffffdffffffffffffffeef7fffffffffbbffbbffbbffbbff, 0x0, 0x0, 0x0, 0x0, 0x0, 0xffffffffffffe924ffffffffb027ffff9ffffffffffffc4273c04fcf3c27fffffffffff6fffffbb7ffdb7edb87db71fffe7edf077b7a37fffff6f27dbc95555555555555555, 0x0, 0xffffffffffffeb6fffffffffb57fffffbffffffffffffccff7c9ffdf7ffffffffffffff6fffffbbfffdbfedb8ffffffffe7edf0ffffffffffffffffffffdddddddddddddddd, 0x0]
-def kmGroup2 : Array Nat := #[0xffffffffffffeda5ffffffffba2fffffdffffffffffffffff3ffffcffe2ffffffffffff6fffffff7ffff7fffffdb7dfffffedfa7fb7ebffffff6fe7fffff5f5f5f5f5f5f5f5, 0x0, 0x7fff7fff7fff7fff7ffefffdfffbfff56fe01fc00fc01f8001f800009f03e07fff7fff7fbfffbfdbfdfdaffffdffff78380ff0003fc003fc007f801fe00ffffffff00000000, 0x0, 0x0, 0x0, 0x0, 0x0, 0xffffb39ffffffffffffffffffffffffff4e7fffff4cbe997ffffffffffffffdfa7ffffffefd3ed3fffffffffffffffda58fffffe7ffffffffffffffffff0f0fffff0f0fffff, 0xffffb7bffffffffffffffffffffffffff5effffff5dfffffffffffffffffffdfafffffffefd7ffffffffffffffffffdafffffffffffffffffffffffffffafafffffafafffff, 0x0, 0x0, 0xfffffffffffffffffffffffff0e7ffff9fffffffffffffffffc74fef3ce7ffffffffffffffffffffffdb7fdbc7fb79fffffffffffffff7fffffefa7fbe9ffff5555ffff5555, 0x83ff83ff81ff81ffffffffffffffffffffffffffffffffffffffffffffffff87ff87ff87c3ffc3e7fffffffffffffffffffffffffffffffffffffffffff0000ffffffffffff, 0x97ff97ff97ffffffffffffffffffffffffffffffffffffffffffffffffffff8fff8fffffc7fffffffffffffffffffffffffffffffffffffffffffffffffaaaaffffffffffff]
-def kmGroup3 : Array Nat := #[0xabffabffffffabffffffffffffffffffffffffffffffffffffffffffffffff97ffffff97ffffcbfffffffffffffffffffffffffffffffffffffffffffffccccffffffffffff, 0x0, 0xcfffffffcdffcdffffffffffffffffffffffffffffffffffffffffffffffffffffa7ffa7ffffffe7ffffffffffffffffffffffffffffffffffffffffffff0f0ffffffffffff, 0x0, 0x0, 0x0, 0xfffff3fff1fff1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe3ffe3e7fffffffffffffffffffffffffffffffffffffffffffff00ffffffffffff, 0xffffffffd490ffffffffa543fffe8b0efffff38879983fffdffffe79f287ffffffed4dfff6a6ffef6bfedfffffb4cdecffdffffef6a5bf6a71ed4d7b5353333333333333333, 0xffffffffd6dbffffffffa7effffe9fbffffff3ddf9defffffffffefbffffffffffed4ffff6a7ffff6bffffffffffffecffffffffffffff6a73fffffffffbbbbbbbbbbbbbbbb, 0x0, 0x0, 0xffffffffddb5ffffffffbd57fffffffefffff7aaffffffffdfffff7ff6afffffffedddffffffffeffffeffffffb6ddffffdffffff6edbfffffeddd7fffff3f3f3f3f3f3f3f3, 0x0, 0xffffffffffffffffffffffffffffffffffffffffffffffc273f84fcfbf27fffffffffffffffffffffffffffffffffffffe7fff077ffa37fffffff27ffc9ffffffff55555555, 0x0]
-def kmGroup4 : Array Nat := #[0xfffffffff5b6ffffffffffffffffab6efffffffffdb9bfffdffffffdfab7fffffffffffff7b6ffefffffdfffffbcedfffffffffef7b5bffffffffffbdb5ff33ff33ff33ff33, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffff563ffffcb8efffffffffffffffffffffe79fec7ffffffffffffffffffffebfedffffff4fdffffffffffffffffebf1fd7d7f5f5ffff3333ffff3333, 0x0, 0x0, 0xffffffffffffffffb9b7fffffffffffff766fffffffffffffedb3bfffffffffbbbffffffffffffffdf6bfffffffffffbeb7ffffffffff7ddcffffffffff0fff0fff0fff0fff, 0xffffffffffffffffbbf7fffffffffffff7eefffffffffffffffffbfffffffffbbfffffffffffffffdffffffffffffffbffffffffffffffddeffffffffffafffafffafffafff, 0x0, 0x0]
+def kmGroup1 : Array Nat := #[0x0, 0x7fff7fff7fff7fff7870f061e0c3c3800fffdfffafffdfffadc700201cc3987fff7fff7fbfffbfdbc1180f03c1e0787fbfaffffdbfffe3c3c078781e1e0ffff0000ffff0000, 0x0, 0xffffffffffffffffffffffffffffffffffffffcbffd9ffffdffffffffffffffffffffffffffffffffffffffffffffffcffdffffeffe5fffffffffffffffffffffff3333ffff, 0xffffffffffffffffffffb5e7fffffffffffff7ccfffffffffffffe7ffffffffffffddfffffffffffeffefffffffffffdffdfffffffffffeef7fdddfffff33ff33ff33ff33ff, 0xffffffffffffffffffffb7effffffffffffff7ddfffffffffffffefffffffffffffddfffffffffffeffffffffffffffdffffffffffffffeef7fffffffffbbffbbffbbffbbff, 0x0, 0x0, 0x0, 0x7fff7fff7fff7fff7ffefffdfffbe3e00fffdfffafffdfffadfff5b41cf39e7fff7fff7fbfffbfdbfdfd8fe3e1fc7c7fbfaffffdbfffebffff7fffdfdf0ffffff00ffffff00, 0x0, 0xffffffffffffe924ffffffffb027ffff9ffffffffffffc4273c04fcf3c27fffffffffff6fffffbb7ffdb7edb87db71fffe7edf077b7a37fffff6f27dbc95555555555555555, 0x0, 0xffffffffffffeb6fffffffffb57fffffbffffffffffffccff7c9ffdf7ffffffffffffff6fffffbbfffdbfedb8ffffffffe7edf0ffffffffffffffffffffdddddddddddddddd, 0x0]
+def kmGroup2 : Array Nat := #[0xffffffffffffeda5ffffffffba2fffffdffffffffffffffff3ffffcffe2ffffffffffff6fffffff7ffff7fffffdb7dfffffedfa7fb7ebffffff6fe7fffff5f5f5f5f5f5f5f5, 0x0, 0x7fff7fff7fff7fff7ffefffdfffbfff56fe01fc00fc01f8001f800009f03e07fff7fff7fbfffbfdbfdfdaffffdffff78380ff0003fc003fc007f801fe00ffffffff00000000, 0x0, 0xfffffffffffff936ffffffffffffffff9ffffffffffffc737bffffff3cb7fffffffffffffffffbb7fffffefba7df75ffffffffff7bfabffffffffffdfd9ff55ff55ff55ff55, 0x0, 0x7fff7fff7fff7fff7ffefffdfffbfff56fffdfe28fffdfff81fff506df2be57fff7fff7fbfffbfdbfdfdaffffdffff7fbf8ff9a1bfec8bffff7fdc1fffffffffffff0f0f0f0, 0x0, 0xffffb39ffffffffffffffffffffffffff4e7fffff4cbe997ffffffffffffffdfa7ffffffefd3ed3fffffffffffffffda58fffffe7ffffffffffffffffff0f0fffff0f0fffff, 0xffffb7bffffffffffffffffffffffffff5effffff5dfffffffffffffffffffdfafffffffefd7ffffffffffffffffffdafffffffffffffffffffffffffffafafffffafafffff, 0xffffbbdffffffffffffffffffffffffff6f7ffffffffeddfffffffffffffffdfb7ffffffffffedbfffffffffffffffffdafffffffffffffffffffffffffcfcfffffcfcfffff, 0x0, 0xfffffffffffffffffffffffff0e7ffff9fffffffffffffffffc74fef3ce7ffffffffffffffffffffffdb7fdbc7fb79fffffffffffffff7fffffefa7fbe9ffff5555ffff5555, 0x83ff83ff81ff81ffffffffffffffffffffffffffffffffffffffffffffffff87ff87ff87c3ffc3e7fffffffffffffffffffffffffffffffffffffffffff0000ffffffffffff, 0x97ff97ff97ffffffffffffffffffffffffffffffffffffffffffffffffffff8fff8fffffc7fffffffffffffffffffffffffffffffffffffffffffffffffaaaaffffffffffff]
+def kmGroup3 : Array Nat := #[0xabffabffffffabffffffffffffffffffffffffffffffffffffffffffffffff97ffffff97ffffcbfffffffffffffffffffffffffffffffffffffffffffffccccffffffffffff, 0xfffff3fffffffffffffffffffffffffffffffffffcfbf9f7ffffffffffffffffffffffffeff3ef3ffffffffffffffffffffffffe7ffffffffffffffffffff0fffffff0fffff, 0xcfffffffcdffcdffffffffffffffffffffffffffffffffffffffffffffffffffffa7ffa7ffffffe7ffffffffffffffffffffffffffffffffffffffffffff0f0ffffffffffff, 0x7fff7fff7fff7fff7ffefffdfffbfff56fffdfffafffdfffadff00209fc3f87fff7fff7fbfffbfdbfdfdaffffdffff7fbfaffffdbfffe3ffc07ff81ffe0ffffffffffff0000, 0x0, 0xffffffffffffffffffffffffffffffff9fffffffffffffffffffffff3cf7fffffffffffffffffffffffffffbe7ff7dffffffffffffffffffffffffffff9ffffff55ffffff55, 0xfffff3fff1fff1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe3ffe3e7fffffffffffffffffffffffffffffffffffffffffffff00ffffffffffff, 0xffffffffd490ffffffffa543fffe8b0efffff38879983fffdffffe79f287ffffffed4dfff6a6ffef6bfedfffffb4cdecffdffffef6a5bf6a71ed4d7b5353333333333333333, 0xffffffffd6dbffffffffa7effffe9fbffffff3ddf9defffffffffefbffffffffffed4ffff6a7ffff6bffffffffffffecffffffffffffff6a73fffffffffbbbbbbbbbbbbbbbb, 0x0, 0x0, 0xffffffffddb5ffffffffbd57fffffffefffff7aaffffffffdfffff7ff6afffffffedddffffffffeffffeffffffb6ddffffdffffff6edbfffffeddd7fffff3f3f3f3f3f3f3f3, 0x0, 0xffffffffffffffffffffffffffffffffffffffffffffffc273f84fcfbf27fffffffffffffffffffffffffffffffffffffe7fff077ffa37fffffff27ffc9ffffffff55555555, 0x0]
+def kmGroup4 : Array Nat := #[0xfffffffff5b6ffffffffffffffffab6efffffffffdb9bfffdffffffdfab7fffffffffffff7b6ffefffffdfffffbcedfffffffffef7b5bffffffffffbdb5ff33ff33ff33ff33, 0x0, 0xfffffffffffffffffffffffffffffffffffffffffffffffff3ffffcfff2fffffffffffffffffffffffffffffffffffffffffffa7fffebffffffffe7fffffffffffff5f5f5f5, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffff563ffffcb8efffffffffffffffffffffe79fec7ffffffffffffffffffffebfedffffff4fdffffffffffffffffebf1fd7d7f5f5ffff3333ffff3333, 0x0, 0xffffffffffffffffffffffffffffffffffe7ffffffcbff97fffffffffffffffffffffffffffffffffffffffffffffffa78fffffe7ffffffffffffffffffffffffff0f0fffff, 0xffffffffffffffffb9b7fffffffffffff766fffffffffffffedb3bfffffffffbbbffffffffffffffdf6bfffffffffffbeb7ffffffffff7ddcffffffffff0fff0fff0fff0fff, 0xffffffffffffffffbbf7fffffffffffff7eefffffffffffffffffbfffffffffbbfffffffffffffffdffffffffffffffbffffffffffffffddeffffffffffafffafffafffafff, 0xffffffffffffffffbdbffffffffffffff777fffffffffffffedbfffffffffffbbbffffffffffffffff6bffffffffffffeb7ffffffffffffffffffffffffcfffcfffcfffcfff, 0x0]
 def kmGroup5 : Array Nat := #[0x0, 0x8cffffffffffffff89ff11fe23ffffffffffffffffffffffffffffffffffffb8ffb8ffb8fffffffdc61e7ffffffffffffffffffffffffffffffffffffff00ff00ffffffffff, 0x9dffffffffffffff9bff37ffffffffffffffffffffffffffffffffffffffffb9ffb9fffffffffffdcffffffffffffffffffffffffffffffffffffffffffaaffaaffffffffff, 0xaeffffffffffffffadfffffeb7ffffffffffffffffffffffffffffffffffffbaffffffbafffffffffe5ffffffffffffffffffffffffffffffffffffffffccffccffffffffff, 0x0, 0xcfffffffffffffffffff9dff3bffffffffffffffffffffffffffffffffffffffffbcffbcfffffffffffe7fffffffffffffffffffffffffffffffffffffff0fff0ffffffffff, 0x0, 0x0, 0x0, 0xffffffffffffffffffffffffffffffffffffffc87fd83fffdffffe79ff87fffffffffffffffffffffffffffffffffffcffdffffeffe5bffe71ffcd7ff35ffffffff33333333, 0x0, 0x0, 0x0, 0x0, 0x0]
-def kmGroup6 : Array Nat := #[0x0, 0x0, 0xfffffffffffffffff9fff1ffe3ffffffffffffffffffffffffffffffffffffffffffffffffffffffc71e7ffffffffffffffffffffffffffffffffffffffffff00ffffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xffffb09affffffffb0b5fffffffd85abf426bffff44aa8957e8b2bf93fffffdb23ffffffed91ed3edb6bdb650fffffda407ffffe7ffff6d90bfffff6c830f0f0f0f0f0f0f0f]
+def kmGroup6 : Array Nat := #[0x0, 0x0, 0xfffffffffffffffff9fff1ffe3ffffffffffffffffffffffffffffffffffffffffffffffffffffffc71e7ffffffffffffffffffffffffffffffffffffffffff00ffffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffe79ffc7fffffffffffffffffffffffffffffffffffffffffffffffffffff1fffd7fff5ffffffffffff3333, 0x0, 0x0, 0x0, 0xffffb09affffffffb0b5fffffffd85abf426bffff44aa8957e8b2bf93fffffdb23ffffffed91ed3edb6bdb650fffffda407ffffe7ffff6d90bfffff6c830f0f0f0f0f0f0f0f]
 def kmGroup7 : Array Nat := #[0xffffb5bbffffffffb3f7fffffffd9fbff5eefffff5defffffffffbfbffffffdb2fffffffed97fffedbffffffffffffdafffffffffffffed96bfffffffffafafafafafafafaf, 0xffffbadfffffffffbcbffffffffffffbf637ffffffffecdffecbffff7fffffdbb3ffffffffffedbfff6bfb758fffffffca7ffffffffffffffffffffffffcfcfcfcfcfcfcfcf, 0x0, 0x0, 0x803f807f803f803f807f007e00fc03fa9fffffffffffffffffffffffffffff807f807f80403fc3e4021e5003fe007ffffffffffffffffffffffffffffff00000000ffffffff, 0x95ff95ff96ffffff93ff27fffffc9fffffffffffffffffffffffffffffffff897f897fffc4bffffc4bfffffffffffffffffffffffffffffffffffffffffaaaaaaaaffffffff, 0xaa7faaffffffab7facfffffeb5fffffbbfffffffffffffffffffffffffffff92ffffff92ffffcbfffe5ff253fffffffffffffffffffffffffffffffffffccccccccffffffff, 0xfffff2feffffffffffffffffffffa7ebfffffffffc7bb8f77ffffffd3fffffffffffffffefb3ef3fffffdbe72ffffffffffffffe7ffffffffffffff7d93ff0fff0fff0fff0f, 0xcfbfffffcdbfcdbfffff9d7f3afffffedfffffffffffffffffffffffffffffffffa4ffa4ffffffe7fffe7ffffe927fffffffffffffffffffffffffffffff0f0f0f0ffffffff, 0x0, 0x0, 0x0, 0xfffff27ff13ff13fffffffffffffa3fa9fffffffffffffffffffffffffffffffffffffffe3bfe3e7ffffd8e3ff1c7ffffffffffffffffffffffffffffffff00ff00ffffffff, 0x0, 0x0]
 def kmGroup8 : Array Nat := #[0xfffffffffffffffff8f5ffffffffc7abffffffffffffffffffcf2bf93fffffffffffffffffffffffdb7bdf67cffffffffffffffffffff7dbcbfffffede3ffff0f0fffff0f0f, 0x0, 0x0, 0x0, 0x0, 0xfffffffffffffffff87ff07fe0ffc3fa9fffffffffffffffffffffffffffffffffffffffffffffffc31e5f03ffe07ffffffffffffffffffffffffffffffffff0000ffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]
 def kmGroup9 : Array Nat := #[0xffffffffffffe93fffffffffb0ffffff9ffffffffffffffffffffffffffffffffffffff6fffffbf7ffdf7edbffdb7ffffffffffffffffffffffffffffff55555555ffffffff, 0xffffffffffffffffffffffffffffffffffe6bfffffcabf957ffb2bf9bffffffffffffffffffffffffffffffffffffffa787ffffe7ffff7fd0bffffffe83ffffffff0f0f0f0f, 0xffffffffffffeb7fffffffffb5ffffffbffffffffffffffffffffffffffffffffffffff6fffffbffffdffedbfffffffffffffffffffffffffffffffffffddddddddffffffff, 0x0, 0x0, 0x0, 0x0, 0x8fcffffffffffffffffffffffffffffff3e3e7c7dfffffffffffffffffffffbf9fbf9fbfffffffffffffffffffffffb9fbd7f1fffffffffffffffffffff00ffffff00ffffff, 0x9fdffffffffffffffffffffffffffffff3efe7dfffffffffffffffffffffffbf9fbf9fffffffffffffffffffffffffb9fffffffffffffffffffffffffffaaffffffaaffffff, 0xafeffffffffffffffffffffffffffffff7f3ffffdfffffffffffffffffffffbfbfffffbffffffffffffffffffffffffffbf7f5fffffffffffffffffffffccffffffccffffff, 0x0, 0xcfeffffffffffffffffffffffffffffffffff7e7dfffffffffffffffffffffffffbfdfbfffffffffffffffffffffffffffd7f9ffffffffffffffffffffff0fffffff0ffffff, 0x0, 0x0, 0x0]
@@ -3007,7 +3007,14 @@ def kmGroup14 : Array Nat := #[0xaeefffffffffffffad9ffffeb77ffffff773ffffdffffff
 def kmGroup15 : Array Nat := #[0x0, 0x0, 0xffffffffd5d7fffffffffffffffffffffffff3cbf9d9ffffdfffffffffffffffffefcffff7e7ffefffffffffffffffecffdffffef7e5fffffffffffffff3333ffff3333ffff, 0xffffffffd7dffffffffffffffffffffffffff3dff9dfffffffffffffffffffffffefcffff7e7ffffffffffffffffffecfffffffffffffffffffffffffffbbbbffffbbbbffff, 0xfffffffffffffffff8ffffffffffc7fbffffffffffffffffffffffffffffffffffffffffffffffffdb7fdf67fffffffffffffffffffffffffffffffffffffff0f0fffffffff, 0x0, 0xffffffffddf7fffffffffffffffffffffffff7ebffffffffdfffffffffffffffffefdfffffffffefffffffffffffffffffdffffff7edffffffffffffffff3f3fffff3f3ffff, 0x0, 0x0, 0x0, 0xfffffffff5f7fffffffffffffffffffffffffffffdf9ffffdffffffffffffffffffffffff7f7ffeffffffffffffffffffffffffef7f5fffffffffffffffff33ffffff33ffff, 0x0, 0x0, 0x0, 0x0]
 def kmGroup16 : Array Nat := #[0xffffffffffffffffffffffffffffffffffe27fc4dffffffffff91a4ffffffffffffffffffffffffffffffffffffffff9fb5ff1cffffff7fcc7ff98fffffffffffff00ff00ff]
 def kmAll : Array (Array Nat) := #[kmGroup0, kmGroup1, kmGroup2, kmGroup3, kmGroup4, kmGroup5, kmGroup6, kmGroup7, kmGroup8, kmGroup9, kmGroup10, kmGroup11, kmGroup12, kmGroup13, kmGroup14, kmGroup15, kmGroup16]
-def kz (Z : Nat) : Nat := let h := (Z % 64 + 26*(Z / 64)) % 241; (kmAll[h/15]?.getD #[])[h%15]?.getD 0
+def cubeMaskGroup0 : Array Nat := #[0x28282828, 0x33000000cc00, 0x50500000a0a0000, 0x3000003030000030, 0x44004400880088, 0x5500000000005500, 0xf00000000000f0, 0x404080804040808, 0x55aa00000000, 0x228800002288, 0x3030c0c0, 0x3030000003030000]
+def cubeMaskGroup1 : Array Nat := #[0xa000a00000a000a, 0x48004800480048, 0x5500aa00000000, 0x44448888, 0x50005000a000a00, 0x3300003300000000, 0x5050000000005050, 0x408040804080408, 0x5a5a0000, 0x22008800220088, 0xc0c000000c0c, 0x3000300003000300]
+def cubeMaskGroup2 : Array Nat := #[0xa00a0000a00a, 0xf0000f00, 0x4444000000004444, 0x5000a0005000a0, 0xf00000f00000000, 0x202020208080808, 0xcc0000cc, 0xf00000000f0000, 0x444400008888, 0xa00aa00a, 0xf000000000f0, 0xc000c0003000300]
+def cubeMaskGroup3 : Array Nat := #[0x44008800440088, 0xa0a000000000a0a, 0xcc003300000000, 0x404040408080808, 0xa0000a00a0000a, 0xc3c30000, 0xaa0000005500, 0xc0003000c00030, 0x4242424200000000, 0xc0c000003030000, 0xaa00000000aa, 0xc0000c00c0000c]
+def cubeMaskGroups : Array (Array Nat) := #[cubeMaskGroup0, cubeMaskGroup1, cubeMaskGroup2, cubeMaskGroup3]
+def kz (Z : Nat) : Nat := if Z < 4096 then (let h := (Z % 64 + 26*(Z / 64)) % 241; (kmAll[h/15]?.getD #[])[h%15]?.getD 0) else
+  let i := Z-4096
+  Nat.xor FULL ((cubeMaskGroups[i/12]?.getD #[])[i%12]?.getD 0)
 def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.xor (kz Z) FULL)
 def fz (Z : ℕ) : ℕ := Nat.land FPM (Nat.xor (kz Z) FULL)
 def mz (Z : ℕ) : ℕ := Nat.lor (Nat.lor (lz Z) (fz Z)) (Nat.shiftLeft (lz Z) NN)
@@ -5520,13 +5527,58 @@ lemma strengthenGrade {t : ℕ} {e : ℕ × ℕ} (base : HasGrade t (gradedRow t
     · simpa [strengthened,choice,max_eq_left low] using minorGrade choice t
     · simpa [strengthened,gradedRow,choice,max_eq_right (by omega : 4 ≤ h+1-t)] using base
 
+-- These restrictions identify new input cubes with three-input majority. Their cost holds for every inverter budget.
+def newPart0 : List (ℕ × List ℕ) := [(24, [39, 37, 35, 33, 7, 5, 3, 1]), (36, [27, 25, 19, 17, 11, 9, 3, 1]), (48, [15, 14, 11, 10, 7, 6, 3, 2]), (72, [39, 37, 35, 33, 7, 5, 3, 1]), (88, [39, 37, 35, 33, 7, 5, 3, 1]), (100, [27, 25, 19, 17, 11, 9, 3, 1]), (176, [15, 14, 11, 10, 7, 6, 3, 2]), (770, [61, 60, 45, 44, 29, 28, 13, 12])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma newPart0OK : newPart0.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def newPart1 : List (ℕ × List ℕ) := [(1282, [61, 60, 53, 52, 29, 28, 21, 20]), (1288, [55, 54, 53, 52, 23, 22, 21, 20]), (1312, [31, 30, 29, 28, 23, 22, 21, 20])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma newPart1OK : newPart1.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+-- These eight-point domains identify or complement coordinates and retain their exact truth values.
+def diagPart0 : List (ℕ × List ℕ) := [(4096, [27, 29, 19, 21, 11, 13, 3, 5]), (4097, [15, 14, 45, 44, 11, 10, 41, 40]), (4098, [27, 58, 25, 56, 19, 50, 17, 48]), (4099, [61, 60, 37, 36, 29, 28, 5, 4]), (4100, [23, 54, 19, 50, 7, 38, 3, 34]), (4101, [62, 60, 58, 56, 14, 12, 10, 8]), (4102, [55, 54, 53, 52, 7, 6, 5, 4]), (4103, [43, 58, 35, 50, 11, 26, 3, 18])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart0OK : diagPart0.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart1 : List (ℕ × List ℕ) := [(4104, [39, 46, 37, 44, 35, 42, 33, 40]), (4105, [39, 45, 35, 41, 7, 13, 3, 9]), (4106, [15, 14, 29, 28, 7, 6, 21, 20]), (4107, [61, 60, 25, 24, 53, 52, 17, 16]), (4108, [59, 57, 19, 17, 43, 41, 3, 1]), (4109, [51, 54, 35, 38, 19, 22, 3, 6]), (4110, [39, 54, 37, 52, 35, 50, 33, 48]), (4111, [15, 30, 11, 26, 7, 22, 3, 18])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart1OK : diagPart1.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart2 : List (ℕ × List ℕ) := [(4112, [27, 58, 25, 56, 11, 42, 9, 40]), (4113, [61, 60, 57, 56, 37, 36, 33, 32]), (4114, [62, 60, 54, 52, 14, 12, 6, 4]), (4115, [51, 58, 35, 42, 19, 26, 3, 10]), (4116, [27, 30, 25, 28, 19, 22, 17, 20]), (4117, [39, 53, 35, 49, 7, 21, 3, 17]), (4118, [47, 46, 11, 10, 39, 38, 3, 2]), (4119, [61, 60, 25, 24, 45, 44, 9, 8])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart2OK : diagPart2.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart3 : List (ℕ × List ℕ) := [(4120, [47, 45, 35, 33, 15, 13, 3, 1]), (4121, [31, 30, 29, 28, 11, 10, 9, 8]), (4122, [62, 58, 54, 50, 14, 10, 6, 2]), (4123, [39, 54, 37, 52, 7, 22, 5, 20]), (4124, [59, 58, 57, 56, 35, 34, 33, 32]), (4125, [27, 57, 19, 49, 11, 41, 3, 33]), (4126, [31, 30, 27, 26, 7, 6, 3, 2]), (4127, [55, 54, 53, 52, 19, 18, 17, 16])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart3OK : diagPart3.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart4 : List (ℕ × List ℕ) := [(4128, [15, 46, 11, 42, 7, 38, 3, 34]), (4129, [31, 29, 19, 17, 15, 13, 3, 1]), (4130, [47, 46, 45, 44, 7, 6, 5, 4]), (4131, [59, 58, 25, 24, 43, 42, 9, 8]), (4132, [39, 54, 35, 50, 7, 22, 3, 18]), (4133, [59, 57, 51, 49, 11, 9, 3, 1]), (4134, [55, 54, 37, 36, 51, 50, 33, 32]), (4135, [27, 58, 19, 50, 11, 42, 3, 34])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart4OK : diagPart4.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart5 : List (ℕ × List ℕ) := [(4136, [55, 53, 35, 33, 23, 21, 3, 1]), (4137, [31, 30, 25, 24, 23, 22, 17, 16]), (4138, [47, 14, 45, 12, 43, 10, 41, 8]), (4139, [55, 54, 37, 36, 23, 22, 5, 4]), (4140, [62, 57, 54, 49, 46, 41, 38, 33]), (4141, [59, 58, 25, 24, 51, 50, 17, 16]), (4142, [47, 45, 43, 41, 7, 5, 3, 1]), (4143, [55, 54, 35, 34, 23, 22, 3, 2])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart5OK : diagPart5.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def extraRows := newPart0 ++ newPart1 ++ diagPart0 ++ diagPart1 ++ diagPart2 ++ diagPart3 ++ diagPart4 ++ diagPart5
+lemma extraRowsOK : extraRows.all (fun p => sampleOK p.1 p.2) = true := by
+  simp only [extraRows,List.all_append,diagPart0OK,diagPart1OK,diagPart2OK,diagPart3OK,diagPart4OK,diagPart5OK,newPart0OK, newPart1OK,Bool.and_self]
+def extraBounds : List (ℕ × ℕ) := extraRows.map (fun p => (p.1,4))
+lemma extraGrade (t : ℕ) : ∀ e ∈ extraBounds, HasGrade t e := by
+  intro e he
+  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp he
+  exact majoritySampleGrade (List.all_eq_true.1 extraRowsOK _ hv) t
+
 end InversionFree
 
-def table1 := pr (cut3.map (gradedRow 1)) 0
+def table1 := pr (cut3.map (gradedRow 1)) 0 ++ InversionFree.extraBounds
 lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
   intro e he
-  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact sg1cut3 v hv
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
+    exact sg1cut3 v hv
+  · exact InversionFree.extraGrade 1 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck1p0 : BinarySearch.chk [] table1 0 13 1 0x2 0 = false := by decide +kernel
@@ -5693,11 +5745,13 @@ set_option maxHeartbeats 0 in
 lemma sg2face3part2Test : face3part2.all (gradeTest 2 cut2) = true := by decide +kernel
 lemma sg2face3part2 : ∀ e ∈ face3part2, HasGrade 2 (gradedRow 2 e) := addGrades face3part2Bound sg2cut2 sg2face3part2Test
 lemma sg2cut3 : ∀ e ∈ cut3, HasGrade 2 (gradedRow 2 e) := joinGrades (joinGrades sg2face3part0 (joinGrades sg2face3part1 sg2face3part2)) sg2cut2
-def table2 := pr (cut3.map (InversionFree.strengthened 2)) 0
+def table2 := pr (cut3.map (InversionFree.strengthened 2)) 0 ++ InversionFree.extraBounds
 lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
   intro e he
-  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact InversionFree.strengthenGrade (sg2cut3 v hv)
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
+    exact InversionFree.strengthenGrade (sg2cut3 v hv)
+  · exact InversionFree.extraGrade 2 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x2 0 = false := by decide +kernel
@@ -5864,11 +5918,13 @@ set_option maxHeartbeats 0 in
 lemma sg3face3part2Test : face3part2.all (gradeTest 3 cut2) = true := by decide +kernel
 lemma sg3face3part2 : ∀ e ∈ face3part2, HasGrade 3 (gradedRow 3 e) := addGrades face3part2Bound sg3cut2 sg3face3part2Test
 lemma sg3cut3 : ∀ e ∈ cut3, HasGrade 3 (gradedRow 3 e) := joinGrades (joinGrades sg3face3part0 (joinGrades sg3face3part1 sg3face3part2)) sg3cut2
-def table3 := pr (cut3.map (InversionFree.strengthened 3)) 0
+def table3 := pr (cut3.map (InversionFree.strengthened 3)) 0 ++ InversionFree.extraBounds
 lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
   intro e he
-  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact InversionFree.strengthenGrade (sg3cut3 v hv)
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
+    exact InversionFree.strengthenGrade (sg3cut3 v hv)
+  · exact InversionFree.extraGrade 3 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x2 0 = false := by decide +kernel

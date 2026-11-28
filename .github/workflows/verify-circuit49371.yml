@@ -1,9 +1,9 @@
-name: Check majority restrictions for 49371
+name: Check 59 additional cube restrictions for 49371
 
 on:
   push:
     branches:
-      - ci/majority-minors49371
+      - ci/identified-cubes49371
     paths: ['lean/PEqualNP/Outside/L_meta_49371.lean', '.github/workflows/verify-circuit49371.yml']
 
 concurrency:
@@ -59,9 +59,9 @@ jobs:
             while sleep 80; do
               elapsed=$(( $(date +%s) - start ))
               memory=$(awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo)
-              last=$(tail -n 24 "$RUNNER_TEMP/density.log" 2>/dev/null | tr -dc '[:alnum:] _:.()\n-' | tail -c 380 || true)
+              last=$(grep -Eo '(gcheck[0-9]+p[0-9]+|sg[123](face[123]part[0-9]+(Test)?|cut[123])|face[123]part[0-9]+(Test|Bound)?|minorRowsOk|extraRowsOK|newPart[0-9]+OK|diagPart[0-9]+OK|theGrades[123]|witness_mono)' "$RUNNER_TEMP/density.log" 2>/dev/null | tail -n 1 || true)
               if [ -n "$last" ]; then
-                printf '::notice title=Most recent compiler phase::%s\n' "$(echo "$last" | tr '\n' ' ')"
+                printf '::notice title=Most recent Lean search declaration::%s\n' "$last"
               fi
               peak=$(ps -eo rss= | awk '{if ($1>m)m=$1} END {print int(m/1024)}')
               printf '::notice title=Lean compiler resources::Elapsed %ss. Host has %s MiB available. Largest process uses %s MiB.\n' "$elapsed" "$memory" "$peak"
@@ -70,7 +70,7 @@ jobs:
           monitor_pid=$!
           trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
           mkdir -p .lake/build/lib/lean/PEqualNP/Outside
-          if /usr/bin/time -v lake env lean -j1 --profile -Dprofiler.threshold=1000 -o .lake/build/lib/lean/PEqualNP/Outside/L_meta_49371.olean PEqualNP/Outside/L_meta_49371.lean 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+          if /usr/bin/time -v lake env lean -j1 -Dtrace.Elab.command=true -o .lake/build/lib/lean/PEqualNP/Outside/L_meta_49371.olean PEqualNP/Outside/L_meta_49371.lean 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
           fi
           python3 - <<'PYERROR'
