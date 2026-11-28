@@ -1,0 +1,85 @@
+name: Check three equal-coordinate bounds for 49119
+
+on:
+  push:
+    branches:
+      - ci/three-diagonals49119
+    paths: ['lean/PEqualNP/Outside/L_meta_49119.lean', '.github/workflows/verify-circuit49119.yml']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Fetch the fork commit
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+
+      - name: Check the proof format and its imports
+        run: |
+          file=lean/PEqualNP/Outside/L_meta_49119.lean
+          printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/allowed.json"
+          node .github/scripts/outside-guard.mjs imports "$file" "$RUNNER_TEMP/allowed.json" "$file" check
+
+      - name: Install the repository's pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+
+      - name: Download the pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Build the project checker
+        working-directory: lean
+        run: lake build checklemma PEqualNP.Defs
+
+      - name: Check the circuit comparison with equal-input restrictions
+        env:
+          LEAN_NUM_THREADS: "1"
+        working-directory: lean
+        run: |
+          set -o pipefail
+          if /usr/bin/time -v lake build PEqualNP.Outside.L_meta_49119 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+            exit 0
+          fi
+          python3 - <<'PYERROR'
+          import os
+          from pathlib import Path
+
+          lines = (Path(os.environ['RUNNER_TEMP']) / 'density.log').read_text().splitlines()
+          errors = [i for i,line in enumerate(lines) if line.lstrip().startswith('error: PEqualNP/')]
+          pieces = []
+          for index, start in enumerate(errors):
+              end = min(start + 55, errors[index + 1] if index + 1 < len(errors) else len(lines))
+              block = lines[start:end]
+              goals = [i for i,line in enumerate(block) if '⊢' in line]
+              snippets = [block[0], *block[1:9], *(block[goals[-1]:goals[-1]+8] if goals else [])]
+              pieces.append('\n'.join(dict.fromkeys(snippets))[:2000])
+          message = '\n\n'.join(pieces)[:14000] or '\n'.join(lines[-18:])
+          message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=Lean proof diagnostics::' + message)
+          PYERROR
+          exit 1
+
+      - name: Check the theorem against the exact desk statement
+        working-directory: lean
+        run: |
+          cat > "$RUNNER_TEMP/statement.txt" <<'CLAIM'
+          ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276676744 * 2 ^ 32 + 3902843008) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276676744 * 2 ^ 32 + 3902843008) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)
+          CLAIM
+          lake env .lake/build/bin/checklemma PEqualNP.Outside.L_meta_49119 "$RUNNER_TEMP/statement.txt" check
