@@ -1,0 +1,54 @@
+name: Check the four-input binary-gate lower bounds
+
+on:
+  push:
+    branches:
+      - ci/four-input-binary-bounds
+    paths: ['lean/PEqualNP/Research/FourInputBinary.lean', '.github/workflows/verify-four-input-binary.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch the fork commit
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install the repository's pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+
+
+      - name: Fetch the pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Check the projection search and all first-gate cases
+        working-directory: lean
+        run: |
+          set -o pipefail
+          lake build PEqualNP.Defs
+          if ! lake env lean -j2 --profile -Dprofiler.threshold=1000 PEqualNP/Research/FourInputBinary.lean 2>&1 | tee "$RUNNER_TEMP/four-input.log"; then
+            python3 - <<'PYERROR'
+          import os
+          from pathlib import Path
+          lines=(Path(os.environ['RUNNER_TEMP'])/'four-input.log').read_text().splitlines()
+          for i,line in enumerate(lines):
+              if 'error:' in line:
+                  out=' '.join(lines[i:i+12])[:1600]
+                  print('::error title=Lean::'+out.replace('%','%25'))
+          PYERROR
+            exit 1
+          fi
