@@ -4047,9 +4047,8 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem rootMask_eq : mz 0 = rootMask := by rfl
 
-theorem rootMaskedInputs_eq : avl (PZ rt) rootMask (rawL []) = rootInputs := by
-  rw [← rootMask_eq]
-  exact rootInputs_eq
+theorem rootMaskedInputs_eq : avl (PZ rt) rootMask (rawL []) = rootInputs :=
+  (congrArg (fun m => avl (PZ rt) m (rawL [])) rootMask_eq.symm).trans rootInputs_eq
 
 def rootFlags : ℕ := 0x210842108421084210
 

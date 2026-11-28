@@ -6,6 +6,10 @@ on:
       - ci/diagonal-boundaries
     paths: ['lean/PEqualNP/Outside/L_meta_49119.lean', '.github/workflows/verify-circuit49119.yml']
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
