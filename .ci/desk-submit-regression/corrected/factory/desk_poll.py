@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PIPE = os.path.dirname(HERE)
 ROOT = os.path.dirname(PIPE)
 sys.path.insert(0, HERE); sys.path.insert(0, PIPE)
-import promise, twolit, ledger, racer, racemon, promise_hunt as ph
+import promise, twolit, ledger, racer, racemon, hosted_check, promise_hunt as ph
 LOG = os.path.join(HERE, "desk_poll.log")
 STOP = os.path.join(HERE, "STOP")
 INTERVAL = 8
@@ -105,7 +105,12 @@ def beating(wt, gid):
 
     def beat():
         while not stop.wait(240):
-            ph.sh(f"tools/pnp.sh beat {gid}", wt, 60)
+            if os.path.exists(STOP) or racemon.pause_left():
+                return
+            rc, detail = ph.sh(f"tools/pnp.sh beat {gid}", wt, 60)
+            racemon.note_desk_pause(detail)
+            if rc in (3, 120):
+                return
     threading.Thread(target=beat, daemon=True).start()
     return stop
 
@@ -115,7 +120,7 @@ def check_submit(wt, gid, g, text):
     open(os.path.join(wt, g["file"]), "w").write(text)
     stop = beating(wt, gid)
     try:
-        rc, o = ph.sh(f"nice -n 5 tools/pnp.sh check {gid}", wt, 1700)
+        rc, o = hosted_check.assigned(wt, gid)
     finally:
         stop.set()
     if rc:

@@ -1,5 +1,6 @@
 """Mock the desk and GitHub at publication boundaries. No test contacts either service."""
 import io
+import hashlib
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +16,10 @@ from uuid import UUID
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fork_submitter as relay
 import racemon
+try:
+    import hosted_check
+except ModuleNotFoundError:  # The original pre-fix checkout has only the lookup regression.
+    hosted_check = None
 
 STEP = "L-meta-123"
 LEASE = str(UUID(int=1))
@@ -176,6 +181,37 @@ class Submissions(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn(url, output)
         self.assertEqual((racemon.PUBLICATIONS / STEP).read_text(), "")
+
+
+class HostedReceipts(unittest.TestCase):
+    def test_native_artifact_is_bound_to_the_unit_commit_and_both_source_hashes(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            original, clean = b"-- comment\nproof", b"proof"
+            gap = dict(id=STEP, file="lean/PEqualNP/Outside/L_meta_123.lean")
+            marker = (hashlib.sha256(clean).hexdigest() + " " + gap["file"] + "\n").encode()
+            (folder / "checked.json").write_text(json.dumps(dict(original_sha256=hashlib.sha256(original).hexdigest(), commit="123a", unit=STEP)))
+            (folder / "proof.lean").write_bytes(clean)
+            (folder / "native-receipt.txt").write_bytes(marker)
+            self.assertEqual(hosted_check.read_receipt(folder, gap, "123a", original), (clean, marker))
+            for bad_gap, commit, data in [(dict(gap, id=STEP + "4"), "123a", original),
+                                          (gap, "other", original), (gap, "123a", b"edited")]:
+                with self.assertRaises(ValueError):
+                    hosted_check.read_receipt(folder, bad_gap, commit, data)
+            (folder / "proof.lean").write_bytes(b"different")
+            with self.assertRaises(ValueError):
+                hosted_check.read_receipt(folder, gap, "123a", original)
+
+    def test_exact_value_statement_and_only_public_metadata(self):
+        row = dict(id=STEP, module="PEqualNP.Outside.V_meta_123__k7", kind="value",
+                   file="lean/PEqualNP/Outside/V_meta_123__k7.lean", template="@@VALUE@@ = @@VALUE@@",
+                   value=7, lease={"id": LEASE}, holders=["private"])
+        result = hosted_check.metadata(row)
+        self.assertEqual(result["statement"], "7 = 7")
+        self.assertEqual(set(result), {"id", "file", "module", "statement", "imports"})
+        for change in [dict(file="../file"), dict(module="Other.V_meta_123__k7")]:
+            with self.assertRaises(ValueError):
+                hosted_check.metadata(dict(row, **change))
 
 
 if __name__ == "__main__":

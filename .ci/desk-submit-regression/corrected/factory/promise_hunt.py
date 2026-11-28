@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PIPE = os.path.dirname(HERE)
 ROOT = os.path.dirname(PIPE)
 sys.path.insert(0, HERE); sys.path.insert(0, PIPE)
-import promise, ledger, racemon
+import promise, ledger, racemon, hosted_check
 LOG = os.path.join(HERE, "promise_hunt.log")
 STOP = os.path.join(HERE, "STOP")
 SCR = "/tmp/promise-hunt"
@@ -40,14 +40,8 @@ def build_check(wt, gid, r, gates, out):
     text = promise.lean_proof(gid, r["statement"], gates, out, imports=imps)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(text)
-    stmt = os.path.join(SCR, f"stmt_{gid}.txt")
-    os.makedirs(SCR, exist_ok=True)
-    open(stmt, "w").write(r["statement"])
-    rc, o = sh(f"node {PIPE}/guard.mjs {wt} {path} {','.join(imps)}", wt, 60)
-    if rc:
-        return False, "guard: " + o[-300:]
-    rc, o = sh(f"nice -n 10 node tools/check-lean.mjs {r['file']} {stmt} check", wt, 1800)
-    return ("ACCEPTED" in o and rc == 0), o[-400:]
+    rc, detail = hosted_check.verify(wt, r)
+    return rc == 0, detail
 
 
 def submit(wt, gid):
@@ -58,17 +52,25 @@ def submit(wt, gid):
         return None, "gate: " + why
     rc, o = sh(f"tools/pnp.sh next --proof-of {gid}", wt, 120)
     racemon.note_desk_pause(o)
-    if rc or "LEASE" not in o:
-        return None, "lease: " + o[-300:]
+    got = ledger.leased_unit(rc, o)
+    if got != gid or ledger.returned_lease(wt, gid):
+        if got and got != gid and not ledger.returned_lease(wt, got):
+            sh(f"tools/pnp.sh release {got} other", wt, 60)
+        return None, "no new assignment for " + gid
     ledger.append({"step": gid, "actor": "promise-hunt", "action": "leased"})
     stop = threading.Event()
 
     def beat():
         while not stop.wait(240):
-            sh(f"tools/pnp.sh beat {gid}", wt, 60)
+            if os.path.exists(STOP) or racemon.pause_left():
+                return
+            rc, detail = sh(f"tools/pnp.sh beat {gid}", wt, 60)
+            racemon.note_desk_pause(detail)
+            if rc in (3, 120):
+                return
     threading.Thread(target=beat, daemon=True).start()
     try:
-        rc, o = sh(f"nice -n 10 tools/pnp.sh check {gid}", wt, 1700)
+        rc, o = hosted_check.assigned(wt, gid)
     finally:
         stop.set()
     if rc:
@@ -99,21 +101,9 @@ def fast_submit(wt, gid, r, gates, out):
     L = racemon.prs(gid)
     if L is None or L:  # any PR, ours included: never race others, never duplicate our own
         return None, f"raced before submit: {[(x['number'], x['author']['login']) for x in (L or [])]}"
-    tok = TEMPLATE_OK + (".mono" if is_mono(r) else "")
-    if not os.path.exists(tok):
-        ok, o = build_check(wt, gid, r, gates, out)
-        if not ok:
-            return None, "check-lean: " + o[-300:]
-        open(tok, "w").write(gid + "\n")
-    else:
-        path = os.path.join(wt, r["file"])
-        imps = r.get("imports") or ["PEqualNP.Defs"]
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, "w").write(promise.lean_proof(gid, r["statement"], gates, out, imports=imps))
-        rc, o = sh(f"node {PIPE}/guard.mjs {wt} {path} {','.join(imps)}", wt, 60)
-        if rc:
-            os.remove(path)
-            return None, "guard: " + o[-300:]
+    ok, detail = build_check(wt, gid, r, gates, out)
+    if not ok:
+        return None, detail
     pr, why = submit(wt, gid)
     sh("git checkout -q --detach upstream/main", wt, 120)
     return pr, why

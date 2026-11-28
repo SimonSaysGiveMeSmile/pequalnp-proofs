@@ -56,6 +56,7 @@ sys.path.insert(1, PIPE)
 import targets  # noqa: E402
 import ledger  # noqa: E402
 import racemon  # noqa: E402
+import hosted_check  # noqa: E402
 import value as valuemod  # noqa: E402
 from run import reset  # noqa: E402  (reused: worktree reset to upstream main)
 
@@ -459,7 +460,7 @@ def value_job(t):
                 return log(id=gid, event="value_failed", why="value worktree not clean")
             log(id=gid, event="value_solve_start", wt=VALUE_WT)
             rc, out = run(["python3", os.path.join(HERE, "value.py"), "solve", gid, "--out", tl, "--json", tj,
-                           "--check", VALUE_WT, "--timeout", str(VALUE_SAT_TIMEOUT)],
+                           "--timeout", str(VALUE_SAT_TIMEOUT)],
                           cwd=HERE, timeout=VALUE_TIMEOUT, nice=True)
         secs = round(time.time() - t0)
         why = None
@@ -471,8 +472,6 @@ def value_job(t):
         k = summ.get("k")
         if rc != 0 or type(k) is not int:
             why = f"value.py rc={rc} k={k}: " + out[-300:]
-        elif "TEXT GUARD OK" not in out:
-            why = "text guard did not pass: " + out[-300:]
         elif not os.path.exists(tl):
             why = "no file written"
         else:
@@ -794,25 +793,17 @@ def work(wt, t, b, row, dry):
         with open(full, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)  # as emitted: the guard allows comments and the credit header must stay in the file
         t0 = time.time()
+        proposal = dict(row or {}, id=gid, file=path, module=module)
+        if is_value:
+            proposal.update(statement=valuemod.statement(t, t["k"]), value=t["k"], template=t["template"])
         with _heavy:
-            rc, out = run(["lake", "build", module], cwd=lean, timeout=BUILD_TIMEOUT, nice=True)
+            rc, out = hosted_check.verify(wt, proposal, timeout=BUILD_TIMEOUT)
         secs = round(time.time() - t0)
         if rc != 0:
             drop()
             err = "\n".join(l for l in out.splitlines() if "error" in l or "timeout" in l)[:800]
             back_off(gid, "broken", "build failed", b["size"])
             return log(id=gid, outcome="build_failed", secs=secs, err=err or out[-400:])
-        imps = (row.get("imports") if row else None) or t.get("imports")
-        try:
-            imps = json.loads((imps or "[]").replace("'", '"')) if isinstance(imps, str) else (imps or [])
-        except Exception:
-            imps = ["PEqualNP.Defs"]
-        rc, out = run(["node", os.path.join(PIPE, "guard.mjs"), wt, full, ",".join(imps) or "PEqualNP.Defs"],
-                      cwd=wt, timeout=60)
-        if rc != 0:
-            drop()
-            back_off(gid, "broken", "guard refused", b["size"])
-            return log(id=gid, outcome="guard_refused", out=out[-600:])
         log(id=gid, outcome="built", secs=secs, size=b["size"], bound=t["bound"], dry=dry)
         if dry:
             drop()
@@ -905,7 +896,7 @@ def work(wt, t, b, row, dry):
         hb = threading.Thread(target=beat, daemon=True)
         hb.start()
         try:
-            rc, out = pnp(wt, ["check", gid], timeout=CHECK_TIMEOUT, nice=True)
+            rc, out = hosted_check.assigned(wt, gid)
             if rc != 0 or "it builds" not in out:
                 holding = False
                 gone = rc == 3  # still_open: the step is no longer open (proved or withdrawn meanwhile)
@@ -986,7 +977,7 @@ def cycle(opts):
     wmap, rows = weights(GAPS)
     on_main = files_on_main()
     state = load_state()
-    if not opts["select"]:  # a few new expr tables per cycle (Lean), never in --select
+    if opts.get("local_expr_tables") and not opts["select"]:
         prefetch_expr(list(rows.values()), on_main, state)
     tlist = targets.load_targets(GAPS, notgate=True)  # never runs Lean: expr rows come from the cache
     best = load_best(opts["best"])
@@ -1055,6 +1046,7 @@ def main(argv):
     def opt(name, default):
         return argv[argv.index(name) + 1] if name in argv else default
     opts = {"once": "--once" in argv, "dry": "--dry" in argv, "select": "--select" in argv,
+            "local_expr_tables": "--local-expr-tables" in argv,
             "no_refresh": "--no-refresh" in argv, "interval": float(opt("--interval", 60)),
             "best": opt("--best", BEST), "max_rows": int(opt("--max-rows", 6)),
             "min_refresh": float(opt("--min-refresh", 120))}
