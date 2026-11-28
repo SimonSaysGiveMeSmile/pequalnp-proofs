@@ -1,9 +1,9 @@
-name: Check 58 signed lower bounds for 48737
+name: Check symmetry and signed-subcube lower bounds for 48737
 
 on:
   push:
     branches:
-      - ci/signed-prices48737
+      - ci/symmetric-subcubes48737
     paths: ['lean/PEqualNP/Outside/L_meta_48737.lean', '.github/workflows/verify-circuit48737.yml']
 
 concurrency:
@@ -48,7 +48,7 @@ jobs:
         working-directory: lean
         run: lake build checklemma PEqualNP.Defs
 
-      - name: Check the circuit comparison by inverter count
+      - name: Verify the signed-subcube circuit comparison
         env:
           LEAN_NUM_THREADS: "1"
         working-directory: lean
@@ -59,7 +59,7 @@ jobs:
             while sleep 80; do
               elapsed=$(( $(date +%s) - start ))
               memory=$(awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo)
-              last=$(grep -Eo '(gcheck[0-9]+p[0-9]+(And|Or|Wire[0-5])?|fit[0-9]+|signedGrade|boundsOK|sg[123](face[123]part[0-9]+(Test)?|cut[123])|face[123]part[0-9]+(Test|Bound)?|minorRowsOk|extraRowsOK|newPart[0-9]+OK|diagPart[0-9]+OK|theGrades[123]|witness_mono)' "$RUNNER_TEMP/density.log" 2>/dev/null | tail -n 1 || true)
+              last=$(grep -Eo '(namespace (Shape[0-9]+(Images)?|Through[345]|Root)|theorem (roots|block[0-9]+|allNodes|covered|geometry|targets|lower|sound)|error: .{0,190})' "$RUNNER_TEMP/density.log" | tail -1 || true)
               if [ -n "$last" ]; then
                 printf '::notice title=Most recent Lean search declaration::%s\n' "$last"
               fi
