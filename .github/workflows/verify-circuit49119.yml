@@ -1,9 +1,9 @@
-name: Check all twelve coordinate faces for 49119
+name: Check signed input restrictions for 49119
 
 on:
   push:
     branches:
-      - ci/extremal-faces49119
+      - ci/identified-cubes49119
     paths: ['lean/PEqualNP/Outside/L_meta_49119.lean', '.github/workflows/verify-circuit49119.yml']
 
 concurrency:
@@ -50,7 +50,7 @@ jobs:
 
       - name: Check the circuit comparison by inverter count
         env:
-          LEAN_NUM_THREADS: "2"
+          LEAN_NUM_THREADS: "1"
         working-directory: lean
         run: |
           set -o pipefail

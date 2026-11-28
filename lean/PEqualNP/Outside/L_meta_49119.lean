@@ -1,5 +1,8 @@
 import PEqualNP.Defs
 
+-- The three-input majority minor and its four-binary-gate lower bound follow TSGut, L-meta-45698 (#56494).
+-- We independently generate the input embeddings in this table.
+
 -- The graded finite search and its soundness proof adapt isavita’s L-meta-49117 (#56408).
 -- The upper bound uses Sheldon Liu’s L-meta-12126 (#16354). We recompute the masks and restriction prices for this table.
 -- Other checked sources for the numerical face bounds: 42054, 42086, 42438, 44508, 44558, 44810, 44890.
@@ -2988,9 +2991,9 @@ def FULL : ℕ := 2 ^ NN - 1
 def TG : ℕ := 0xfffefffefffefffefffbfff7ffefffefffeb6fffdfff7ffefffedfffd6fffb6ef7fbfdffdd7ffff5ffffdffffdffff7feffdffffbff76ffffeffffddffb7ffff5ffffefffff7fffffee8e888e8a0a880
 def kmGroup0 : Array Nat := #[0x0, 0x2dbe2dbe2dbefffe2b78aef7ffe15defffe162afc55f7ffe157e5fffc612f92e17fbfc4bc109448425141ffffc25287feffc25293ff76ffffe12949dffb7ffff5ffffefffff7ffffaaaaaaaaaaaaaaaa, 0x56e656e6fffe56e6559bfff2ae6fffe2ae6325f4dfff2fa6fffe1fffd0fff862f11bfcbcdc128ac5ffffc4a2d1ffff128ffdffff89476ffffeffffc1ffb1295444a5c4fffff7ffffcccccccccccccccc, 0x0, 0x9b5afffe9b5a9b5afffa79d4f3afffefffe80fffd2ad4adafffed15742fffb04f7f915375d7ffff09349093491ffff7fe491ffffbff0649928ffffdc9237ffff5ffffe49ca47fffff0f0f0f0f0f0f0f0, 0x0, 0x0, 0x0, 0xfffee36ce36ce36cfffbfff7ffef32cf32ca4fffdfff7ffef2cc9e5994fffb6e63b1b9d59d7ffff5ffffdffffd1ce44708e1ffffbff708e1c8ffffddff8473845ffffefffff47390ff00ff00ff00ff00, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]
 def kmGroup1 : Array Nat := #[0x0, 0xfffefffefffefffef8c3e187c30fc30fc30a4fffdfff7ffefffedfffd6f98248a5c221e61d7ffff5ffffdffffdffff7feffde0f83c000f01f0ffffddffb7ffff1e0f80f07c0783e0ffff0000ffff0000, 0x0, 0x1ffffffffffffffffffffffffffffffffffffffffffcfffffff1fffe3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd3fff4cfffffffffffffffffffffffffffff3333ffff, 0x1fffffffffffffffffffeeadffffffffffffffffff74dffffffffffffff5aaf9ffffffffffbfffffff7de7ffffffffffffffff7bbfffbfffffffbddfff7ffffffbffffffbdcffffff33ff33ff33ff33ff, 0x1fffffffffffffffffffeeefffffffffffffffffff75fffffffffffffff5affbffffffffffbfffffff7de7ffffffffffffffff7bbfffffffffffbddffffffffffffffffffffffffffbbffbbffbbffbbff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1ffffffffffffd241fffffffea21ffff6a21f9fffffffea81fffff55039fffff1f90503fffefffffbfffffda697fffff69ed3fffffb4cded5abfffff3da6f6b65fdad63ed6b1f6b595555555555555555, 0x0, 0x1ffffffffffffd6e7fffffffeae7ffff6ae7fbfffffffefa7fffffffff9fffff3f91ffffffefffffffffffda6d7fffff69ffffffffb4ffffffffffff3ffff6b75fdade7ffffffffffdddddddddddddddd, 0x0]
-def kmGroup2 : Array Nat := #[0x1ffffffffffffdb5bfffffffef3bfffffffff9fffffffeadbfffff5577bfffff5fffd17fffffffffbfffffdb697fffffffed3fffffffcfeddabffffffda7fffffffffffedeb5ffffff5f5f5f5f5f5f5f5, 0x0, 0xfffefffefffefffefffbfff7ffefffefffeb6fe01fc07f00ff009fe014fe0248c603c1f81d7ffff5ffffdffffdffff7feffdffffbff76ffffeff8001e007fc001ff000ff8007fc00ffffffff00000000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1ffff67affffffffffffffffffffffffffffff6e5ffffffff374f3ffffffffffffffffffff7dfecffffffffffff7f6fdfffffffffffffffffffbfb7efffddfd9fffffffffffffffff0f0fffff0f0fffff, 0x1ffff6fbffffffffffffffffffffffffffffff6efffffffff377f7ffffffffffffffffffff7dfecffffffffffff7f6fffffffffffffffffffffbfb7ffffffffffffffffffffffffffafafffffafafffff, 0x0, 0x0, 0x1ffffffffffffffffffffffffe31fffffe31fdffffffffffffffffffffffffff9fdc723ffffffffffffffffffffffffffffffffffff4cdfd5fbffffffffffffffffafe3fd7f1febf9ffff5555ffff5555, 0x103ff03ff03ff03ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff87fffe1fffe1fffe1fff87f0ffffffffffffffffffffffffffffffffffffffffffffff0000ffffffffffff, 0x12fff2fff2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8ffffe3ffffffffe3fffffffffffffffffffffffffffffffffffffffffffffffffffffaaaaffffffffffff]
-def kmGroup3 : Array Nat := #[0x157ff57ffffff57ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97ffffffffe5ffffffff97ffffffffffffffffffffffffffffffffffffffffffffffffccccffffffffffff, 0x0, 0x19bffffff9bff9bfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe9fffe9fffffffffff4fffffffffffffffffffffffffffffffffffffffffffffff0f0ffffffffffff, 0x0, 0x0, 0x0, 0x1ffffe3ffe3ffe3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1fffc7f8ffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffff, 0x1ffffffffa919fffffffea8cffff5519ffffcfffff40cffff5019f2032f50a79f0ffc13ffe3fffffbb5507fffffb5a1fffda3b5a0fffabdab43dad0ffb44fffffbfffffdad0ded6853333333333333333, 0x1ffffffffadbffffffffeaefffff55dfffffdfffff55fffff557fffffef52ffbf1fffffffe3ffffffb5547fffffb5a9ffffffb5a9ffffffffffdad4ffffffffffffffffffffffffffbbbbbbbbbbbbbbbb, 0x0, 0x0, 0x1ffffffffbb5bfffffffef9dffffffffffffcfffff6adfffffffff3576fffff9ffffd17fffffffffbb7597ffffffffffffdb3fffffffafdbb6bffffffb67fffffffffffdbdadffffff3f3f3f3f3f3f3f3, 0x0, 0x1ffffffffffffffffffffffffffffffffffffffffffffff81fffffff03dfffff9ff07c3fffffffffffffffffffffffffffffffffffffffffffffffff3fa6fff65fffd63ffeb1fff59ffffffff55555555, 0x0]
-def kmGroup4 : Array Nat := #[0x1ffffffffeb7dffffffffffffffff73dffffefffffffffffff2ddfe5bbfffffff6ffdbbffffffffffffffffffffbde5fffde3ffffffffbdebcbffffffffcffffffffffffffffef795ff33ff33ff33ff33, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1ffffffffffffffffffffe9cfffffd39ffffefffffffffffffffffffffff9a7dfaffe33fffffffffffffffffffffffffffffff5f8fffabfabf3ffffffffffffffbffffffafcdfd7e5ffff3333ffff3333, 0x0, 0x0, 0x1ffffffffffffffff795ffffffffffffffffff7a6ffffffffffffffffff3a9cfffffffffffbfbef9fffffffffffffffffffffef7bfdfffffffff7bdefffffffffbef79fffffffffff0fff0fff0fff0fff, 0x1ffffffffffffffff7b7ffffffffffffffffff7afffffffffffffffffff3afdfffffffffffbfbef9fffffffffffffffffffffef7bfffffffffff7bdffffffffffffffffffffffffffafffafffafffafff, 0x0, 0x0]
+def kmGroup2 : Array Nat := #[0x1ffffffffffffdb5bfffffffef3bfffffffff9fffffffeadbfffff5577bfffff5fffd17fffffffffbfffffdb697fffffffed3fffffffcfeddabffffffda7fffffffffffedeb5ffffff5f5f5f5f5f5f5f5, 0x0, 0xfffefffefffefffefffbfff7ffefffefffeb6fe01fc07f00ff009fe014fe0248c603c1f81d7ffff5ffffdffffdffff7feffdffffbff76ffffeff8001e007fc001ff000ff8007fc00ffffffff00000000, 0x0, 0x1fffffffffffff36dffffffffffffffffb2dfdfffffffffffffffff59bdfffffffbb5bbfffffffffffffffffffffffff79ef3ffffffffdef5ebffffffffef7be5ffffffffffff7bd9ff55ff55ff55ff55, 0x0, 0x0, 0x0, 0x1ffff67affffffffffffffffffffffffffffff6e5ffffffff374f3ffffffffffffffffffff7dfecffffffffffff7f6fdfffffffffffffffffffbfb7efffddfd9fffffffffffffffff0f0fffff0f0fffff, 0x1ffff6fbffffffffffffffffffffffffffffff6efffffffff377f7ffffffffffffffffffff7dfecffffffffffff7f6fffffffffffffffffffffbfb7ffffffffffffffffffffffffffafafffffafafffff, 0x0, 0x0, 0x1ffffffffffffffffffffffffe31fffffe31fdffffffffffffffffffffffffff9fdc723ffffffffffffffffffffffffffffffffffff4cdfd5fbffffffffffffffffafe3fd7f1febf9ffff5555ffff5555, 0x103ff03ff03ff03ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff87fffe1fffe1fffe1fff87f0ffffffffffffffffffffffffffffffffffffffffffffff0000ffffffffffff, 0x12fff2fff2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8ffffe3ffffffffe3fffffffffffffffffffffffffffffffffffffffffffffffffffffaaaaffffffffffff]
+def kmGroup3 : Array Nat := #[0x157ff57ffffff57ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97ffffffffe5ffffffff97ffffffffffffffffffffffffffffffffffffffffffffffffccccffffffffffff, 0x0, 0x19bffffff9bff9bfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe9fffe9fffffffffff4fffffffffffffffffffffffffffffffffffffffffffffff0f0ffffffffffff, 0xfffefffefffefffefffbfff7ffefffefffeb6fffdfff7ffefffedfffd6ff8248e7c3e1fe1d7ffff5ffffdffffdffff7feffdffffbff76ffffeffffddffb7ffff1fff80fffc07ffe0ffffffffffff0000, 0x0, 0x0, 0x1ffffe3ffe3ffe3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1fffc7f8ffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffff, 0x1ffffffffa919fffffffea8cffff5519ffffcfffff40cffff5019f2032f50a79f0ffc13ffe3fffffbb5507fffffb5a1fffda3b5a0fffabdab43dad0ffb44fffffbfffffdad0ded6853333333333333333, 0x1ffffffffadbffffffffeaefffff55dfffffdfffff55fffff557fffffef52ffbf1fffffffe3ffffffb5547fffffb5a9ffffffb5a9ffffffffffdad4ffffffffffffffffffffffffffbbbbbbbbbbbbbbbb, 0x0, 0x0, 0x1ffffffffbb5bfffffffef9dffffffffffffcfffff6adfffffffff3576fffff9ffffd17fffffffffbb7597ffffffffffffdb3fffffffafdbb6bffffffb67fffffffffffdbdadffffff3f3f3f3f3f3f3f3, 0x0, 0x1ffffffffffffffffffffffffffffffffffffffffffffff81fffffff03dfffff9ff07c3fffffffffffffffffffffffffffffffffffffffffffffffff3fa6fff65fffd63ffeb1fff59ffffffff55555555, 0x0]
+def kmGroup4 : Array Nat := #[0x1ffffffffeb7dffffffffffffffff73dffffefffffffffffff2ddfe5bbfffffff6ffdbbffffffffffffffffffffbde5fffde3ffffffffbdebcbffffffffcffffffffffffffffef795ff33ff33ff33ff33, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1ffffffffffffffffffffe9cfffffd39ffffefffffffffffffffffffffff9a7dfaffe33fffffffffffffffffffffffffffffff5f8fffabfabf3ffffffffffffffbffffffafcdfd7e5ffff3333ffff3333, 0x0, 0x0, 0x1ffffffffffffffff795ffffffffffffffffff7a6ffffffffffffffffff3a9cfffffffffffbfbef9fffffffffffffffffffffef7bfdfffffffff7bdefffffffffbef79fffffffffff0fff0fff0fff0fff, 0x1ffffffffffffffff7b7ffffffffffffffffff7afffffffffffffffffff3afdfffffffffffbfbef9fffffffffffffffffffffef7bfffffffffff7bdffffffffffffffffffffffffffafffafffafffafff, 0x0, 0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9ffc7e3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe3ffff1ffff9ffffffffffff5555]
 def kmGroup5 : Array Nat := #[0x0, 0x11cffffffffffffff19fc63f8c7ffffffffffffffffffffffffffffffffffffffffffffffffb8fffee3ffee3ffffffffffffee3ffdc79ffffffffffffffffffffffffffffffffffff00ff00ffffffffff, 0x13dffffffffffffff3bfcefffffffffffffffffffffffffffffffffffffffffffffffffffffb9fffee7fffffffffffffffffee7ffffffffffffffffffffffffffffffffffffffffffaaffaaffffffffff, 0x15effffffffffffff5dfffffaefffffffffffffffffffffffffffffffffffffffffffffffffbaffffffffeebfffffffffffffffffdd7fffffffffffffffffffffffffffffffffffffccffccffffffffff, 0x0, 0x19ffffffffffffffffffe7bfcf7fffffffffffffffffffffffffffffffffffffffffffffffffffffef3ffef3ffffffffffffffffffff9fffffffffffffffffffffffffffffffffffff0fff0ffffffffff, 0x0, 0x0, 0x0, 0x1ffffffffffffffffffffffffffffffffffffffffffccffffff19ffe33ffea7dfcfffd3ffffffffffffffffffffffffffffffffffffffffffffffd0fff44fffffbfffffffd0dffe85ffffffff33333333, 0x0, 0x0, 0x0, 0x0, 0x0]
 def kmGroup6 : Array Nat := #[0x0, 0x0, 0x1fffffffffffffffff9ffe3ffc7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe3fffc79ffffffffffffffffffffffffffffffffffffffff00ffffffffff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1ffff64a5ffffffff6117fffffff304530457f6a4bfffffff35453fffff3214ff0817ffffe2db0c9fffffffffff6c69db1fff6c69ed8f9fffffb6346bffddb199b6c697fffffdb1a30f0f0f0f0f0f0f0f]
 def kmGroup7 : Array Nat := #[0x1ffff6dbfffffffff6b7ffffffff35dfffff7f6afffffffff357f7fffff32fdff1fffffffe3db4c9fffffffffff6d69ffffff6d69ffffffffffb6b4ffffffffffffffffffffffffffafafafafafafafaf, 0x1ffff76e7ffffffff759ffffffffffff3ae77f7f4ffffffffffff3ffffffffcfff91ffffffedb8edfffffffffffffffdb9fffffffedcfffffffffffebfffdb9ddf6e7d7ffffffffffcfcfcfcfcfcfcfcf, 0x0, 0x0, 0x1007f007f007f007f00fc01f803f003f003f49fffffffffffffffffffffffffffffffffffee801ffe007fe007fe00ff8030fe00ffc0199001ffffffffffffffffffffffffffffffff00000000ffffffff, 0x12dff2dff2dffffff2bfcaffffff15ffffff5ffffffffffffffffffffffffffffffffffffef895ffe257ffffffe25fffffffe25ffffffffffffffffffffffffffffffffffffffffffaaaaaaaaffffffff, 0x156ff56ffffff56ff55fffffaaffffff2aff7bffffffffffffffffffffffffffffffffffffe929fffffffe4a7ffffff92bfffffffc95fffffffffffffffffffffffffffffffffffffccccccccffffffff, 0x1ffffe7edffffffffffffffffffff36df36dffffffffffffff7cdbfffffffffff6bb7ffffffffffffffffffffff7ceddf1fffffffffff9fffffffffffffddf39dfffffffffffdf3b3ff0fff0fff0fff0f, 0x19b7fffff9b7f9b7ffffe79fcf3fffffffffc9ffffffffffffffffffffffffffffffffffffffffffe937fe937fffffffff4fffffffff9f499fffffffffffffffffffffffffffffffff0f0f0f0ffffffff, 0x0, 0x0, 0x0, 0x1ffffe37fe37fe37fffffffffffff33ff33fedfffffffffffffffffffffffffffffffffffffffffffffffffffff1cffc738ffffffffff98e1ffffffffffffffffffffffffffffffffff00ff00ffffffff, 0x0, 0x0]
@@ -3004,7 +3007,13 @@ def kmGroup14 : Array Nat := #[0x15ef7ffffffffffff5ddffffaef7ffffffffff5f6ffffaf
 def kmGroup15 : Array Nat := #[0x0, 0x0, 0x1ffffffffab9ffffffffffffffffffffffffffffff4cfffff531ff263effffffffffffffff7fffffbbfd1ffffffbfa7fffda7ffffffffffffffdfd3ffb4cfffffffffffffffffffff3333ffff3333ffff, 0x1ffffffffafbffffffffffffffffffffffffffffff5dfffff577fffffeffffffffffffffff7ffffffbfd5ffffffbfafffffffffffffffffffffdfd7ffffffffffffffffffffffffffbbbbffffbbbbffff, 0x1fffffffffffffffff9ffffffffffc7ffc7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffecfffd9f9fffffffffffffffffffffffffffffffffffffff0f0fffffffff, 0x0, 0x1ffffffffbbdffffffffffffffffffffffffffffff6effffffffff377effffffffffffffffffffffbbfd9fffffffffffffdb7ffffffffffffffffffffb6fffffffffffffffffffffff3f3fffff3f3ffff, 0x0, 0x0, 0x0, 0x1ffffffffebfffffffffffffffffffffffffffffffffffffff3dffe7bffffffffffffffffffffffffffffffffffbfe7fffde7ffffffffffffffffffffffcfffffffffffffffffffffff33ffffff33ffff, 0x0, 0x0, 0x0, 0x0]
 def kmGroup16 : Array Nat := #[0x1ffffffffffffffffffffffffffffffffffffffe27fc9ff13fffffffffffe8ed9ffffffffffffffffffffffffffffffffffffffffffffffffffff8de7e3ffffffbff18fff8c7fffffffffffff00ff00ff]
 def kmAll : Array (Array Nat) := #[kmGroup0, kmGroup1, kmGroup2, kmGroup3, kmGroup4, kmGroup5, kmGroup6, kmGroup7, kmGroup8, kmGroup9, kmGroup10, kmGroup11, kmGroup12, kmGroup13, kmGroup14, kmGroup15, kmGroup16]
-def kz (Z : Nat) : Nat := let h := (Z % 64 + 26*(Z / 64)) % 241; (kmAll[h/15]?.getD #[])[h%15]?.getD 0
+def cubeMaskGroup0 : Array Nat := #[0xa0aa0a0, 0x44008800440088, 0x1010101020202020, 0xf00000000000f00, 0xcc00000000cc, 0xf0000f00000000, 0x202080802020808, 0x3300000000330000, 0x50500000a0a0, 0x50a050a0, 0x202020220202020, 0xaa0000000000aa]
+def cubeMaskGroup1 : Array Nat := #[0x404080804040808, 0x3300000000003300, 0x55000000aa00, 0x484800004848, 0x50005000a000a0, 0xf00000f00000000, 0x44448888, 0x60606060, 0xcc000000330000, 0x2200220000220022, 0xa00000a0a00000a, 0x448800004488]
+def cubeMaskGroup2 : Array Nat := #[0x5500aa00, 0x3030000000003030, 0xc0c000000000c0c, 0xf00000000000f0, 0x222200008888, 0xcc330000, 0x4200420042004200, 0xf00f00000000, 0xa0a000000000a0a, 0xcc0000000000cc, 0x3000300000300030, 0xaa0000aa]
+def cubeMaskGroups : Array (Array Nat) := #[cubeMaskGroup0, cubeMaskGroup1, cubeMaskGroup2]
+def kz (Z : Nat) : Nat := if Z < 4096 then (let h := (Z % 64 + 26*(Z / 64)) % 241; (kmAll[h/15]?.getD #[])[h%15]?.getD 0) else
+  let i := Z-4096
+  Nat.xor FULL ((cubeMaskGroups[i/12]?.getD #[])[i%12]?.getD 0)
 def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.xor (kz Z) FULL)
 def fz (Z : ℕ) : ℕ := Nat.land FPM (Nat.xor (kz Z) FULL)
 def mz (Z : ℕ) : ℕ := Nat.lor (Nat.lor (lz Z) (fz Z)) (Nat.shiftLeft (lz Z) NN)
@@ -5221,11 +5230,354 @@ set_option maxHeartbeats 0 in
 lemma sg1face3part2Test : face3part2.all (gradeTest 1 cut2) = true := by decide +kernel
 lemma sg1face3part2 : ∀ e ∈ face3part2, HasGrade 1 (gradedRow 1 e) := addGrades face3part2Bound sg1cut2 sg1face3part2Test
 lemma sg1cut3 : ∀ e ∈ cut3, HasGrade 1 (gradedRow 1 e) := joinGrades (joinGrades sg1face3part0 (joinGrades sg1face3part1 sg1face3part2)) sg1cut2
-def table1 := pr (cut3.map (gradedRow 1)) 0
+namespace InversionFree
+def bitsAt : List ℕ → ℕ → ℕ
+  | [], _ => 0
+  | i :: is, x => Nat.bit (x.testBit i) (bitsAt is x)
+
+lemma bitsAt_zero (is : List ℕ) : bitsAt is 0 = 0 := by
+  induction is with
+  | nil => simp [bitsAt,op]
+  | cons i is ih => simp [bitsAt, ih, Nat.bit]
+
+lemma bitsAt_xor (is : List ℕ) (a b : ℕ) : bitsAt is (a ^^^ b) = bitsAt is a ^^^ bitsAt is b := by
+  induction is with
+  | nil => simp [bitsAt,op]
+  | cons i is ih => simp only [bitsAt, Nat.testBit_xor, Nat.xor_bit, ih]
+
+lemma bitsAt_op (is : List ℕ) (d : Bool) (a b : ℕ) : bitsAt is (op d a b) = op d (bitsAt is a) (bitsAt is b) := by
+  cases d <;> induction is with
+  | nil => simp [bitsAt,op]
+  | cons i is ih =>
+      simp only [op, Bool.cond_false, Bool.cond_true, bitsAt, Nat.land_bit, Nat.lor_bit,
+        Nat.testBit_and, Nat.testBit_or] at ih ⊢
+      rw [ih]
+
+def wireOptions (ws : List ℕ) : List ℕ :=
+  ws.flatMap (fun a => ws.flatMap (fun b => [a &&& b, a ||| b]))
+
+lemma mem_wireOptions {ws : List ℕ} {a b : ℕ} (ha : a ∈ ws) (hb : b ∈ ws) (d : Bool) :
+    op d a b ∈ wireOptions ws := by
+  rw [wireOptions, List.mem_flatMap]
+  refine ⟨a,ha, List.mem_flatMap.2 ⟨b,hb,?_⟩⟩
+  cases d <;> simp [op]
+
+def InvClosed (m : ℕ) (S : List ℕ) : Prop := ∀ x ∈ S, x ^^^ m ∈ S
+
+lemma closed_extend {m : ℕ} {S : List ℕ} (cl : InvClosed m S) (y : ℕ) :
+    InvClosed m (y :: (y ^^^ m) :: S) := by
+  intro x hx
+  rcases List.mem_cons.1 hx with rfl | hx
+  · simp
+  rcases List.mem_cons.1 hx with rfl | hx
+  · simp [Nat.xor_assoc]
+  exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (cl x hx))
+
+def winPair (m T a b : ℕ) : Bool :=
+  (a &&& b == T) || (a ||| b == T) || (a &&& b == T ^^^ m) || (a ||| b == T ^^^ m)
+
+def oneMore (m T : ℕ) (S : List ℕ) : Bool :=
+  S.any fun a => S.any fun b => winPair m T a b
+
+lemma oneMore_hit {m T a b : ℕ} {S : List ℕ} (ha : a ∈ S) (hb : b ∈ S) (d : Bool)
+    (hit : op d a b = T ∨ op d a b ^^^ m = T) : oneMore m T S = true := by
+  have eq : op d a b = T ∨ op d a b = T ^^^ m := hit.imp_right fun h => by simp [← h]
+  unfold oneMore
+  refine List.any_eq_true.2 ⟨a,ha,List.any_eq_true.2 ⟨b,hb,?_⟩⟩
+  rcases eq with eq | eq <;> cases d <;> simp_all [op,winPair]
+
+def cleanWire (m y : ℕ) : ℕ := min y (y ^^^ m)
+lemma cleanWire_cases (m y : ℕ) : cleanWire m y = y ∨ cleanWire m y = y ^^^ m := by
+  unfold cleanWire
+  rw [Nat.min_def]
+  split <;> simp
+
+def cleanOptions (m : ℕ) (S : List ℕ) :=
+  ((wireOptions S).map (cleanWire m)).eraseDups
+
+lemma cleanInOptions {m a b : ℕ} {S : List ℕ} (ha : a ∈ S) (hb : b ∈ S) (d : Bool) :
+  cleanWire m (op d a b) ∈ cleanOptions m S := by
+  simp only [cleanOptions,List.mem_eraseDups,List.mem_map]
+  exact ⟨_,mem_wireOptions ha hb d,rfl⟩
+
+def shortScan (m T : ℕ) : ℕ → List ℕ → Bool
+  | 0, S => S.contains T
+  | 1, S => S.contains T || oneMore m T S
+  | k+2, S => S.contains T || (cleanOptions m S).any (fun y =>
+      !S.contains y && shortScan m T (k+1) (y :: (y ^^^ m) :: S))
+
+lemma shortScan_mem {m T : ℕ} {S : List ℕ} (h : T ∈ S) (k : ℕ) : shortScan m T k S = true := by
+  cases k with
+  | zero => simp [shortScan,h]
+  | succ k => cases k <;> simp [shortScan,h]
+
+lemma clean_covered {m y : ℕ} {S : List ℕ} (cl : InvClosed m S)
+    (h : cleanWire m y ∈ S) : y ∈ S := by
+  rcases cleanWire_cases m y with e | e <;> rw [e] at h
+  · exact h
+  · simpa using cl _ h
+
+lemma clean_ext_mem (m y : ℕ) (S : List ℕ) :
+    y ∈ cleanWire m y :: (cleanWire m y ^^^ m) :: S := by
+  rcases cleanWire_cases m y with h | h <;> simp [h]
+
+lemma Steps.projectShort {m T q u A} (st : Steps m T q u A) (rows : List ℕ) :
+    ∀ (S : List ℕ) (k : ℕ), InvClosed (bitsAt rows m) S →
+      (∀ x ∈ A, bitsAt rows x ∈ S) → q ≤ k + u → shortScan (bitsAt rows m) (bitsAt rows T) k S = true := by
+  induction st with
+  | done h => intro S k _ cover _; exact shortScan_mem (cover _ h) k
+  | @un q u A a ha h ih =>
+    intro S k cl cover cap
+    apply ih S k cl _ (by omega)
+    intro x hx
+    rcases hx with rfl | hx
+    · rw [bitsAt_xor]; exact cl _ (cover a ha)
+    · exact cover _ hx
+  | @bi q u A d a b ha hb h ih =>
+    intro S k cl cover cap
+    let mask := bitsAt rows m
+    let v := op d (bitsAt rows a) (bitsAt rows b)
+    let y := cleanWire mask v
+    have ev : bitsAt rows (op d a b) = v := bitsAt_op _ _ _ _
+    by_cases used : y ∈ S
+    · apply ih S k cl _ (by omega)
+      intro x hx
+      rcases hx with rfl | hx
+      · rw [ev]; exact clean_covered cl used
+      · exact cover _ hx
+    · have sign := h.signCount
+      have cov : ∀ x ∈ insert (op d a b) A, bitsAt rows x ∈ y :: (y ^^^ mask) :: S := by
+        intro x hx
+        rcases hx with rfl | hx
+        · rw [ev]; exact clean_ext_mem _ _ _
+        · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (cover x hx))
+      cases k with
+      | zero => omega
+      | succ k =>
+        have child := ih _ k (closed_extend cl y) cov (by omega)
+        cases k with
+        | zero =>
+          simp only [shortScan,List.contains_iff_mem,List.mem_cons] at child
+          simp only [shortScan,Bool.or_eq_true,List.contains_iff_mem]
+          rcases child with e | e | e
+          · right; apply oneMore_hit (cover _ ha) (cover _ hb) d
+            rcases cleanWire_cases mask v with ee | ee <;> dsimp [y] at e <;> rw [ee] at e
+            · exact Or.inl e.symm
+            · exact Or.inr e.symm
+          · right; apply oneMore_hit (cover _ ha) (cover _ hb) d
+            rcases cleanWire_cases mask v with ee | ee <;> dsimp [y] at e <;> rw [ee] at e
+            · exact Or.inr e.symm
+            · exact Or.inl (by simpa [v,mask] using e.symm)
+          · exact Or.inl e
+        | succ k =>
+          simp only [shortScan,Bool.or_eq_true,List.any_eq_true,Bool.and_eq_true]
+          exact Or.inr ⟨y,cleanInOptions (cover _ ha) (cover _ hb) d, by simpa using used,child⟩
+
+lemma shortScan_split {m T k : ℕ} {S cover : List ℕ} (hT : T ∉ S)
+    (hc : (cleanOptions m S).all (fun y => S.contains y || cover.contains y) = true)
+    (reject : ∀ y ∈ cover, shortScan m T (k+1) (y :: (y ^^^ m) :: S) = false) :
+    shortScan m T (k+2) S = false := by
+  simp only [shortScan, Bool.or_eq_false_iff, List.any_eq_false]
+  constructor
+  · simpa using hT
+  · intro y hy hnew
+    have cases := List.all_eq_true.1 hc y hy
+    simp only [Bool.or_eq_true, List.contains_iff_mem] at cases
+    rcases cases with old | h
+    · simp [old] at hnew
+    · simp [reject y h] at hnew
+
+def smallBank : List Nat := [0, 255, 170, 85, 204, 51, 240, 15]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first0 : shortScan 255 23 2 (3 :: (3 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first1 : shortScan 255 23 2 (5 :: (5 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first2 : shortScan 255 23 2 (10 :: (10 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first3 : shortScan 255 23 2 (12 :: (12 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first4 : shortScan 255 23 2 (17 :: (17 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first5 : shortScan 255 23 2 (34 :: (34 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first6 : shortScan 255 23 2 (48 :: (48 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first7 : shortScan 255 23 2 (63 :: (63 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first8 : shortScan 255 23 2 (68 :: (68 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first9 : shortScan 255 23 2 (80 :: (80 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first10 : shortScan 255 23 2 (95 :: (95 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma first11 : shortScan 255 23 2 (119 :: (119 ^^^ 255) :: smallBank) = false := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem forbidsMajority : shortScan 255 23 3 smallBank = false := by
+  apply shortScan_split (cover := [3, 5, 10, 12, 17, 34, 48, 63, 68, 80, 95, 119]) (by decide +kernel) (by decide +kernel)
+  intro y hy
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hy
+  rcases hy with h | h | h | h | h | h | h | h | h | h | h | h
+  · subst y; exact first0
+  · subst y; exact first1
+  · subst y; exact first2
+  · subst y; exact first3
+  · subst y; exact first4
+  · subst y; exact first5
+  · subst y; exact first6
+  · subst y; exact first7
+  · subst y; exact first8
+  · subst y; exact first9
+  · subst y; exact first10
+  · subst y; exact first11
+def sampleOK (z : ℕ) (rows : List ℕ) : Bool :=
+  (bitsAt rows (mz z) == 255) && (bitsAt rows (tz z) == 23) &&
+  (rawL []).all (fun w => smallBank.contains (bitsAt rows (w &&& mz z)))
+
+lemma majoritySampleGrade {z : ℕ} {rows : List ℕ} (check : sampleOK z rows = true) (t : ℕ) :
+    HasGrade t (z,4) := by
+  simp only [sampleOK,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.contains_iff_mem] at check
+  obtain ⟨⟨hm,ht⟩,hw⟩ := check
+  have fixed : smallBank.all (fun w => smallBank.contains (w ^^^ 255)) = true := by decide +kernel
+  have cl : InvClosed (bitsAt rows (mz z)) smallBank := by
+    rw [hm]
+    intro x hx
+    exact List.contains_iff_mem.1 (List.all_eq_true.1 fixed x hx)
+  intro q u _ hq st
+  change q < 4+u at hq
+  change Steps (mz z) (tz z) q u (C (mz z) (WZ [] z)) at st
+  have cover : ∀ x ∈ C (mz z) (WZ [] z), bitsAt rows x ∈ smallBank := by
+    intro x hx
+    rcases hx with ⟨w,hw0,rfl⟩ | h
+    · exact hw w hw0
+    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h
+      rcases h with rfl | rfl
+      · rw [bitsAt_zero]; decide
+      · rw [hm]; decide
+  have done := Steps.projectShort st rows smallBank 3 cl cover (by omega)
+  rw [hm,ht,forbidsMajority] at done
+  contradiction
+
+def minorPart0 : List (ℕ × List ℕ) := [(1, [62, 54, 46, 38, 30, 22, 14, 6]), (2, [61, 57, 53, 49, 45, 41, 37, 33]), (4, [59, 57, 51, 49, 27, 25, 19, 17]), (8, [55, 53, 51, 49, 7, 5, 3, 1]), (16, [15, 13, 11, 9, 7, 5, 3, 1]), (32, [15, 13, 11, 9, 7, 5, 3, 1]), (64, [61, 57, 53, 49, 45, 41, 37, 33]), (66, [61, 57, 53, 49, 45, 41, 37, 33])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart0Ok : minorPart0.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart1 : List (ℕ × List ℕ) := [(68, [59, 57, 51, 49, 27, 25, 19, 17]), (80, [15, 13, 11, 9, 7, 5, 3, 1]), (96, [15, 13, 11, 9, 7, 5, 3, 1]), (128, [62, 54, 46, 38, 30, 22, 14, 6]), (129, [62, 54, 46, 38, 30, 22, 14, 6]), (132, [59, 58, 51, 50, 27, 26, 19, 18]), (136, [55, 54, 51, 50, 23, 22, 19, 18]), (144, [43, 46, 35, 38, 11, 14, 3, 6])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart1Ok : minorPart1.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart2 : List (ℕ × List ℕ) := [(160, [31, 30, 27, 26, 23, 22, 19, 18]), (256, [62, 54, 46, 38, 30, 22, 14, 6]), (257, [62, 54, 46, 38, 30, 22, 14, 6]), (258, [61, 60, 53, 52, 45, 44, 37, 36]), (264, [55, 54, 53, 52, 39, 38, 37, 36]), (272, [47, 46, 45, 44, 39, 38, 37, 36]), (288, [29, 30, 21, 22, 13, 14, 5, 6]), (384, [62, 54, 46, 38, 30, 22, 14, 6])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart2Ok : minorPart2.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart3 : List (ℕ × List ℕ) := [(385, [62, 54, 46, 38, 30, 22, 14, 6]), (512, [62, 58, 46, 42, 30, 26, 14, 10]), (513, [62, 58, 46, 42, 30, 26, 14, 10]), (514, [61, 60, 57, 56, 29, 28, 25, 24]), (516, [59, 58, 57, 56, 27, 26, 25, 24]), (528, [47, 46, 45, 44, 43, 42, 41, 40]), (544, [31, 30, 29, 28, 27, 26, 25, 24]), (640, [62, 58, 46, 42, 30, 26, 14, 10])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart3Ok : minorPart3.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart4 : List (ℕ × List ℕ) := [(641, [62, 58, 46, 42, 30, 26, 14, 10]), (768, [62, 60, 46, 44, 30, 28, 14, 12]), (769, [62, 60, 46, 44, 30, 28, 14, 12]), (1024, [62, 58, 54, 50, 30, 26, 22, 18]), (1025, [62, 58, 54, 50, 30, 26, 22, 18]), (1026, [61, 60, 57, 56, 29, 28, 25, 24]), (1028, [59, 57, 51, 49, 27, 25, 19, 17]), (1032, [55, 54, 51, 50, 23, 22, 19, 18])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart4Ok : minorPart4.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart5 : List (ℕ × List ℕ) := [(1056, [31, 30, 27, 26, 23, 22, 19, 18]), (1088, [59, 57, 51, 49, 27, 25, 19, 17]), (1092, [59, 57, 51, 49, 27, 25, 19, 17]), (1152, [62, 58, 54, 50, 30, 26, 22, 18]), (1153, [62, 58, 54, 50, 30, 26, 22, 18]), (1156, [59, 58, 51, 50, 27, 26, 19, 18]), (1160, [55, 54, 51, 50, 23, 22, 19, 18]), (1184, [31, 30, 27, 26, 23, 22, 19, 18])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart5Ok : minorPart5.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart6 : List (ℕ × List ℕ) := [(1280, [62, 60, 54, 52, 30, 28, 22, 20]), (1281, [62, 60, 54, 52, 30, 28, 22, 20]), (1536, [62, 60, 58, 56, 30, 28, 26, 24]), (1537, [62, 60, 58, 56, 30, 28, 26, 24]), (1538, [61, 60, 57, 56, 29, 28, 25, 24]), (1540, [59, 58, 57, 56, 27, 26, 25, 24]), (1568, [31, 30, 29, 28, 27, 26, 25, 24]), (2048, [62, 58, 54, 50, 46, 42, 38, 34])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart6Ok : minorPart6.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart7 : List (ℕ × List ℕ) := [(2049, [62, 58, 54, 50, 46, 42, 38, 34]), (2050, [61, 57, 53, 49, 45, 41, 37, 33]), (2052, [59, 58, 57, 56, 43, 42, 41, 40]), (2056, [55, 54, 53, 52, 39, 38, 37, 36]), (2064, [47, 46, 45, 44, 39, 38, 37, 36]), (2112, [61, 57, 53, 49, 45, 41, 37, 33]), (2114, [61, 57, 53, 49, 45, 41, 37, 33]), (2176, [62, 58, 54, 50, 46, 42, 38, 34])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart7Ok : minorPart7.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart8 : List (ℕ × List ℕ) := [(2177, [62, 58, 54, 50, 46, 42, 38, 34]), (2304, [62, 60, 54, 52, 46, 44, 38, 36]), (2305, [62, 60, 54, 52, 46, 44, 38, 36]), (2306, [61, 60, 53, 52, 45, 44, 37, 36]), (2312, [55, 54, 53, 52, 39, 38, 37, 36]), (2320, [47, 46, 45, 44, 39, 38, 37, 36]), (2560, [62, 60, 58, 56, 46, 44, 42, 40]), (2561, [62, 60, 58, 56, 46, 44, 42, 40])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart8Ok : minorPart8.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorPart9 : List (ℕ × List ℕ) := [(2562, [61, 60, 57, 56, 45, 44, 41, 40]), (2564, [59, 58, 57, 56, 43, 42, 41, 40]), (2576, [47, 46, 45, 44, 43, 42, 41, 40]), (3072, [62, 60, 58, 56, 54, 52, 50, 48]), (3073, [62, 60, 58, 56, 54, 52, 50, 48]), (3074, [61, 60, 57, 56, 53, 52, 49, 48]), (3076, [59, 58, 57, 56, 51, 50, 49, 48]), (3080, [55, 54, 53, 52, 51, 50, 49, 48])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma minorPart9Ok : minorPart9.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def minorRows := minorPart0 ++ minorPart1 ++ minorPart2 ++ minorPart3 ++ minorPart4 ++ minorPart5 ++ minorPart6 ++ minorPart7 ++ minorPart8 ++ minorPart9
+lemma minorRowsOk : minorRows.all (fun p => sampleOK p.1 p.2) = true := by
+  simp only [minorRows,List.all_append,minorPart0Ok, minorPart1Ok, minorPart2Ok, minorPart3Ok, minorPart4Ok, minorPart5Ok, minorPart6Ok, minorPart7Ok, minorPart8Ok, minorPart9Ok, Bool.and_self]
+def hasMinor (z : ℕ) : Bool := minorRows.any (fun p => p.1 == z)
+lemma minorGrade {z : ℕ} (h : hasMinor z = true) (t : ℕ) : HasGrade t (z,4) := by
+  obtain ⟨⟨f,rows⟩,hf,eq⟩ := List.any_eq_true.1 h
+  have fe : f = z := beq_iff_eq.1 eq
+  subst f
+  exact majoritySampleGrade (List.all_eq_true.1 minorRowsOk _ hf) t
+
+def strengthened (t : ℕ) (e : ℕ × ℕ) : ℕ × ℕ :=
+  (e.1, if hasMinor e.1 then max 4 (e.2+1-t) else e.2+1-t)
+
+lemma strengthenGrade {t : ℕ} {e : ℕ × ℕ} (base : HasGrade t (gradedRow t e)) :
+    HasGrade t (strengthened t e) := by
+  rcases e with ⟨z,h⟩
+  cases choice : hasMinor z with
+  | false => simpa [strengthened,gradedRow,choice] using base
+  | true =>
+    by_cases low : h+1-t ≤ 4
+    · simpa [strengthened,choice,max_eq_left low] using minorGrade choice t
+    · simpa [strengthened,gradedRow,choice,max_eq_right (by omega : 4 ≤ h+1-t)] using base
+
+-- These restrictions identify new input cubes with three-input majority. Their cost holds for every inverter budget.
+def newPart0 : List (ℕ × List ℕ) := [(48, [15, 13, 11, 9, 7, 5, 3, 1]), (72, [55, 53, 51, 49, 7, 5, 3, 1]), (112, [15, 13, 11, 9, 7, 5, 3, 1])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma newPart0OK : newPart0.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+-- These eight-point domains identify or complement coordinates and retain their exact truth values.
+def diagPart0 : List (ℕ × List ℕ) := [(4096, [15, 13, 27, 25, 7, 5, 19, 17]), (4097, [39, 54, 35, 50, 7, 22, 3, 18]), (4098, [29, 60, 21, 52, 13, 44, 5, 36]), (4099, [59, 58, 57, 56, 11, 10, 9, 8]), (4100, [47, 46, 43, 42, 7, 6, 3, 2]), (4101, [55, 54, 53, 52, 35, 34, 33, 32]), (4102, [43, 57, 35, 49, 11, 25, 3, 17]), (4103, [61, 60, 57, 56, 21, 20, 17, 16])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart0OK : diagPart0.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart1 : List (ℕ × List ℕ) := [(4104, [15, 46, 13, 44, 7, 38, 5, 36]), (4105, [23, 30, 21, 28, 7, 14, 5, 12]), (4106, [29, 57, 21, 49, 13, 41, 5, 33]), (4107, [55, 53, 51, 49, 7, 5, 3, 1]), (4108, [43, 58, 35, 50, 11, 26, 3, 18]), (4109, [61, 60, 57, 56, 13, 12, 9, 8]), (4110, [15, 46, 13, 44, 11, 42, 9, 40]), (4111, [43, 46, 35, 38, 11, 14, 3, 6])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart1OK : diagPart1.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart2 : List (ℕ × List ℕ) := [(4112, [23, 54, 21, 52, 7, 38, 5, 36]), (4113, [59, 58, 57, 56, 35, 34, 33, 32]), (4114, [15, 30, 11, 26, 7, 22, 3, 18]), (4115, [29, 30, 21, 22, 13, 14, 5, 6]), (4116, [55, 54, 21, 20, 51, 50, 17, 16]), (4117, [61, 57, 21, 17, 45, 41, 5, 1]), (4118, [59, 57, 35, 33, 27, 25, 3, 1]), (4119, [39, 46, 35, 42, 7, 14, 3, 10])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart2OK : diagPart2.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart3 : List (ℕ × List ℕ) := [(4120, [15, 30, 13, 28, 11, 26, 9, 24]), (4121, [61, 60, 53, 52, 13, 12, 5, 4]), (4122, [59, 58, 51, 50, 11, 10, 3, 2]), (4123, [55, 54, 53, 52, 7, 6, 5, 4]), (4124, [15, 45, 11, 41, 7, 37, 3, 33]), (4125, [31, 30, 21, 20, 27, 26, 17, 16]), (4126, [62, 57, 46, 41, 30, 25, 14, 9]), (4127, [47, 46, 45, 44, 35, 34, 33, 32])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart3OK : diagPart3.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def diagPart4 : List (ℕ × List ℕ) := [(4128, [59, 57, 51, 49, 11, 9, 3, 1]), (4129, [55, 54, 51, 50, 7, 6, 3, 2]), (4130, [61, 60, 21, 20, 45, 44, 5, 4]), (4131, [31, 29, 27, 25, 7, 5, 3, 1])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma diagPart4OK : diagPart4.all (fun p => sampleOK p.1 p.2) = true := by decide +kernel
+def extraRows := newPart0 ++ diagPart0 ++ diagPart1 ++ diagPart2 ++ diagPart3 ++ diagPart4
+lemma extraRowsOK : extraRows.all (fun p => sampleOK p.1 p.2) = true := by
+  simp only [extraRows,List.all_append,diagPart0OK,diagPart1OK,diagPart2OK,diagPart3OK,diagPart4OK,newPart0OK,Bool.and_self]
+def extraBounds : List (ℕ × ℕ) := extraRows.map (fun p => (p.1,4))
+lemma extraGrade (t : ℕ) : ∀ e ∈ extraBounds, HasGrade t e := by
+  intro e he
+  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp he
+  exact majoritySampleGrade (List.all_eq_true.1 extraRowsOK _ hv) t
+
+end InversionFree
+
+def table1 := pr (cut3.map (gradedRow 1)) 0 ++ InversionFree.extraBounds
 lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
   intro e he
-  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact sg1cut3 v hv
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
+    exact sg1cut3 v hv
+  · exact InversionFree.extraGrade 1 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck1p0 : BinarySearch.chk [] table1 0 13 1 0x2 0 = false := by decide +kernel
@@ -5392,11 +5744,13 @@ set_option maxHeartbeats 0 in
 lemma sg2face3part2Test : face3part2.all (gradeTest 2 cut2) = true := by decide +kernel
 lemma sg2face3part2 : ∀ e ∈ face3part2, HasGrade 2 (gradedRow 2 e) := addGrades face3part2Bound sg2cut2 sg2face3part2Test
 lemma sg2cut3 : ∀ e ∈ cut3, HasGrade 2 (gradedRow 2 e) := joinGrades (joinGrades sg2face3part0 (joinGrades sg2face3part1 sg2face3part2)) sg2cut2
-def table2 := pr (cut3.map (gradedRow 2)) 0
+def table2 := pr (cut3.map (InversionFree.strengthened 2)) 0 ++ InversionFree.extraBounds
 lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
   intro e he
-  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact sg2cut3 v hv
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
+    exact InversionFree.strengthenGrade (sg2cut3 v hv)
+  · exact InversionFree.extraGrade 2 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x2 0 = false := by decide +kernel
@@ -5563,11 +5917,13 @@ set_option maxHeartbeats 0 in
 lemma sg3face3part2Test : face3part2.all (gradeTest 3 cut2) = true := by decide +kernel
 lemma sg3face3part2 : ∀ e ∈ face3part2, HasGrade 3 (gradedRow 3 e) := addGrades face3part2Bound sg3cut2 sg3face3part2Test
 lemma sg3cut3 : ∀ e ∈ cut3, HasGrade 3 (gradedRow 3 e) := joinGrades (joinGrades sg3face3part0 (joinGrades sg3face3part1 sg3face3part2)) sg3cut2
-def table3 := pr (cut3.map (gradedRow 3)) 0
+def table3 := pr (cut3.map (InversionFree.strengthened 3)) 0 ++ InversionFree.extraBounds
 lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
   intro e he
-  obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter he)
-  exact sg3cut3 v hv
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
+    exact InversionFree.strengthenGrade (sg3cut3 v hv)
+  · exact InversionFree.extraGrade 3 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x2 0 = false := by decide +kernel
