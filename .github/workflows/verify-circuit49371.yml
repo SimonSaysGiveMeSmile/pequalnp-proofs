@@ -1,9 +1,9 @@
-name: Check the essential-input bounds for 49371
+name: Check 48 selected gate restrictions for 49371
 
 on:
   push:
     branches:
-      - ci/essential-gate-prices49371
+      - ci/selected-gate-bounds49371
     paths: ['lean/PEqualNP/Outside/L_meta_49371.lean', '.github/workflows/verify-circuit49371.yml']
 
 concurrency:
@@ -59,7 +59,7 @@ jobs:
             while sleep 80; do
               elapsed=$(( $(date +%s) - start ))
               memory=$(awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo)
-              last=$(grep -Eo '(gcheck[0-9]+p[0-9]+|sg[123](face[123]part[0-9]+(Test)?|cut[123])|face[123]part[0-9]+(Test|Bound)?|minorRowsOk|extraRowsOK|newPart[0-9]+OK|diagPart[0-9]+OK|theGrades[123]|witness_mono)' "$RUNNER_TEMP/density.log" 2>/dev/null | tail -n 1 || true)
+              last=$(grep -Eo '(gcheck[0-9]+p[0-9]+(And|Or|Wire[0-5])?|selectedCosts|sg[123](face[123]part[0-9]+(Test)?|cut[123])|face[123]part[0-9]+(Test|Bound)?|minorRowsOk|extraRowsOK|newPart[0-9]+OK|diagPart[0-9]+OK|theGrades[123]|witness_mono)' "$RUNNER_TEMP/density.log" 2>/dev/null | tail -n 1 || true)
               if [ -n "$last" ]; then
                 printf '::notice title=Most recent Lean search declaration::%s\n' "$last"
               fi
