@@ -1,7 +1,7 @@
 import PEqualNP.Defs
 /- The finite circuit model and the subsidiary restriction bounds are adapted from 2undvierzig in L-meta-38871, L-meta-39059, L-meta-44642. -/
 
-namespace PEqualNP.Outside.L_meta_48472.Model
+namespace PEqualNP.Outside.L_research_48472.Model
 open PEqualNP.CircuitLowerBounds
 abbrev Sig := BitVec 64
 def zero : Sig := 0
@@ -2243,9 +2243,9 @@ theorem fromClosed {raw T k} (c : Closed T k)
   · rw [← names]
     exact c.property
 
-end PEqualNP.Outside.L_meta_48472.Model
-namespace PEqualNP.Outside.L_meta_48472
-open PEqualNP.Outside.L_meta_48472.Model PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
+end PEqualNP.Outside.L_research_48472.Model
+namespace PEqualNP.Outside.L_research_48472
+open PEqualNP.Outside.L_research_48472.Model PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
 
 private def flipAxes : List Move := (List.range 6).map fun j =>
   let x := inputs.getD j zero
@@ -2938,7 +2938,7 @@ theorem binaryLower (low : Lower true fullRoots fullWord 11)
   have pg : proper fullWord := proper_of _ (by decide +kernel)
   have out := getRep (u:=true) (execute gs fullRoots) o
   rw [eval6 gs o legal h] at out
-  unfold PEqualNP.Outside.L_meta_48472.Model.Repr at out
+  unfold PEqualNP.Outside.L_research_48472.Model.Repr at out
   rw [nrm_id (by decide +kernel : bit 0 fullWord=false)] at out
   obtain ⟨k,S,hk,run,sub⟩ := extractPlan gs fullRoots legal (by simp) pg (out.resolve_right (fun h => h pg))
   rw [nrm_map (by decide +kernel : fullRoots.all plainWord=true)] at sub
@@ -2956,13 +2956,18 @@ theorem monoShape : ∀ g ∈ mono, g.op ∈ ({GateOp.and, GateOp.or} : Set Gate
   simp [mono]
 theorem monoEval : ∀ x, Circuit.eval ⟨mono, 18⟩ (List.ofFn x) = posted x := by decide +kernel
 
-theorem partialBounds :
+def PartialStatement : Prop :=
     (∀ (gs : List Gate) (o : Nat), FanInTwo ⟨gs,o⟩ →
       (∀ x, Circuit.eval ⟨gs,o⟩ (List.ofFn x) = posted x) →
       11 ≤ gs.countP (fun g => !isNot g)) ∧
     (∃ C : Circuit, Monotone2 C ∧ C.size = 13 ∧
-      ∀ x, C.eval (List.ofFn x) = posted x) := by
+      ∀ x, C.eval (List.ofFn x) = posted x)
+
+theorem partialBounds : PartialStatement := by
   constructor
   · exact binaryLower fullBound
   · exact ⟨⟨mono, 18⟩, monoShape, rfl, monoEval⟩
-end PEqualNP.Outside.L_meta_48472
+end PEqualNP.Outside.L_research_48472
+
+theorem PEqualNP.Outside.L_research_48472 : PEqualNP.Outside.L_research_48472.PartialStatement :=
+  PEqualNP.Outside.L_research_48472.partialBounds
