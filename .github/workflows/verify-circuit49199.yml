@@ -1,9 +1,9 @@
-name: Check 56 additional cube restrictions for 49199
+name: Check split AND and OR cases for 49199
 
 on:
   push:
     branches:
-      - ci/identified-cubes49199
+      - ci/split-and-or-roots49199
     paths: ['lean/PEqualNP/Outside/L_meta_49199.lean', '.github/workflows/verify-circuit49199.yml']
 
 concurrency:
