@@ -3012,9 +3012,19 @@ def cubeMaskGroup1 : Array Nat := #[0xa000a00000a000a, 0x48004800480048, 0x5500a
 def cubeMaskGroup2 : Array Nat := #[0xa00a0000a00a, 0xf0000f00, 0x4444000000004444, 0x5000a0005000a0, 0xf00000f00000000, 0x202020208080808, 0xcc0000cc, 0xf00000000f0000, 0x444400008888, 0xa00aa00a, 0xf000000000f0, 0xc000c0003000300]
 def cubeMaskGroup3 : Array Nat := #[0x44008800440088, 0xa0a000000000a0a, 0xcc003300000000, 0x404040408080808, 0xa0000a00a0000a, 0xc3c30000, 0xaa0000005500, 0xc0003000c00030, 0x4242424200000000, 0xc0c000003030000, 0xaa00000000aa, 0xc0000c00c0000c]
 def cubeMaskGroups : Array (Array Nat) := #[cubeMaskGroup0, cubeMaskGroup1, cubeMaskGroup2, cubeMaskGroup3]
-def kz (Z : Nat) : Nat := if Z < 4096 then (let h := (Z % 64 + 26*(Z / 64)) % 241; (kmAll[h/15]?.getD #[])[h%15]?.getD 0) else
-  let i := Z-4096
-  Nat.xor FULL ((cubeMaskGroups[i/12]?.getD #[])[i%12]?.getD 0)
+def fourMasks0 : Array Nat := #[0xf0ff0f0, 0x2288228822882288, 0xff00ff000000000, 0x4444111144441111, 0x3c3c00003c3c0000, 0x3300cc003300cc, 0xf000f00f000f000, 0x6060606060606060]
+def fourMasks1 : Array Nat := #[0xaaaa000000005555, 0x50a050a050a050a, 0x3300330000330033, 0xc0c0c0c003030303, 0xf000000ff000000f, 0xcc00cc0000cc00cc, 0x5a005a005a005a, 0x55550000aaaa]
+def fourMasks2 : Array Nat := #[0x6666000066660000, 0x4848484848484848, 0x5555aaaa, 0xcc003300cc003300, 0xaa55aa5500000000, 0x2828282828282828, 0xf0f0000000000f0f, 0x33cc000033cc]
+def fourMasks3 : Array Nat := #[0xa500a500a500a500, 0x4444444411111111, 0x3030c0c03030c0c0, 0xff000000000000ff, 0xa00aa00aa00aa00a, 0x3c3c3c3c, 0xcc000033cc000033, 0x5050a0a05050a0a]
+def fourMaskGroups : Array (Array Nat) := #[fourMasks0, fourMasks1, fourMasks2, fourMasks3]
+def kz (Z : Nat) : Nat :=
+  if Z < 8192 then
+    if Z < 4096 then (let h := (Z % 64 + 26*(Z / 64)) % 241; (kmAll[h/15]?.getD #[])[h%15]?.getD 0) else
+      let i := Z-4096
+      Nat.xor FULL ((cubeMaskGroups[i/12]?.getD #[])[i%12]?.getD 0)
+  else
+    let i := Z-8192
+    Nat.xor FULL ((fourMaskGroups[i/8]?.getD #[])[i%8]?.getD 0)
 def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.xor (kz Z) FULL)
 def fz (Z : ℕ) : ℕ := Nat.land FPM (Nat.xor (kz Z) FULL)
 def mz (Z : ℕ) : ℕ := Nat.lor (Nat.lor (lz Z) (fz Z)) (Nat.shiftLeft (lz Z) NN)
@@ -5570,15 +5580,477 @@ lemma extraGrade (t : ℕ) : ∀ e ∈ extraBounds, HasGrade t e := by
   obtain ⟨v,hv,rfl⟩ := List.mem_map.mp he
   exact majoritySampleGrade (List.all_eq_true.1 extraRowsOK _ hv) t
 
+namespace FourInputs
+
+def safeWire (m : ℕ) (bad : ℕ → Bool) (w : ℕ) : Bool :=
+  !(bad w) && !(bad (w ^^^ m))
+
+def safePairs (m : ℕ) (bad : ℕ → Bool) (S : List ℕ) : Bool :=
+  S.all fun a => S.all fun b =>
+    safeWire m bad (a &&& b) && safeWire m bad (a ||| b)
+
+def safeScan (m : ℕ) (bad : ℕ → Bool) : ℕ → List ℕ → Bool
+  | 0, S => S.all fun w => !(bad w)
+  | 1, S => (S.all fun w => !(bad w)) && safePairs m bad S
+  | k+2, S =>
+    (S.all fun w => !(bad w)) && (cleanOptions m S).all (fun y =>
+      S.contains y || safeScan m bad (k+1) (y :: (y ^^^ m) :: S))
+
+lemma safeAbsent {bad : ℕ → Bool} {S : List ℕ} {T : ℕ}
+    (h : (S.all fun w => !(bad w)) = true) (ht : bad T = true) : S.contains T = false := by
+  cases hw : S.contains T with
+  | false => rfl
+  | true =>
+    have hh := List.all_eq_true.1 h T (List.contains_iff_mem.1 hw)
+    simp [ht] at hh
+
+lemma safeNe {m w T : ℕ} {bad : ℕ → Bool} (h : safeWire m bad w = true)
+    (ht : bad T = true) : w ≠ T ∧ w ≠ T ^^^ m := by
+  constructor
+  · intro hw
+    simp [safeWire, hw, ht] at h
+  · intro hw
+    simp [safeWire, hw, Nat.xor_assoc, ht] at h
+
+lemma safeOne {m T : ℕ} {bad : ℕ → Bool} {S : List ℕ}
+    (h : safePairs m bad S = true) (ht : bad T = true) : oneMore m T S = false := by
+  cases h1 : oneMore m T S with
+  | false => rfl
+  | true =>
+    unfold oneMore at h1
+    obtain ⟨a,ha,inner⟩ := List.any_eq_true.1 h1
+    obtain ⟨b,hb,hit⟩ := List.any_eq_true.1 inner
+    have xy := Bool.and_eq_true_iff.mp (List.all_eq_true.1 (List.all_eq_true.1 h a ha) b hb)
+    obtain ⟨an,ac⟩ := safeNe xy.1 ht
+    obtain ⟨on0,oc⟩ := safeNe xy.2 ht
+    simp [winPair,an,ac,on0,oc] at hit
+
+lemma safeShort {m T : ℕ} {bad : ℕ → Bool} (ht : bad T = true) :
+    ∀ (k : ℕ) (S : List ℕ), safeScan m bad k S = true → shortScan m T k S = false
+  | 0, S, h => safeAbsent h ht
+  | 1, S, h => by
+    obtain ⟨hw,hp⟩ := Bool.and_eq_true_iff.mp h
+    simp only [shortScan, safeAbsent hw ht, safeOne hp ht, Bool.or_self]
+  | k+2, S, h => by
+    obtain ⟨hw,hc⟩ := Bool.and_eq_true_iff.mp h
+    simp only [shortScan, safeAbsent hw ht, Bool.false_or, List.any_eq_false]
+    intro y hy
+    have hh := Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy)
+    intro hit
+    obtain ⟨fresh, found⟩ := Bool.and_eq_true_iff.mp hit
+    rcases hh with old | rest
+    · exact (show y ∉ S by simpa using fresh) (List.contains_iff_mem.1 old)
+    · rw [safeShort ht (k+1) _ rest] at found
+      contradiction
+
+lemma cutSafe {m k : ℕ} {bad : ℕ → Bool} {S cover : List ℕ}
+    (hw : (S.all fun w => !(bad w)) = true)
+    (hc : (cleanOptions m S).all (fun y => S.contains y || cover.contains y) = true)
+    (child : ∀ y ∈ cover, safeScan m bad (k+1) (y :: (y ^^^ m) :: S) = true) :
+    safeScan m bad (k+2) S = true := by
+  refine Bool.and_eq_true_iff.mpr ⟨hw,List.all_eq_true.2 (fun y hy => ?_)⟩
+  rcases Bool.or_eq_true_iff.mp (List.all_eq_true.1 hc y hy) with old | new
+  · exact Bool.or_eq_true_iff.mpr (Or.inl old)
+  · exact Bool.or_eq_true_iff.mpr (Or.inr (child _ (List.contains_iff_mem.1 new)))
+
+def fourBank : List ℕ := [0, 65535, 43690, 21845, 52428, 13107, 61680, 3855, 65280, 255]
+def normBank : List ℕ := 15 :: (15 ^^^ 65535) :: fourBank
+def normData : List (ℕ × List ℕ) := [(15,[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]), (51,[0, 1, 4, 5, 2, 3, 6, 7, 8, 9, 12, 13, 10, 11, 14, 15]), (85,[0, 2, 4, 6, 1, 3, 5, 7, 8, 10, 12, 14, 9, 11, 13, 15]), (170,[1, 3, 5, 7, 0, 2, 4, 6, 9, 11, 13, 15, 8, 10, 12, 14]), (204,[2, 3, 6, 7, 0, 1, 4, 5, 10, 11, 14, 15, 8, 9, 12, 13]), (240,[4, 5, 6, 7, 0, 1, 2, 3, 12, 13, 14, 15, 8, 9, 10, 11]), (771,[0, 1, 8, 9, 2, 3, 10, 11, 4, 5, 12, 13, 6, 7, 14, 15]), (1285,[0, 2, 8, 10, 1, 3, 9, 11, 4, 6, 12, 14, 5, 7, 13, 15]), (2570,[1, 3, 9, 11, 0, 2, 8, 10, 5, 7, 13, 15, 4, 6, 12, 14]), (3084,[2, 3, 10, 11, 0, 1, 8, 9, 6, 7, 14, 15, 4, 5, 12, 13]), (3840,[8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7]), (4095,[12, 13, 14, 15, 8, 9, 10, 11, 4, 5, 6, 7, 0, 1, 2, 3]), (4369,[0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15]), (8738,[1, 5, 9, 13, 0, 4, 8, 12, 3, 7, 11, 15, 2, 6, 10, 14]), (12336,[4, 5, 12, 13, 6, 7, 14, 15, 0, 1, 8, 9, 2, 3, 10, 11]), (13056,[8, 9, 12, 13, 10, 11, 14, 15, 0, 1, 4, 5, 2, 3, 6, 7]), (13311,[10, 11, 14, 15, 8, 9, 12, 13, 2, 3, 6, 7, 0, 1, 4, 5]), (16191,[6, 7, 14, 15, 4, 5, 12, 13, 2, 3, 10, 11, 0, 1, 8, 9]), (17476,[2, 6, 10, 14, 3, 7, 11, 15, 0, 4, 8, 12, 1, 5, 9, 13]), (20560,[4, 6, 12, 14, 5, 7, 13, 15, 0, 2, 8, 10, 1, 3, 9, 11]), (21760,[8, 10, 12, 14, 9, 11, 13, 15, 0, 2, 4, 6, 1, 3, 5, 7]), (22015,[9, 11, 13, 15, 8, 10, 12, 14, 1, 3, 5, 7, 0, 2, 4, 6]), (24415,[5, 7, 13, 15, 4, 6, 12, 14, 1, 3, 9, 11, 0, 2, 8, 10]), (30583,[3, 7, 11, 15, 2, 6, 10, 14, 1, 5, 9, 13, 0, 4, 8, 12])]
+def forbiddenBlocks : Array ℕ := #[0x20000000000000000000000800000, 0x800000000000008000000000000000808a00000000000088a0808088880000, 0x80000000000000, 0x80000000000000000080000000000000, 0x0, 0x0, 0x0, 0x800000000000000080000000000000000000000000000000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x88e000000000000000a000000000000808e0000000800000082000000800000, 0x800000000000000000000000000000800a00000008000000a0000000800000, 0x0, 0x80000000000000800000000000000080880000000000008080000000000002, 0x0, 0x0, 0x0, 0x8080000000000000800000000000000080800000000000000000000000030003, 0x0, 0x0, 0x0, 0x2, 0x0, 0x0, 0x0, 0x2, 0x80000000000000000000000000000, 0x0, 0x0, 0x80000000000000000080000000000000, 0x0, 0x0, 0x0, 0x80000000000000000000000000000002, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x2, 0x80000000000000000000000000000000080000000000000000000000000000, 0x888000000000000000000000000000080880000000000000080000000010000, 0x80000000000000000000000000000000080000000000000000000000000000, 0x0, 0x0, 0x80800000000000000000000000020002, 0x0, 0x800000000000000000020008000b000e, 0x0, 0x0, 0x0, 0x2, 0x0, 0x0, 0x0, 0x80002, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x80000000000000000000000000000000800000000000000000000000030000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x880000000000000000000000000000000000000000000000000000000000000, 0x8880000000000000000000000000000080800000000000000000000000030003, 0x80000000000000000000000000000000000000000000000000000000010000, 0x800000000000000000000000000000000000000000000000070001000b0002, 0x0, 0x0, 0x0, 0x20000000800000022000000890002, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x200000000000000a20088008b008a, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x10000, 0x0, 0x10000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x880082, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x10000, 0x10000, 0x2000000010000, 0x0, 0x0, 0x0, 0xf00000008000000070000008b0002, 0x0, 0x0, 0x0, 0x30000000000000002000000010000, 0x0, 0x0, 0x0, 0x20000000000000000000000800000]
+def forbidden (x : ℕ) : Bool := (forbiddenBlocks.getD (x/256) 0).testBit (x%256)
+def normalizes (p : ℕ × List ℕ) : Bool :=
+  (bitsAt p.2 65535 == 65535) &&
+  fourBank.all (fun w => normBank.contains (bitsAt p.2 w)) &&
+  normBank.contains (bitsAt p.2 p.1) && normBank.contains (bitsAt p.2 (p.1 ^^^ 65535))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma allNormal : normData.all normalizes = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma allRoots : (cleanOptions 65535 fourBank).all
+    (fun w => fourBank.contains w || normData.any (fun p => p.1 == w)) = true := by decide +kernel
+
+def targetOK (T : ℕ) : Bool :=
+  !(fourBank.contains T) && normData.all (fun p => forbidden (bitsAt p.2 T))
+
+lemma closedFour : InvClosed 65535 fourBank := by
+  have good : fourBank.all (fun w => fourBank.contains (w ^^^ 65535)) = true := by decide +kernel
+  exact fun w hw => List.contains_iff_mem.1 (List.all_eq_true.1 good w hw)
+
+lemma closedNorm : InvClosed 65535 normBank :=
+  closed_extend closedFour 15
+
+lemma projectSteps {m T q u A} (h : Steps m T q u A) (rows : List ℕ) :
+    Steps (bitsAt rows m) (bitsAt rows T) q u ((bitsAt rows) '' A) := by
+  induction h with
+  | done h => exact .done ⟨_,h,rfl⟩
+  | @un q u A a ha st ih =>
+    refine .un ⟨a,ha,rfl⟩ ?_
+    simpa only [Set.image_insert_eq,bitsAt_xor] using ih
+  | @bi q u A d a b ha hb st ih =>
+    refine .bi (d := d) ⟨a,ha,rfl⟩ ⟨b,hb,rfl⟩ ?_
+    simpa only [Set.image_insert_eq,bitsAt_op] using ih
+
+lemma noFourSteps (branch : safeScan 65535 forbidden 3 normBank = true) {T q u A} (st : Steps 65535 T q u A) (ht : targetOK T = true) :
+    (∀ w ∈ A, w ∈ fourBank) → q ≤ 4+u → False := by
+  induction st with
+  | done hit =>
+    intro cover _
+    have hnot : T ∉ fourBank := by simpa using (Bool.and_eq_true_iff.mp ht).1
+    exact hnot (cover _ hit)
+  | un ha _ ih =>
+    intro cover cap
+    apply ih ?_ (by omega)
+    intro w hw
+    rcases hw with rfl | hw
+    · exact closedFour _ (cover _ ha)
+    · exact cover _ hw
+  | @bi q u S d a b ha hb follow ih =>
+    intro cover cap
+    let w := op d a b
+    let y := cleanWire 65535 w
+    have hy : y ∈ cleanOptions 65535 fourBank := cleanInOptions (cover _ ha) (cover _ hb) d
+    by_cases old : y ∈ fourBank
+    · have oldWire : w ∈ fourBank := clean_covered closedFour old
+      apply ih ?_ (by omega)
+      intro v hv
+      rcases hv with rfl | hv
+      · exact oldWire
+      · exact cover _ hv
+    · have choices := List.all_eq_true.1 allRoots y hy
+      rcases Bool.or_eq_true_iff.mp choices with known | pick
+      · exact (old (List.contains_iff_mem.1 known)).elim
+      obtain ⟨p,hp,align⟩ := List.any_eq_true.1 pick
+      have eqy : p.1 = y := beq_iff_eq.1 align
+      have props := List.all_eq_true.1 allNormal p hp
+      simp only [normalizes,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.contains_iff_mem] at props
+      obtain ⟨⟨⟨hmask,hraw⟩,hy0⟩,hy1⟩ := props
+      have hcl : InvClosed (bitsAt p.2 65535) normBank := by rw [hmask]; exact closedNorm
+      have hcover : ∀ v ∈ insert (op d a b) S, bitsAt p.2 v ∈ normBank := by
+        intro v hv
+        rcases hv with rfl | hv
+        · change bitsAt p.2 w ∈ normBank
+          rcases cleanWire_cases 65535 w with he | he
+          · have eqw : p.1 = w := eqy.trans he
+            simpa only [eqw] using hy0
+          · have eqw : p.1 ^^^ 65535 = w := by
+              rw [eqy]
+              change cleanWire 65535 w ^^^ 65535 = w
+              rw [he]
+              simp [Nat.xor_assoc]
+            simpa only [eqw] using hy1
+        · exact hraw _ (cover v hv)
+      have reach := Steps.projectShort follow p.2 normBank 3 hcl hcover (by omega)
+      have badT := List.all_eq_true.1 (Bool.and_eq_true_iff.mp ht).2 p hp
+      have excluded := safeShort badT 3 normBank branch
+      rw [hmask] at reach
+      rw [excluded] at reach
+      cases reach
+
+def hardFunctions : List ℕ := [23, 279, 283, 287, 303, 319, 383, 447, 895, 1919, 1983, 6015, 6079, 6143]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem hardOK : hardFunctions.all targetOK = true := by decide +kernel
+
+-- Evaluate the remaining two gate choices independently for each second wire.
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second0 : safeScan 65535 forbidden 2 (3 :: (3 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second1 : safeScan 65535 forbidden 2 (5 :: (5 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second2 : safeScan 65535 forbidden 2 (10 :: (10 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second3 : safeScan 65535 forbidden 2 (12 :: (12 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second4 : safeScan 65535 forbidden 2 (51 :: (51 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second5 : safeScan 65535 forbidden 2 (85 :: (85 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second6 : safeScan 65535 forbidden 2 (170 :: (170 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second7 : safeScan 65535 forbidden 2 (204 :: (204 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second8 : safeScan 65535 forbidden 2 (240 :: (240 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second9 : safeScan 65535 forbidden 2 (771 :: (771 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second10 : safeScan 65535 forbidden 2 (1285 :: (1285 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second11 : safeScan 65535 forbidden 2 (2570 :: (2570 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second12 : safeScan 65535 forbidden 2 (3084 :: (3084 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second13 : safeScan 65535 forbidden 2 (3840 :: (3840 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second14 : safeScan 65535 forbidden 2 (4095 :: (4095 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second15 : safeScan 65535 forbidden 2 (4369 :: (4369 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second16 : safeScan 65535 forbidden 2 (8738 :: (8738 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second17 : safeScan 65535 forbidden 2 (12336 :: (12336 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second18 : safeScan 65535 forbidden 2 (13056 :: (13056 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second19 : safeScan 65535 forbidden 2 (13104 :: (13104 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second20 : safeScan 65535 forbidden 2 (13119 :: (13119 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second21 : safeScan 65535 forbidden 2 (13311 :: (13311 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second22 : safeScan 65535 forbidden 2 (16191 :: (16191 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second23 : safeScan 65535 forbidden 2 (17476 :: (17476 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second24 : safeScan 65535 forbidden 2 (20560 :: (20560 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second25 : safeScan 65535 forbidden 2 (21760 :: (21760 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second26 : safeScan 65535 forbidden 2 (21840 :: (21840 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second27 : safeScan 65535 forbidden 2 (21855 :: (21855 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second28 : safeScan 65535 forbidden 2 (22015 :: (22015 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second29 : safeScan 65535 forbidden 2 (24415 :: (24415 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma second30 : safeScan 65535 forbidden 2 (30583 :: (30583 ^^^ 65535) :: normBank) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem canonicalBranch : safeScan 65535 forbidden 3 normBank = true := by
+  apply cutSafe (cover := [3, 5, 10, 12, 51, 85, 170, 204, 240, 771, 1285, 2570, 3084, 3840, 4095, 4369, 8738, 12336, 13056, 13104, 13119, 13311, 16191, 17476, 20560, 21760, 21840, 21855, 22015, 24415, 30583]) (by decide +kernel) (by decide +kernel)
+  intro w hw
+  simp only [List.mem_cons,List.mem_singleton,List.not_mem_nil,or_false] at hw
+  rcases hw with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  · subst w; exact second0
+  · subst w; exact second1
+  · subst w; exact second2
+  · subst w; exact second3
+  · subst w; exact second4
+  · subst w; exact second5
+  · subst w; exact second6
+  · subst w; exact second7
+  · subst w; exact second8
+  · subst w; exact second9
+  · subst w; exact second10
+  · subst w; exact second11
+  · subst w; exact second12
+  · subst w; exact second13
+  · subst w; exact second14
+  · subst w; exact second15
+  · subst w; exact second16
+  · subst w; exact second17
+  · subst w; exact second18
+  · subst w; exact second19
+  · subst w; exact second20
+  · subst w; exact second21
+  · subst w; exact second22
+  · subst w; exact second23
+  · subst w; exact second24
+  · subst w; exact second25
+  · subst w; exact second26
+  · subst w; exact second27
+  · subst w; exact second28
+  · subst w; exact second29
+  · subst w; exact second30
+
+theorem needsFive {T q u A} (hT : T ∈ hardFunctions) (st : Steps 65535 T q u A)
+    (hs : ∀ w ∈ A, w ∈ fourBank) : 5+u ≤ q := by
+  by_contra small
+  exact noFourSteps canonicalBranch st (List.all_eq_true.1 hardOK T hT) hs (by omega)
+
+end FourInputs
+
+
+namespace FourPricing
+
+def samplesFit (z : ℕ) (rows : List ℕ) : Bool :=
+  (bitsAt rows (mz z) == 65535) &&
+  FourInputs.hardFunctions.contains (bitsAt rows (tz z)) &&
+  (rawL []).all (fun w => FourInputs.fourBank.contains (bitsAt rows (w &&& mz z)))
+
+lemma samplePrice {z : ℕ} {rows : List ℕ} (check : samplesFit z rows = true) (t : ℕ) :
+    HasGrade t (z,5) := by
+  simp only [samplesFit,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.contains_iff_mem] at check
+  obtain ⟨⟨hm,ht⟩,hw⟩ := check
+  intro q u _ hsmall st
+  change q < 5+u at hsmall
+  change Steps (mz z) (tz z) q u (C (mz z) (WZ [] z)) at st
+  have cover : ∀ x ∈ C (mz z) (WZ [] z), bitsAt rows x ∈ FourInputs.fourBank := by
+    intro x hx
+    rcases hx with ⟨w,hw0,rfl⟩ | h
+    · exact hw _ hw0
+    · simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at h
+      rcases h with rfl | rfl
+      · rw [bitsAt_zero]; decide
+      · rw [hm]; decide
+  have projection := FourInputs.projectSteps st rows
+  rw [hm] at projection
+  have floor := FourInputs.needsFive ht projection (by
+    rintro x ⟨v,hv,rfl⟩
+    exact cover v hv)
+  omega
+def existingBlock0 : List (ℕ × List ℕ) := [(1, [62, 46, 30, 14, 58, 42, 26, 10, 54, 38, 22, 6, 50, 34, 18, 2]), (2, [61, 53, 45, 37, 60, 52, 44, 36, 29, 21, 13, 5, 28, 20, 12, 4]), (4, [59, 27, 51, 19, 43, 11, 35, 3, 57, 25, 49, 17, 41, 9, 33, 1]), (8, [55, 39, 51, 35, 23, 7, 19, 3, 53, 37, 49, 33, 21, 5, 17, 1]), (16, [47, 39, 43, 35, 15, 7, 11, 3, 45, 37, 41, 33, 13, 5, 9, 1]), (32, [31, 27, 23, 19, 15, 11, 7, 3, 29, 25, 21, 17, 13, 9, 5, 1]), (64, [59, 27, 51, 19, 43, 11, 35, 3, 57, 25, 49, 17, 41, 9, 33, 1]), (68, [59, 27, 51, 19, 43, 11, 35, 3, 57, 25, 49, 17, 41, 9, 33, 1])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma existingBlock0OK : existingBlock0.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def existingBlock1 : List (ℕ × List ℕ) := [(80, [47, 39, 43, 35, 15, 7, 11, 3, 45, 37, 41, 33, 13, 5, 9, 1]), (96, [31, 27, 23, 19, 15, 11, 7, 3, 29, 25, 21, 17, 13, 9, 5, 1]), (128, [62, 46, 30, 14, 58, 42, 26, 10, 54, 38, 22, 6, 50, 34, 18, 2]), (129, [62, 46, 30, 14, 58, 42, 26, 10, 54, 38, 22, 6, 50, 34, 18, 2]), (132, [59, 51, 43, 35, 27, 19, 11, 3, 58, 50, 42, 34, 26, 18, 10, 2]), (136, [55, 51, 39, 35, 23, 19, 7, 3, 54, 50, 38, 34, 22, 18, 6, 2]), (144, [47, 15, 43, 11, 39, 7, 35, 3, 46, 14, 42, 10, 38, 6, 34, 2]), (160, [31, 15, 27, 11, 23, 7, 19, 3, 30, 14, 26, 10, 22, 6, 18, 2])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma existingBlock1OK : existingBlock1.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def existingBlock2 : List (ℕ × List ℕ) := [(256, [62, 46, 30, 14, 60, 44, 28, 12, 54, 38, 22, 6, 52, 36, 20, 4]), (257, [62, 46, 30, 14, 60, 44, 28, 12, 54, 38, 22, 6, 52, 36, 20, 4]), (258, [61, 53, 45, 37, 60, 52, 44, 36, 29, 21, 13, 5, 28, 20, 12, 4]), (264, [55, 39, 53, 37, 23, 7, 21, 5, 54, 38, 52, 36, 22, 6, 20, 4]), (288, [31, 15, 30, 14, 23, 7, 22, 6, 29, 13, 28, 12, 21, 5, 20, 4]), (512, [62, 46, 30, 14, 60, 44, 28, 12, 58, 42, 26, 10, 56, 40, 24, 8]), (513, [62, 46, 30, 14, 60, 44, 28, 12, 58, 42, 26, 10, 56, 40, 24, 8]), (514, [61, 57, 29, 25, 60, 56, 28, 24, 45, 41, 13, 9, 44, 40, 12, 8])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma existingBlock2OK : existingBlock2.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def existingBlock3 : List (ℕ × List ℕ) := [(516, [59, 27, 57, 25, 43, 11, 41, 9, 58, 26, 56, 24, 42, 10, 40, 8]), (528, [47, 15, 46, 14, 43, 11, 42, 10, 45, 13, 44, 12, 41, 9, 40, 8]), (768, [63, 62, 47, 46, 31, 30, 15, 14, 61, 60, 45, 44, 29, 28, 13, 12]), (1024, [62, 60, 58, 56, 54, 52, 50, 48, 30, 28, 26, 24, 22, 20, 18, 16]), (1025, [62, 60, 58, 56, 54, 52, 50, 48, 30, 28, 26, 24, 22, 20, 18, 16]), (1026, [61, 57, 29, 25, 60, 56, 28, 24, 53, 49, 21, 17, 52, 48, 20, 16]), (1028, [59, 27, 57, 25, 51, 19, 49, 17, 58, 26, 56, 24, 50, 18, 48, 16]), (1032, [55, 51, 23, 19, 54, 50, 22, 18, 53, 49, 21, 17, 52, 48, 20, 16])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma existingBlock3OK : existingBlock3.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def existingBlock4 : List (ℕ × List ℕ) := [(1056, [31, 27, 29, 25, 23, 19, 21, 17, 30, 26, 28, 24, 22, 18, 20, 16]), (1152, [63, 59, 55, 51, 31, 27, 23, 19, 62, 58, 54, 50, 30, 26, 22, 18]), (1280, [63, 62, 61, 60, 55, 54, 53, 52, 31, 30, 29, 28, 23, 22, 21, 20]), (1536, [63, 61, 59, 57, 31, 29, 27, 25, 62, 60, 58, 56, 30, 28, 26, 24]), (2048, [62, 60, 58, 56, 54, 52, 50, 48, 46, 44, 42, 40, 38, 36, 34, 32]), (2049, [62, 60, 58, 56, 54, 52, 50, 48, 46, 44, 42, 40, 38, 36, 34, 32]), (2050, [61, 53, 45, 37, 60, 52, 44, 36, 57, 49, 41, 33, 56, 48, 40, 32]), (2052, [59, 51, 43, 35, 58, 50, 42, 34, 57, 49, 41, 33, 56, 48, 40, 32])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma existingBlock4OK : existingBlock4.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def existingBlock5 : List (ℕ × List ℕ) := [(2056, [55, 39, 53, 37, 51, 35, 49, 33, 54, 38, 52, 36, 50, 34, 48, 32]), (2064, [47, 39, 45, 37, 43, 35, 41, 33, 46, 38, 44, 36, 42, 34, 40, 32]), (2176, [63, 59, 55, 51, 47, 43, 39, 35, 62, 58, 54, 50, 46, 42, 38, 34]), (2304, [63, 61, 55, 53, 47, 45, 39, 37, 62, 60, 54, 52, 46, 44, 38, 36]), (2560, [63, 62, 61, 60, 59, 58, 57, 56, 47, 46, 45, 44, 43, 42, 41, 40]), (3072, [63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma existingBlock5OK : existingBlock5.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def existing := existingBlock0 ++ existingBlock1 ++ existingBlock2 ++ existingBlock3 ++ existingBlock4 ++ existingBlock5
+lemma existingOK : existing.all (fun p => samplesFit p.1 p.2) = true := by
+  simp only [existing,List.all_append,existingBlock0OK, existingBlock1OK, existingBlock2OK, existingBlock3OK, existingBlock4OK, existingBlock5OK,Bool.and_self]
+def extraBlock0 : List (ℕ × List ℕ) := [(8192, [27, 15, 19, 7, 26, 14, 18, 6, 25, 13, 17, 5, 24, 12, 16, 4]), (8193, [55, 61, 51, 57, 23, 29, 19, 25, 39, 45, 35, 41, 7, 13, 3, 9]), (8194, [55, 59, 53, 57, 39, 43, 37, 41, 54, 58, 52, 56, 38, 42, 36, 40]), (8195, [62, 58, 54, 50, 30, 26, 22, 18, 44, 40, 36, 32, 12, 8, 4, 0]), (8196, [59, 61, 51, 53, 27, 29, 19, 21, 58, 60, 50, 52, 26, 28, 18, 20]), (8197, [39, 53, 35, 49, 7, 21, 3, 17, 38, 52, 34, 48, 6, 20, 2, 16]), (8198, [31, 59, 30, 58, 15, 43, 14, 42, 29, 57, 28, 56, 13, 41, 12, 40]), (8199, [62, 61, 46, 45, 54, 53, 38, 37, 30, 29, 14, 13, 22, 21, 6, 5])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma extraBlock0OK : extraBlock0.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def extraBlock1 : List (ℕ × List ℕ) := [(8200, [63, 61, 59, 57, 55, 53, 51, 49, 14, 12, 10, 8, 6, 4, 2, 0]), (8201, [51, 58, 35, 42, 19, 26, 3, 10, 49, 56, 33, 40, 17, 24, 1, 8]), (8202, [61, 60, 57, 56, 45, 44, 41, 40, 21, 20, 17, 16, 5, 4, 1, 0]), (8203, [63, 62, 55, 54, 47, 46, 39, 38, 25, 24, 17, 16, 9, 8, 1, 0]), (8204, [63, 62, 61, 60, 31, 30, 29, 28, 35, 34, 33, 32, 3, 2, 1, 0]), (8205, [63, 59, 47, 43, 62, 58, 46, 42, 23, 19, 7, 3, 22, 18, 6, 2]), (8206, [51, 54, 35, 38, 19, 22, 3, 6, 49, 52, 33, 36, 17, 20, 1, 4]), (8207, [15, 46, 11, 42, 7, 38, 3, 34, 13, 44, 9, 40, 5, 36, 1, 32])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma extraBlock1OK : extraBlock1.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def extraBlock2 : List (ℕ × List ℕ) := [(8208, [61, 62, 57, 58, 29, 30, 25, 26, 53, 54, 49, 50, 21, 22, 17, 18]), (8209, [59, 62, 43, 46, 27, 30, 11, 14, 51, 54, 35, 38, 19, 22, 3, 6]), (8210, [15, 30, 11, 26, 7, 22, 3, 18, 13, 28, 9, 24, 5, 20, 1, 16]), (8211, [63, 62, 59, 58, 31, 30, 27, 26, 45, 44, 41, 40, 13, 12, 9, 8]), (8212, [63, 61, 59, 57, 47, 45, 43, 41, 54, 52, 50, 48, 38, 36, 34, 32]), (8213, [59, 61, 51, 53, 43, 45, 35, 37, 27, 29, 19, 21, 11, 13, 3, 5]), (8214, [63, 62, 61, 60, 55, 54, 53, 52, 11, 10, 9, 8, 3, 2, 1, 0]), (8215, [39, 45, 35, 41, 7, 13, 3, 9, 38, 44, 34, 40, 6, 12, 2, 8])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma extraBlock2OK : extraBlock2.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def extraBlock3 : List (ℕ × List ℕ) := [(8216, [63, 61, 47, 45, 31, 29, 15, 13, 58, 56, 42, 40, 26, 24, 10, 8]), (8217, [62, 58, 54, 50, 46, 42, 38, 34, 28, 24, 20, 16, 12, 8, 4, 0]), (8218, [47, 61, 15, 29, 46, 60, 14, 28, 39, 53, 7, 21, 38, 52, 6, 20]), (8219, [63, 62, 61, 60, 59, 58, 57, 56, 7, 6, 5, 4, 3, 2, 1, 0]), (8220, [63, 47, 31, 15, 61, 45, 29, 13, 51, 35, 19, 3, 49, 33, 17, 1]), (8221, [27, 29, 19, 21, 11, 13, 3, 5, 26, 28, 18, 20, 10, 12, 2, 4]), (8222, [63, 62, 59, 58, 31, 30, 27, 26, 37, 36, 33, 32, 5, 4, 1, 0]), (8223, [43, 58, 35, 50, 11, 26, 3, 18, 41, 56, 33, 48, 9, 24, 1, 16])]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma extraBlock3OK : extraBlock3.all (fun p => samplesFit p.1 p.2) = true := by decide +kernel
+
+def extra := extraBlock0 ++ extraBlock1 ++ extraBlock2 ++ extraBlock3
+lemma extraOK : extra.all (fun p => samplesFit p.1 p.2) = true := by
+  simp only [extra,List.all_append,extraBlock0OK, extraBlock1OK, extraBlock2OK, extraBlock3OK,Bool.and_self]
+
+def priced (z : ℕ) : Bool := existing.any (fun p => p.1 == z)
+lemma pricedGrade {z : ℕ} (h : priced z = true) (t : ℕ) : HasGrade t (z,5) := by
+  obtain ⟨⟨f,rows⟩,hf,equal⟩ := List.any_eq_true.1 h
+  have e : f = z := beq_iff_eq.1 equal
+  subst f
+  exact samplePrice (List.all_eq_true.1 existingOK _ hf) t
+
+def raise (e : ℕ × ℕ) : ℕ × ℕ := (e.1, if priced e.1 then max 5 e.2 else e.2)
+lemma raiseGrade {t : ℕ} {e : ℕ × ℕ} (base : HasGrade t e) : HasGrade t (raise e) := by
+  rcases e with ⟨z,h⟩
+  cases flag : priced z with
+  | false => simpa [raise,flag] using base
+  | true =>
+    by_cases low : h ≤ 5
+    · simpa [raise,flag,max_eq_left low] using pricedGrade flag t
+    · simpa [raise,flag,max_eq_right (by omega : 5 ≤ h)] using base
+
+def extraBounds := extra.map fun p => (p.1,5)
+lemma extraGrade (t : ℕ) : ∀ e ∈ extraBounds, HasGrade t e := by
+  rintro e he
+  obtain ⟨p,hp,rfl⟩ := List.mem_map.mp he
+  exact samplePrice (List.all_eq_true.1 extraOK p hp) t
+
+end FourPricing
+
 end InversionFree
 
-def table1 := pr (cut3.map (gradedRow 1)) 0 ++ InversionFree.extraBounds
-lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
+def tableBase1 := pr (cut3.map (gradedRow 1)) 0 ++ InversionFree.extraBounds
+lemma baseGrades1 : ∀ e ∈ tableBase1, HasGrade 1 e := by
   intro e he
   obtain h | h := List.mem_append.1 he
   · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
     exact sg1cut3 v hv
   · exact InversionFree.extraGrade 1 e h
+def table1 := tableBase1.map InversionFree.FourPricing.raise ++ InversionFree.FourPricing.extraBounds
+lemma theGrades1 : ∀ e ∈ table1, HasGrade 1 e := by
+  intro e he
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp h
+    exact InversionFree.FourPricing.raiseGrade (baseGrades1 v hv)
+  · exact InversionFree.FourPricing.extraGrade 1 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck1p0 : BinarySearch.chk [] table1 0 13 1 0x2 0 = false := by decide +kernel
@@ -5745,13 +6217,20 @@ set_option maxHeartbeats 0 in
 lemma sg2face3part2Test : face3part2.all (gradeTest 2 cut2) = true := by decide +kernel
 lemma sg2face3part2 : ∀ e ∈ face3part2, HasGrade 2 (gradedRow 2 e) := addGrades face3part2Bound sg2cut2 sg2face3part2Test
 lemma sg2cut3 : ∀ e ∈ cut3, HasGrade 2 (gradedRow 2 e) := joinGrades (joinGrades sg2face3part0 (joinGrades sg2face3part1 sg2face3part2)) sg2cut2
-def table2 := pr (cut3.map (InversionFree.strengthened 2)) 0 ++ InversionFree.extraBounds
-lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
+def tableBase2 := pr (cut3.map (InversionFree.strengthened 2)) 0 ++ InversionFree.extraBounds
+lemma baseGrades2 : ∀ e ∈ tableBase2, HasGrade 2 e := by
   intro e he
   obtain h | h := List.mem_append.1 he
   · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
     exact InversionFree.strengthenGrade (sg2cut3 v hv)
   · exact InversionFree.extraGrade 2 e h
+def table2 := tableBase2.map InversionFree.FourPricing.raise ++ InversionFree.FourPricing.extraBounds
+lemma theGrades2 : ∀ e ∈ table2, HasGrade 2 e := by
+  intro e he
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp h
+    exact InversionFree.FourPricing.raiseGrade (baseGrades2 v hv)
+  · exact InversionFree.FourPricing.extraGrade 2 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck2p0 : BinarySearch.chk [] table2 0 13 2 0x2 0 = false := by decide +kernel
@@ -5918,13 +6397,20 @@ set_option maxHeartbeats 0 in
 lemma sg3face3part2Test : face3part2.all (gradeTest 3 cut2) = true := by decide +kernel
 lemma sg3face3part2 : ∀ e ∈ face3part2, HasGrade 3 (gradedRow 3 e) := addGrades face3part2Bound sg3cut2 sg3face3part2Test
 lemma sg3cut3 : ∀ e ∈ cut3, HasGrade 3 (gradedRow 3 e) := joinGrades (joinGrades sg3face3part0 (joinGrades sg3face3part1 sg3face3part2)) sg3cut2
-def table3 := pr (cut3.map (InversionFree.strengthened 3)) 0 ++ InversionFree.extraBounds
-lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
+def tableBase3 := pr (cut3.map (InversionFree.strengthened 3)) 0 ++ InversionFree.extraBounds
+lemma baseGrades3 : ∀ e ∈ tableBase3, HasGrade 3 e := by
   intro e he
   obtain h | h := List.mem_append.1 he
   · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp (List.mem_of_mem_filter h)
     exact InversionFree.strengthenGrade (sg3cut3 v hv)
   · exact InversionFree.extraGrade 3 e h
+def table3 := tableBase3.map InversionFree.FourPricing.raise ++ InversionFree.FourPricing.extraBounds
+lemma theGrades3 : ∀ e ∈ table3, HasGrade 3 e := by
+  intro e he
+  obtain h | h := List.mem_append.1 he
+  · obtain ⟨v,hv,rfl⟩ := List.mem_map.mp h
+    exact InversionFree.FourPricing.raiseGrade (baseGrades3 v hv)
+  · exact InversionFree.FourPricing.extraGrade 3 e h
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 lemma gcheck3p0 : BinarySearch.chk [] table3 0 13 3 0x2 0 = false := by decide +kernel

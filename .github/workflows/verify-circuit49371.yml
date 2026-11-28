@@ -1,9 +1,9 @@
-name: Check 59 additional cube restrictions for 49371
+name: Verify four-dimensional gate costs for 49371
 
 on:
   push:
     branches:
-      - ci/identified-cubes49371
+      - ci/four-dimensional-prices49371
     paths: ['lean/PEqualNP/Outside/L_meta_49371.lean', '.github/workflows/verify-circuit49371.yml']
 
 concurrency:
