@@ -1,9 +1,9 @@
-name: Check inverter-count bounds for 49119
+name: Check all twelve coordinate faces for 49119
 
 on:
   push:
     branches:
-      - ci/graded-table-comparisons
+      - ci/extremal-faces49119
     paths: ['lean/PEqualNP/Outside/L_meta_49119.lean', '.github/workflows/verify-circuit49119.yml']
 
 concurrency:
