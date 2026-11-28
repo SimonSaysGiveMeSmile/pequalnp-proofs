@@ -1,9 +1,9 @@
-name: Share initial circuit states for 49199
+name: Check 56 additional cube restrictions for 49199
 
 on:
   push:
     branches:
-      - ci/graded-root49199
+      - ci/identified-cubes49199
     paths: ['lean/PEqualNP/Outside/L_meta_49199.lean', '.github/workflows/verify-circuit49199.yml']
 
 concurrency:
@@ -54,7 +54,23 @@ jobs:
         working-directory: lean
         run: |
           set -o pipefail
-          if /usr/bin/time -v lake build PEqualNP.Outside.L_meta_49199 2>&1 | tee "$RUNNER_TEMP/density.log"; then
+          (
+            start=$(date +%s)
+            while sleep 80; do
+              elapsed=$(( $(date +%s) - start ))
+              memory=$(awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo)
+              last=$(grep -Eo '(gcheck[0-9]+p[0-9]+|sg[123](face[123]part[0-9]+(Test)?|cut[123])|face[123]part[0-9]+(Test|Bound)?|minorRowsOk|extraRowsOK|newPart[0-9]+OK|diagPart[0-9]+OK|theGrades[123]|witness_mono)' "$RUNNER_TEMP/density.log" 2>/dev/null | tail -n 1 || true)
+              if [ -n "$last" ]; then
+                printf '::notice title=Most recent Lean search declaration::%s\n' "$last"
+              fi
+              peak=$(ps -eo rss= | awk '{if ($1>m)m=$1} END {print int(m/1024)}')
+              printf '::notice title=Lean compiler resources::Elapsed %ss. Host has %s MiB available. Largest process uses %s MiB.\n' "$elapsed" "$memory" "$peak"
+            done
+          ) &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+          mkdir -p .lake/build/lib/lean/PEqualNP/Outside
+          if /usr/bin/time -v lake env lean -j1 -Dtrace.Elab.command=true -o .lake/build/lib/lean/PEqualNP/Outside/L_meta_49199.olean PEqualNP/Outside/L_meta_49199.lean 2>&1 | tee "$RUNNER_TEMP/density.log"; then
             exit 0
           fi
           python3 - <<'PYERROR'
@@ -83,3 +99,11 @@ jobs:
           ∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276676744 * 2 ^ 32 + 3936929920) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276676744 * 2 ^ 32 + 3936929920) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)
           CLAIM
           lake env .lake/build/bin/checklemma PEqualNP.Outside.L_meta_49199 "$RUNNER_TEMP/statement.txt" check
+
+      - name: Record hosted compiler resource use
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/density.log" ]; then
+            tail -n 24 "$RUNNER_TEMP/density.log"
+          fi
+          cat /sys/fs/cgroup/memory.events || true
