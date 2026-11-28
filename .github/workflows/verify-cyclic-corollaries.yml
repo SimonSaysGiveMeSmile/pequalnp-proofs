@@ -1,0 +1,106 @@
+name: Check both cyclic parity corollaries
+
+on:
+  push:
+    branches:
+      - ci/cyclic-checked-corollaries
+    paths: ['lean/PEqualNP/Outside/L_clb_*.lean', '.github/workflows/verify-cyclic-corollaries.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch the fork commit
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install the repository's pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+
+
+      - name: Check imports and source for L-clb-127
+        run: |
+          printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/allowed-L-clb-127.json"
+          node .github/scripts/outside-guard.mjs imports lean/PEqualNP/Outside/L_clb_127.lean "$RUNNER_TEMP/allowed-L-clb-127.json" lean/PEqualNP/Outside/L_clb_127.lean check
+
+      - name: Check imports and source for L-clb-128
+        run: |
+          printf '%s\n' '["PEqualNP.Defs"]' > "$RUNNER_TEMP/allowed-L-clb-128.json"
+          node .github/scripts/outside-guard.mjs imports lean/PEqualNP/Outside/L_clb_128.lean "$RUNNER_TEMP/allowed-L-clb-128.json" lean/PEqualNP/Outside/L_clb_128.lean check
+
+      - name: Fetch the pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+
+      - name: Build both theorems and the project checker
+        working-directory: lean
+        run: |
+          set -o pipefail
+          if lake build checklemma PEqualNP.Outside.L_clb_127 PEqualNP.Outside.L_clb_128 2>&1 | tee "$RUNNER_TEMP/corollaries.log"; then exit 0; fi
+          python3 - <<'REPORT'
+          from pathlib import Path
+          import os
+          lines=(Path(os.environ['RUNNER_TEMP'])/'corollaries.log').read_text().splitlines()
+          errors=[i for i,x in enumerate(lines) if 'error: PEqualNP/' in x]
+          msg='\n'.join('\n'.join(lines[i:i+12]) for i in errors[:8]) or '\n'.join(lines[-10:])
+          print('::error title=Corollary build::'+msg.replace('%','%25').replace('\n','%0A'))
+          REPORT
+          exit 1
+
+      - name: Replay the exact statement of L-clb-127
+        working-directory: lean
+        run: |
+          cat > "$RUNNER_TEMP/claim127.txt" <<'CLAIM'
+          ¬ (let n := 3
+          let w := 1
+          let P := 2^(w+1)
+          let inv := fun (G : PEqualNP.CircuitLowerBounds.Circuit) =>
+            (G.gates.filter (fun g => @decide (g.op = PEqualNP.CircuitLowerBounds.GateOp.not) (Classical.propDecidable _))).length
+          let binary := fun (G : PEqualNP.CircuitLowerBounds.Circuit) => G.size - inv G
+          let loc := fun k : Nat => (⟨k % n, Nat.mod_lt _ (Nat.succ_pos 2)⟩ : Fin n)
+          let fits := fun (C : PEqualNP.CircuitLowerBounds.Circuit) =>
+            PEqualNP.MetaComplexity.FanInTwo C ∧ ∀ raw : Fin (n*P) → Bool,
+              let entries := List.ofFn raw
+              let pass := fun (x : Fin n → Bool) => ∀ i : Fin n,
+                let word := ∑ j : Fin (w+1), if x (loc (i.val+j.val)) then 2^j.val else 0
+                entries.getD (i.val*P+word) false = true
+              C.eval entries = (((Finset.univ : Finset (Fin n → Bool)).filter pass).card).testBit 0
+          ∃ C, fits C ∧ binary C ≤ 16)
+          CLAIM
+          lake env .lake/build/bin/checklemma PEqualNP.Outside.L_clb_127 "$RUNNER_TEMP/claim127.txt" check
+
+      - name: Replay the exact statement of L-clb-128
+        working-directory: lean
+        run: |
+          cat > "$RUNNER_TEMP/claim128.txt" <<'CLAIM'
+          ¬ (let n := 4
+          let w := 1
+          let P := 2^(w+1)
+          let inv := fun (G : PEqualNP.CircuitLowerBounds.Circuit) =>
+            (G.gates.filter (fun g => @decide (g.op = PEqualNP.CircuitLowerBounds.GateOp.not) (Classical.propDecidable _))).length
+          let binary := fun (G : PEqualNP.CircuitLowerBounds.Circuit) => G.size - inv G
+          let loc := fun k : Nat => (⟨k % n, Nat.mod_lt _ (Nat.succ_pos 3)⟩ : Fin n)
+          let fits := fun (C : PEqualNP.CircuitLowerBounds.Circuit) =>
+            PEqualNP.MetaComplexity.FanInTwo C ∧ ∀ raw : Fin (n*P) → Bool,
+              let entries := List.ofFn raw
+              let pass := fun (x : Fin n → Bool) => ∀ i : Fin n,
+                let word := ∑ j : Fin (w+1), if x (loc (i.val+j.val)) then 2^j.val else 0
+                entries.getD (i.val*P+word) false = true
+              C.eval entries = (((Finset.univ : Finset (Fin n → Bool)).filter pass).card).testBit 0
+          ∃ C, fits C ∧ binary C ≤ 20)
+          CLAIM
+          lake env .lake/build/bin/checklemma PEqualNP.Outside.L_clb_128 "$RUNNER_TEMP/claim128.txt" check
+
