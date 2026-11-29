@@ -1,0 +1,41 @@
+import PEqualNP.Defs
+
+namespace PEqualNP.Outside.L_meta_65950.Replay
+
+open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
+
+def isAOB : GateOp → Bool
+  | GateOp.and => true
+  | GateOp.or => true
+  | _ => false
+
+def monotone2B (C : Circuit) : Bool :=
+  C.gates.all fun g => isAOB g.op && decide (g.inputs.length ≤ 2)
+
+theorem monotone2B_sound {C : Circuit} (h : monotone2B C = true) : Monotone2 C := by
+  intro g hg
+  have := List.all_eq_true.mp h g hg
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at this
+  refine ⟨?_, this.2⟩
+  have h1 := this.1
+  cases hop : g.op <;> rw [hop] at h1 <;> simp_all [isAOB]
+
+end PEqualNP.Outside.L_meta_65950.Replay
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem PEqualNP.Outside.L_meta_65950 : (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.Monotone2 C ∧
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 10 C ∧
+  C.size ≤ 16 ∧
+  PEqualNP.Represents.Represents (fun (i : Fin 5) (j : Fin 5) => Nat.testBit 20426977 (5 * i.val + j.val)) C) := by
+  let c : PEqualNP.CircuitLowerBounds.Circuit := ⟨[⟨.or, [5, 6]⟩, ⟨.or, [10, 9]⟩, ⟨.and, [11, 4]⟩, ⟨.or, [10, 7]⟩, ⟨.or, [13, 8]⟩, ⟨.and, [14, 3]⟩, ⟨.or, [7, 8]⟩, ⟨.and, [16, 2]⟩, ⟨.and, [13, 1]⟩, ⟨.and, [0, 5]⟩, ⟨.or, [18, 19]⟩, ⟨.or, [17, 20]⟩, ⟨.or, [15, 21]⟩, ⟨.or, [12, 22]⟩], 23⟩
+  refine ⟨c, ?_, ?_, ?_, ?_⟩
+  · exact PEqualNP.Outside.L_meta_65950.Replay.monotone2B_sound (C := c) (by dsimp only [c] <;> decide)
+  · have h : ∀ j : Fin c.gates.length,
+        (PEqualNP.MetaComplexity.NestedCover.gateAt c j.val).inputs.all
+          (fun i => decide (i < 10 + j.val)) = true := by dsimp only [c] <;> decide
+    intro j hj i hi
+    exact of_decide_eq_true ((List.all_eq_true.mp (h ⟨j, hj⟩)) i hi)
+  · dsimp only [c] <;> decide
+  · dsimp only [c] <;> decide
