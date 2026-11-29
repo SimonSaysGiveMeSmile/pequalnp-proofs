@@ -624,3 +624,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/side-five/mark_checked.py L-meta-66020
+      - name: Verify L-meta-66024
+        id: p66024
+        continue-on-error: true
+        run: python3 .github/side-five/ci_check.py L-meta-66024
+      - name: Save receipt for L-meta-66024
+        if: steps.p66024.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-L-meta-66024
+          path: ${{ runner.temp }}/side-five-receipts/L-meta-66024/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-66024
+        if: steps.p66024.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-66024
