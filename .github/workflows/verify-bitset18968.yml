@@ -1,0 +1,40 @@
+name: Check the 35-gate bitset construction
+on:
+  push:
+    branches: [research/bitset-18968]
+    paths:
+      - lean/PEqualNP/Research/Bitset18968.lean
+      - research/bitset-18968/**
+      - .github/workflows/verify-bitset18968.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Fetch the proof
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Reproduce the construction
+        working-directory: research/bitset-18968
+        run: |
+          python3 synthesis.py > "$RUNNER_TEMP/bitset18968.json"
+          diff -u line-witness.json "$RUNNER_TEMP/bitset18968.json"
+      - name: Install the pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+      - name: Check the 35-gate theorem
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build PEqualNP.Research.Bitset18968
