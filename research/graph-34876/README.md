@@ -15,4 +15,13 @@ When a circuit already has a signal combining vertex 2 with any other raw vertex
 
 A circuit with zero NOT gates serves as its own replacement. At 16 or more total gates the displayed construction supplies a replacement. A circuit with one NOT and at most 14 total gates violates the binary lower bound. The 15-gate case with one NOT remains open. The accompanying finite search establishes an optimum of 16 for an OR of bicliques with shared input disjunctions. It enumerated 138 bicliques and visited 69,184 partial covers at cap 15. The search permits intermediate disjunctions to be shared across all factors. Its proof scope is this circuit form. [Reproduce the finite search](rectangle_bound.py)
 
+An independent exhaustive search also finds that every monotone **formula** requires at least 16 gates, with AND/OR nesting unrestricted. Its inputs for the enumeration are the 15 edge masks and the nine maximal independent vertex sets. A monotone function that agrees on those 24 rows agrees everywhere. At each gate count the program retains formulas that are maximal under inclusion of the rows they answer correctly. Replacing a subformula by one that is correct on a superset preserves every correct answer of an AND/OR context. Combining all smaller cost pairs therefore preserves an optimum. The displayed construction attains it. [Formula enumerator](formula_bound.cpp)
+
+The same calculation grants the use of one extra wire for free and asks whether 14 more formula gates suffice. All 56 choices of a raw input pair and operation fail. Thus a 15-gate monotone circuit sharing only one computed wire would need a more complex shared signal than an AND or OR of two raw inputs. The commands below reproduce both calculations.
+
+```sh
+c++ -O3 -std=c++20 formula_bound.cpp -o formula_bound
+./formula_bound --all-single
+```
+
 The Lean file is a research draft pending hosted verification. The branch's CI job builds the imported proof and the new file with the repository's pinned Lean toolchain.
