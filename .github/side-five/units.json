@@ -1,0 +1,15 @@
+{
+  "L-meta-63082": {
+    "gap": {
+      "id": "L-meta-63082",
+      "file": "lean/PEqualNP/Outside/L_meta_63082.lean",
+      "module": "PEqualNP.Outside.L_meta_63082",
+      "statement": "∃ C : PEqualNP.CircuitLowerBounds.Circuit,\n  PEqualNP.MetaComplexity.Monotone2 C ∧\n  PEqualNP.MetaComplexity.NestedCover.ReadsBack 10 C ∧\n  C.size ≤ 13 ∧\n  PEqualNP.Represents.Represents (fun (i : Fin 5) (j : Fin 5) => Nat.testBit 11803811 (5 * i.val + j.val)) C",
+      "imports": [
+        "PEqualNP.Defs"
+      ]
+    },
+    "sha256": "2822760e4d4601d49e3367ea1aab21c4e03c2c1be52b191114055eaa30f10002",
+    "public": "24301bbd4bb2707a970b3bf87ef45475ad09a52e"
+  }
+}

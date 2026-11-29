@@ -1,0 +1,44 @@
+name: Verify assigned side-five proofs
+on:
+  push:
+    branches: [ci/side-five-proofs]
+  workflow_dispatch:
+concurrency:
+  group: side-five-hosted-lean
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  prove:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Fetch this proof
+        run: |
+          git init -q
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Install the pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib and build the checker
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build checklemma PEqualNP.Defs
+      - name: Verify L-meta-63082
+        id: p63082
+        continue-on-error: true
+        run: python3 .github/side-five/ci_check.py L-meta-63082
+      - name: Save receipt for L-meta-63082
+        if: steps.p63082.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-L-meta-63082
+          path: ${{ runner.temp }}/side-five-receipts/L-meta-63082/
+          if-no-files-found: error
+          retention-days: 3
