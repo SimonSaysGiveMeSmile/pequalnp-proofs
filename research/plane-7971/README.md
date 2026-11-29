@@ -73,6 +73,22 @@ There is one further charge when four true incidences are missing from the clean
 
 Run `python3 support_bound.py` to reproduce the counts and lower bounds. The circuit with 64 gates accepts multiple admissible small supports on each output. Cases with several accepted supports are the part of the general lower bound still to resolve.
 
+## An exact cost for one output
+
+The existence of **one** output accepting exactly one admissible support of size at most two already forces **64 gates**, with unrestricted behavior on the other output. The exact single-output cost is 64 when the extra support is a nonincident point-line pair, and 65 when it is two points or two lines. Thus a counterexample to the posted 63-gate lower bound must accept at least two admissible small supports on **each** wire.
+
+With no nested ANDs, every true output has a true support of size at most two. If exactly one of the admissible small supports is true, the output computes the edge function of the incidence graph with exactly one extra edge. A pair of two points or two lines leaves the graph four-cycle-free. Every middle term is a star. The 53 edges and the plane's 13-edge perfect matching give at least $53+13-1=65$ gates by the star-center count. Stars centered at all points, or all lines respectively, achieve 65 by assigning the extra edge to one of its endpoints.
+
+For a mixed extra $(p,l)$ there are 35 possible rectangles containing it. They touch 12 true incidences. The program chooses the set $H$ of incidences requiring those rectangles, gives the clean part its matching lower bound, then enumerates covers of $H$ by exceptional rectangles. The extra point-side OR operands use only the five points consisting of $p$ and the four points of $l$. On the line side they use only $l$ and the four lines through $p$.
+
+For each side, the program supplies all raw inputs and every subset already coverable by a clean star as free operands. This deliberately gives the construction the benefit of all possible reuse from clean stars. Every remaining OR needed on either side is an additional gate. The two sets of gate charges are disjoint because one uses only points and one uses only lines. To compute their minimum, expand a largest required disjunction into two proper subsets with that union. Process the distinct remaining requirements together, so intermediate OR gates may be shared.
+
+Translation of labels and multiplication by three preserve the Singer plane. These operations reduce all 117 mixed exceptions to three representatives. All 4,096 choices of $H$ per representative give at least 64 gates. The bound reaches 64 only when $H$ is the entire true star at $p$ or the entire true star at $l$.
+
+For the matching construction, pick a point $r$ on $l$. The line $m$ through $p$ and $r$ differs from $l$. Form the OR of the line bits $l,m$ once and use it for both point stars $p,r$. The star at $p$ receives the extra line $l$. The stars now cost 52 gates in all, with 12 final OR gates. The complete list for point 0 and line 1 is in `single-output.json`. Run `python3 single_output.py` to reproduce the bounds and gate list.
+
+An independent two-output enumeration also treats the case where one output has one exceptional support and the other has two. It allows terms on the latter output to contain both of its exceptions. The seven orbits of the single exception give 100,474 representative configurations, or 3,918,486 labeled choices with the other two exceptions unordered. All give at least 64 gates. Run `python3 two_extra_bounds.py` to reproduce the distribution.
+
 ## A structural consequence
 
 Both output wires have indices below $26+C.\mathrm{size}$. An out-of-range read returns false, whereas both wires accept the incidence of point 0 with line 0. Both indices are at least 26 because the two valid input pairs $(0,0)$ and $(1,1)$ have disjoint raw supports. The wires are distinct because feeding the first wire's small free witness to both copies of the same wire would violate rejection. More generally, any wire whose truth implies both outputs must reject every admissible small support.

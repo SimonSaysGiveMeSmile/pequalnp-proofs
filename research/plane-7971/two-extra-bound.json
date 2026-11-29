@@ -1,0 +1,78 @@
+{
+  "configurations": 3918486,
+  "counts_by_lower_bound": {
+    "64": 3900,
+    "65": 145860,
+    "66": 576498,
+    "67": 945126,
+    "68": 1611792,
+    "69": 488124,
+    "70": 147186
+  },
+  "lowest_bound": 64,
+  "representatives": [
+    {
+      "single": [
+        0,
+        1
+      ],
+      "orbit_size": 39,
+      "other_choices": 14878,
+      "lowest_bound": 64
+    },
+    {
+      "single": [
+        0,
+        2
+      ],
+      "orbit_size": 39,
+      "other_choices": 14878,
+      "lowest_bound": 64
+    },
+    {
+      "single": [
+        0,
+        14
+      ],
+      "orbit_size": 39,
+      "other_choices": 11476,
+      "lowest_bound": 65
+    },
+    {
+      "single": [
+        0,
+        15
+      ],
+      "orbit_size": 39,
+      "other_choices": 11476,
+      "lowest_bound": 65
+    },
+    {
+      "single": [
+        0,
+        20
+      ],
+      "orbit_size": 39,
+      "other_choices": 11476,
+      "lowest_bound": 65
+    },
+    {
+      "single": [
+        13,
+        14
+      ],
+      "orbit_size": 39,
+      "other_choices": 18145,
+      "lowest_bound": 64
+    },
+    {
+      "single": [
+        13,
+        15
+      ],
+      "orbit_size": 39,
+      "other_choices": 18145,
+      "lowest_bound": 64
+    }
+  ]
+}
