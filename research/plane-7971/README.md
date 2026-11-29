@@ -12,6 +12,8 @@ Both outputs accept all 52 incidences. If the union of two small supports is fre
 
 The circuit file lists every gate in evaluation order. The accompanying program enumerates the 300 admissible supports of size at most two. The first wire accepts 82 of these and the second accepts 22. No pair of accepted supports has an admissible union.
 
+The file `bypass.cpp` explores replacements of one or two gates in this circuit by earlier wires. It evaluates the 52 incidences first, then checks the small-support conditions. Of 6,564,080 replacements, 6,435 preserved all incidence acceptances and zero preserved the full small-support conditions. This search covers only those replacements of the displayed circuit. Compile the source with a C++20 compiler and feed it the gate count and the two output indices on the first line, followed by one line per gate containing the AND flag (1 for AND, 0 for OR) and its two input indices. The totals are in `bypass-search.jsonl`.
+
 ## Minimum in a family of constructions
 
 Choose nonempty sets of points $P$ and lines $L$ such that every point in $P$ lies on every line in $L$. Construct the common wire from stars covering the incidences outside $P\times L$. Each star is built as one center ANDed with a disjunction of its assigned leaves. Give each output a final OR with its own disjunction of the points in $P$ or the lines in $L$.
@@ -88,6 +90,33 @@ Translation of labels and multiplication by three preserve the Singer plane. The
 For the matching construction, pick a point $r$ on $l$. The line $m$ through $p$ and $r$ differs from $l$. Form the OR of the line bits $l,m$ once and use it for both point stars $p,r$. The star at $p$ receives the extra line $l$. The stars now cost 52 gates in all, with 12 final OR gates. The complete list for point 0 and line 1 is in `single-output.json`. Run `python3 single_output.py` to reproduce the bounds and gate list.
 
 An independent two-output enumeration also treats the case where one output has one exceptional support and the other has two. It allows terms on the latter output to contain both of its exceptions. The seven orbits of the single exception give 100,474 representative configurations, or 3,918,486 labeled choices with the other two exceptions unordered. All give at least 64 gates. Run `python3 two_extra_bounds.py` to reproduce the distribution.
+
+## Two exceptional supports on each output
+
+If each output accepts exactly two admissible supports of size at most two, the circuit needs **at least 63 gates**. An accepted singleton would yield more than two admissible supports by monotonicity, so the exceptions are pairs. Each pair accepted by one output must have an inadmissible union with each pair accepted by the other. There are **211,232,736** compatible labeled configurations, keeping the two outputs ordered and each output's exceptions unordered.
+
+To count the configurations, extend an ordered quadrangle of points by repeatedly joining two points and meeting two lines. The program checks that each of the 5,616 resulting maps is bijective and preserves the incidence relation. There are 37 orbits for the exceptions on the first output and 225,952 representative configurations after choosing the exceptions on the second.
+
+Every useful middle AND is a rectangle in the graph obtained by adjoining the two exceptional pairs of its output to the incidence graph. A rectangle contains at most four true incidences. For a star this follows from the plane's degree. A two-by-three rectangle containing five true pairs would contain a true four-cycle. With at most two exceptional pairs, every two-by-four rectangle contains a true four-cycle, as does every three-by-three rectangle. These observations cover every larger shape.
+
+Write $H$ for the $k$ incidences missed by all clean middle terms, $m$ for the size of a matching of the remaining incidences, and $d$ for the number of exceptional middle terms. The connected-output count gives $52-k+m+2d-1$. If the outputs share no middle term, each needs at least 13 terms to cover the 52 incidences, giving $52-k+d+24$. For each proposed $H$, a set-cover recurrence lower-bounds $d$ on both outputs.
+
+The remaining charge concerns the raw input disjunctions feeding the exceptional ANDs. Give the circuit every singleton and every subset of every clean star's remaining neighborhood for free. Any additional disjunction needs a separate input OR. Enumerate all rectangles containing either exception, with their actual two operands. Expand a largest required operand into two proper subsets with that union, retaining all other required operands so both outputs can share intermediate ORs. Even with the free signals, every feasible choice costs at least 63 gates. Run `python3 two_by_two.py` for the enumeration and `two-by-two.json` for its recorded totals.
+
+Consequently, any circuit of size 62 or below meeting the posted conditions would need at least two admissible small supports on each output and at least three on one of them.
+
+## What every output must do on individual inputs
+
+Fix an accepted admissible support on one wire. Every singleton that forms an admissible union with it must be rejected by the other wire. Any incidence joining two such singletons must still be accepted by that other wire. Counting all 300 possible opposite supports gives these lower bounds.
+
+| Opposite witness | Number of witnesses | Singletons forced false | Accepted incidences with both endpoints individually false |
+| --- | ---: | ---: | ---: |
+| Empty | 1 | 26 | 52 |
+| One point or one line | 26 | 22 | 36 |
+| One nonincident point and line | 117 | 18 | 24 |
+| Two points or two lines | 156 | 17 | 18 |
+
+Thus **both** output cones must contain an AND gate. A disjunction of raw bits cannot be true on a pair with both endpoints individually false. The outputs also have private witnesses by the rejection hypothesis. If either wire were used to compute the other, a downstream AND would nest above the first one's AND. An OR-only path would carry the first wire's private witness to the other output. This rules out both dependency directions. In particular, the whole circuit needs at least one gate beyond the gates in either individual output cone. Run `python3 private_pairs.py` to reproduce the table.
 
 ## A structural consequence
 

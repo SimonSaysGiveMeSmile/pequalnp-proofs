@@ -36,6 +36,10 @@ jobs:
           diff -u two-extra-bound.json "$RUNNER_TEMP/plane7971-two-extras.json"
           python3 single_output.py > "$RUNNER_TEMP/plane7971-single.json"
           diff -u single-output.json "$RUNNER_TEMP/plane7971-single.json"
+          python3 two_by_two.py > "$RUNNER_TEMP/plane7971-two-by-two.json"
+          diff -u two-by-two.json "$RUNNER_TEMP/plane7971-two-by-two.json"
+          python3 private_pairs.py > "$RUNNER_TEMP/plane7971-private-pairs.json"
+          diff -u private-pairs.json "$RUNNER_TEMP/plane7971-private-pairs.json"
       - name: Install the pinned Lean toolchain
         run: |
           elan_dir="$RUNNER_TEMP/proof-elan"

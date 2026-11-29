@@ -98,6 +98,19 @@ def noNested (C : Circuit) := ¬ ∃ i j : Nat,
 def hasWitness (C : Circuit) (w : Nat) :=
   ∃ S : Support, S.card ≤ 2 ∧ good S ∧ value C w S = true
 
+theorem privateWitnesses {C : Circuit} {u v : Nat} (neg : rejects C u v)
+    (hu : hasWitness C u) (hv : hasWitness C v) :
+    (∃ A : Support, A.card ≤ 2 ∧ good A ∧
+      value C u A = true ∧ value C v A = false) ∧
+    (∃ B : Support, B.card ≤ 2 ∧ good B ∧
+      value C v B = true ∧ value C u B = false) := by
+  obtain ⟨A, ha, ga, ua⟩ := hu
+  obtain ⟨B, hb, gb, vb⟩ := hv
+  have hAA := neg A A ha ha (by simpa using ga)
+  have hBB := neg B B hb hb (by simpa using gb)
+  exact ⟨⟨A, ha, ga, ua, by simpa [ua] using hAA⟩,
+    ⟨B, hb, gb, vb, by simpa [vb] using hBB⟩⟩
+
 def orderedBound := ∀ (C : Circuit) (u v : Nat),
   (u < v ∧ v < 26+C.size ∧ PEqualNP.MetaComplexity.Monotone2 C ∧
     PEqualNP.MetaComplexity.NestedCover.ReadsBack 26 C ∧ noNested C) →

@@ -1,0 +1,32 @@
+[
+  {
+    "opposite_witness": "empty",
+    "witnesses": 1,
+    "forced_false_singletons": 26,
+    "incidences_with_both_endpoints_false": 52
+  },
+  {
+    "opposite_witness": "point and line",
+    "witnesses": 117,
+    "forced_false_singletons": 18,
+    "incidences_with_both_endpoints_false": 24
+  },
+  {
+    "opposite_witness": "singleton",
+    "witnesses": 26,
+    "forced_false_singletons": 22,
+    "incidences_with_both_endpoints_false": 36
+  },
+  {
+    "opposite_witness": "two lines",
+    "witnesses": 78,
+    "forced_false_singletons": 17,
+    "incidences_with_both_endpoints_false": 18
+  },
+  {
+    "opposite_witness": "two points",
+    "witnesses": 78,
+    "forced_false_singletons": 17,
+    "incidences_with_both_endpoints_false": 18
+  }
+]

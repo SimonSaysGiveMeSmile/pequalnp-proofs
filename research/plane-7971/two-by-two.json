@@ -1,0 +1,10 @@
+{
+  "first_exception_orbits": 37,
+  "verified_label_permutations": 5616,
+  "representative_configurations": 225952,
+  "labeled_configurations": 211232736,
+  "bound_capped_at_63": {
+    "63": 211232736
+  },
+  "sample_unresolved": []
+}
