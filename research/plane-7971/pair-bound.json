@@ -1,0 +1,53 @@
+{
+  "ordered_pairs": 7020,
+  "distinct_intersections": 702,
+  "pair_shapes": [
+    {
+      "intersection_size": 3,
+      "matching_size": 13,
+      "pairs": 5616
+    },
+    {
+      "intersection_size": 6,
+      "matching_size": 13,
+      "pairs": 1404
+    }
+  ],
+  "gate_bounds": [
+    {
+      "missing_from_clean_terms": 0,
+      "minimum_dirty_terms": 2,
+      "total_at_least": 67
+    },
+    {
+      "missing_from_clean_terms": 1,
+      "minimum_dirty_terms": 2,
+      "total_at_least": 66
+    },
+    {
+      "missing_from_clean_terms": 2,
+      "minimum_dirty_terms": 2,
+      "total_at_least": 65
+    },
+    {
+      "missing_from_clean_terms": 3,
+      "minimum_dirty_terms": 3,
+      "total_at_least": 66
+    },
+    {
+      "missing_from_clean_terms": 4,
+      "minimum_dirty_terms": 4,
+      "total_at_least": 67
+    },
+    {
+      "missing_from_clean_terms": 5,
+      "minimum_dirty_terms": 4,
+      "total_at_least": 66
+    },
+    {
+      "missing_from_clean_terms": 6,
+      "minimum_dirty_terms": 4,
+      "total_at_least": 65
+    }
+  ]
+}

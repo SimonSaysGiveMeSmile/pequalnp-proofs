@@ -1,0 +1,40 @@
+{
+  "possible_exceptional_supports_per_wire": 273,
+  "compatible_ordered_pairs": 46176,
+  "by_type": {
+    "lines/lines": {
+      "ordered_pairs": 4602,
+      "gate_lower_bound": 65
+    },
+    "lines/mixed": {
+      "ordered_pairs": 10764,
+      "gate_lower_bound": 65
+    },
+    "lines/points": {
+      "ordered_pairs": 9828,
+      "gate_lower_bound": 67
+    },
+    "mixed/mixed": {
+      "ordered_pairs": 7020,
+      "gate_lower_bound": 66
+    },
+    "mixed/points": {
+      "ordered_pairs": 10764,
+      "gate_lower_bound": 65
+    },
+    "points/points": {
+      "ordered_pairs": 3198,
+      "gate_lower_bound": 65
+    }
+  },
+  "minimum_bound_by_omitted_incidences": {
+    "0": 68,
+    "1": 67,
+    "2": 66,
+    "3": 65,
+    "4": 65,
+    "5": 66,
+    "6": 65
+  },
+  "overall_gate_lower_bound": 65
+}

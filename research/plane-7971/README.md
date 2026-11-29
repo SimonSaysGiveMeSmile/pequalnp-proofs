@@ -25,6 +25,54 @@ If $e$ incidences remain and they are assigned to $t$ stars, the stars use $e$ g
 | 3 | 104 | 13 | 65 |
 | 4 | 26 | 12 | 64 |
 
+## A 65-gate lower bound for outputs with one extra point-line pair each
+
+Consider circuits that first form disjunctions of point bits and disjunctions of line bits. Each middle AND takes one of each and represents a rectangle of point-line pairs. The two outputs are disjunctions of these terms. Disjunctions and terms may be shared. Suppose that on two-bit point-line inputs each output accepts all 52 incidences and exactly one extra nonincident pair. Every such circuit satisfying the rejection hypothesis has **at least 65 gates**.
+
+Write the two extra pairs as $(p,l)$ and $(q,m)$. Rejection requires $p$ on $m$ or $q$ on $l$. Otherwise their union is admissible and both wires accept. There are 7,020 ordered choices satisfying this condition.
+
+Call a rectangle clean when every pair it contains is an incidence. The absence of four-cycles makes every nonempty clean rectangle a star. A rectangle containing the extra pair of an output can consist of part of its row, part of its column, or a two-by-two square with three real incidences. Larger rectangles with both sides of size at least two would already contain a four-cycle of incidences. These possibilities exhaust the rectangles that can feed the output.
+
+Let $H$ consist of the incidences missed by all clean terms, and let $k$ be its size. A member of $H$ must be covered by a rectangle containing the extra pair on each output. Intersecting the two sets of incidences those rectangles can cover gives three candidates in 5,616 cases and six candidates in 1,404 cases. In each configuration a 13-edge matching survives even after removing the entire intersection. The clean stars therefore have at least 13 distinct centers.
+
+If $d$ is the total number of middle terms containing an extra pair and $c$ is the number of clean middle terms used, three counts give the bound.
+
+- The clean ANDs and their input OR gates together cost at least $52-k$. For one center, $r$ AND terms with $t$ distinct leaves require at least $t-r$ OR gates to supply their leaf operands. Across different centers, a useful OR with two distinct leaves cannot be shared since two centers have at most one common neighbor. Redundant singleton signals can be contracted for this count. Summing over centers charges every clean incidence at least once.
+- The $d$ other AND gates are distinct. A term containing either extra pair cannot feed the other output because the extras differ.
+- The OR gates above the middle terms number at least $c+d-2$. Starting at two output roots, each binary OR can increase the number of distinct reachable leaves by at most one. There are $c+d$ distinct term outputs to reach.
+
+Together these give at least $52-k+13+2d-2$ gates. For each ordered choice, the program enumerates all subsets $H$ of the common candidate set. A small set-cover recurrence gives the fewest rectangles containing each extra pair that cover $H$ on that output. At least one such term is required even for empty $H$.
+
+| $k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum $d$ over compatible choices | 2 | 2 | 2 | 3 | 4 | 4 | 4 |
+| Gates required | 67 | 66 | 65 | 66 | 67 | 66 | 65 |
+
+Run `python3 pair_bound.py` to reproduce the matching counts and this table from the incidence relation.
+
+## One admissible exceptional support on each wire
+
+The counting argument extends to physical circuits in the posted statement if **each output accepts exactly one admissible support of size at most two**. Such circuits require **at least 65 gates**. Consequently a circuit with at most 62 gates satisfying the hypotheses would have to accept two or more such supports on at least one output.
+
+An exceptional support must be a pair. If an output accepted the empty set or a singleton, monotonicity would give multiple admissible supports: for a singleton, add another vertex of the same kind. After discarding unused gates and simplifying constants and unary gates, each live AND therefore combines disjunctions on two disjoint sets of raw variables. An input shared between the disjunctions would make a singleton accepted. The hypothesis forbidding nested ANDs makes every path above such a term an OR path. An OR of raw bits cannot reach the output directly, since that too would accept a singleton. These observations give disjunctions of complete bipartite terms on the 26 raw vertices, even when a term uses both kinds of vertex on one side.
+
+There are 273 admissible exceptional pairs. For ordered pairs of them the rejection condition permits exactly 46,176 choices. The enumeration applies the posted admissibility conditions to their union, including collinearity of three points, concurrency of three lines, and the bound on the number of lines. The two exceptions are distinct. When an exception joins two points or two lines, adding its edge to the incidence graph cannot form a four-cycle through it: the other three edges alternate between points and lines. Any term containing that exception is therefore a star. Every term in all six type combinations covers at most four true incidences.
+
+Two refinements of the gate count apply. If some middle term feeds both outputs, the two output roots belong to the same connected graph of final OR gates. Those gates now number at least $c+d-1$. If no term feeds both outputs, each output needs at least 13 of its own terms to cover the 52 incidences. The two covers then have at least 26 terms altogether.
+
+There is one further charge when four true incidences are missing from the clean terms. If two exceptional terms suffice, one per output, both cover all four incidences. They must be stars with the same center. Each needs a disjunction of the four true neighbors and its exceptional neighbor. The two five-input disjunctions are distinct and exceed the degree of any clean star, so their root gates have not been counted among the clean input ORs. A third exceptional term supplies at least the same two-gate increase in the connected count.
+
+| Types of the two exceptional pairs | Compatible ordered choices | Gates required |
+| --- | ---: | ---: |
+| Two points / two points | 3,198 | 65 |
+| Two lines / two lines | 4,602 | 65 |
+| Two points / two lines | 9,828 | 67 |
+| Two points / point and line | 10,764 | 65 |
+| Two lines / point and line | 10,764 | 65 |
+| Point and line / point and line | 7,020 | 66 |
+
+Run `python3 support_bound.py` to reproduce the counts and lower bounds. The circuit with 64 gates accepts multiple admissible small supports on each output. Cases with several accepted supports are the part of the general lower bound still to resolve.
+
 ## A structural consequence
 
 Both output wires have indices below $26+C.\mathrm{size}$. An out-of-range read returns false, whereas both wires accept the incidence of point 0 with line 0. Both indices are at least 26 because the two valid input pairs $(0,0)$ and $(1,1)$ have disjoint raw supports. The wires are distinct because feeding the first wire's small free witness to both copies of the same wire would violate rejection. More generally, any wire whose truth implies both outputs must reject every admissible small support.

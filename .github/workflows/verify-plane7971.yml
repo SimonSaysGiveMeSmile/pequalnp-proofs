@@ -28,6 +28,10 @@ jobs:
         run: |
           python3 star_witnesses.py > "$RUNNER_TEMP/plane7971-circuit.json"
           diff -u circuit.json "$RUNNER_TEMP/plane7971-circuit.json"
+          python3 pair_bound.py > "$RUNNER_TEMP/plane7971-pairs.json"
+          diff -u pair-bound.json "$RUNNER_TEMP/plane7971-pairs.json"
+          python3 support_bound.py > "$RUNNER_TEMP/plane7971-supports.json"
+          diff -u support-bound.json "$RUNNER_TEMP/plane7971-supports.json"
       - name: Install the pinned Lean toolchain
         run: |
           elan_dir="$RUNNER_TEMP/proof-elan"
