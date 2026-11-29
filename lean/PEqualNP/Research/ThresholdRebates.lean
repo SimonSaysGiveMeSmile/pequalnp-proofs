@@ -219,4 +219,226 @@ theorem rebateHost {k m : ℕ} (T : Fin m → Ports k) (injective : Function.Inj
   change (∑ j, term j) = X.sum sprice + _
   rw [← split, hsingle, hh, Nat.add_comm]
 
+private theorem atomProbeOne {k : ℕ} (U : Ports k) (i : Fin k) :
+    atom U {i} = if U = {i} then 1 else 0 := by
+  classical
+  by_cases h : U.card = 1
+  · obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp h
+    by_cases e : a = i
+    · subst a; simp [atom]
+    · have absent : a ∉ ({i} : Ports k) := by simpa using e
+      simp [atom, e, Finset.singleton_inter_of_notMem absent]
+  · have c : (U ∩ {i}).card ≤ 1 := by
+      have hsub : U ∩ ({i} : Ports k) ⊆ {i} := Finset.inter_subset_right
+      simpa using Finset.card_le_card hsub
+    have ne : U ≠ {i} := by rintro rfl; simp at h
+    simp [atom, h, ne, Nat.sub_eq_zero_of_le c]
+
+private theorem cardInterInsert {k : ℕ} (U X : Ports k) (a : Fin k) (ha : a ∉ X) :
+    (U ∩ insert a X).card = (U ∩ X).card + if a ∈ U then 1 else 0 := by
+  classical
+  by_cases u : a ∈ U
+  · have e : U ∩ insert a X = insert a (U ∩ X) := by
+      ext z
+      simp only [Finset.mem_inter, Finset.mem_insert]
+      aesop
+    rw [e, Finset.card_insert_of_notMem (by simp [ha]), if_pos u]
+  · have e : U ∩ insert a X = U ∩ X := by
+      ext z
+      simp only [Finset.mem_inter, Finset.mem_insert]
+      aesop
+    simp [e, u]
+
+/-- The mixed difference of two distinct new ports detects supports that
+contain both of them and avoid everything already pinned. -/
+theorem atomMixed {k : ℕ} (U X : Ports k) (a b : Fin k)
+    (ab : a ≠ b) (ha : a ∉ X) (hb : b ∉ X) :
+    (atom U (insert a (insert b X)) : ℤ) - atom U (insert a X) - atom U (insert b X) + atom U X =
+      (if a ∈ U ∧ b ∈ U ∧ Disjoint U X then 1 else 0) := by
+  classical
+  have bad : U.card = 1 → a ∈ U → b ∈ U → False := by
+    intro hc
+    obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hc
+    simp only [Finset.mem_singleton]
+    exact fun e f => ab (e.trans f.symm)
+  have dis : Disjoint U X ↔ (U ∩ X).card = 0 := by
+    rw [Finset.disjoint_iff_inter_eq_empty, Finset.card_eq_zero]
+  have ha' : a ∉ insert b X := by simp [ab, ha]
+  unfold atom
+  simp only [cardInterInsert U (insert b X) a ha', cardInterInsert U X b hb,
+    cardInterInsert U X a ha]
+  by_cases c : U.card = 1 <;> by_cases u : a ∈ U <;> by_cases v : b ∈ U <;>
+    by_cases z : (U ∩ X).card = 0 <;> simp [c, u, v, dis, z] at * <;> omega
+
+/-- Distinct, nonempty supports give linearly independent integer-valued
+rebates on the set of all pin masks. -/
+theorem probeSeparates {k m : ℕ} (T : Fin m → Ports k) (inj : Function.Injective T)
+    (ne : ∀ j, (T j).Nonempty) (v : Fin m → ℤ)
+    (zero : ∀ X : Ports k, (∑ j : Fin m, (atom (T j) X : ℤ) * v j) = 0) :
+    ∀ j, v j = 0 := by
+  classical
+  by_contra! someNonzero
+  let nz := Finset.univ.filter (fun j : Fin m => v j ≠ 0)
+  have existsNz : nz.Nonempty := by
+    obtain ⟨j, hj⟩ := someNonzero
+    exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩⟩
+  obtain ⟨j, hj, minimal⟩ := Finset.exists_min_image nz (fun j => (T j).card) existsNz
+  have valne : v j ≠ 0 := (Finset.mem_filter.mp hj).2
+  by_cases singleton : (T j).card = 1
+  · obtain ⟨i, hi⟩ := Finset.card_eq_one.mp singleton
+    have own : (atom (T j) {i} : ℤ) * v j = v j := by simp [atomProbeOne, hi]
+    have isolated : (∑ q : Fin m, (atom (T q) {i} : ℤ) * v q) =
+        (atom (T j) {i} : ℤ) * v j := by
+      apply Finset.sum_eq_single_of_mem j (Finset.mem_univ _)
+      intro q _ qj
+      have nq : T q ≠ {i} := fun h => qj (inj (h.trans hi.symm))
+      simp [atomProbeOne, nq]
+    exact valne (own.symm.trans (isolated.symm.trans (zero {i})))
+  · have gt : 1 < (T j).card := by
+      have := Finset.card_pos.mpr (ne j)
+      omega
+    obtain ⟨a, ha, b, hb, ab⟩ := Finset.one_lt_card.mp gt
+    let X : Ports k := Finset.univ \ T j
+    have ax : a ∉ X := by simp [X, ha]
+    have bx : b ∉ X := by simp [X, hb]
+    let signal : Fin m → ℤ := fun q =>
+      if a ∈ T q ∧ b ∈ T q ∧ Disjoint (T q) X then 1 else 0
+    have mixed : (∑ q : Fin m, signal q * v q) = 0 := by
+      calc
+        _ = ∑ q : Fin m,
+            ((atom (T q) (insert a (insert b X)) : ℤ) * v q -
+              atom (T q) (insert a X) * v q - atom (T q) (insert b X) * v q +
+              atom (T q) X * v q) := by
+          apply Finset.sum_congr rfl
+          intro q _
+          change (if a ∈ T q ∧ b ∈ T q ∧ Disjoint (T q) X then (1 : ℤ) else 0) * _ = _
+          rw [← atomMixed (T q) X a b ab ax bx]
+          ring
+        _ = 0 := by simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, zero]; ring
+    have disj : Disjoint (T j) X := by
+      apply Finset.disjoint_left.mpr
+      intro z hz hx
+      exact (Finset.mem_sdiff.mp hx).2 hz
+    have own : signal j * v j = v j := by simp [signal, ha, hb, disj]
+    have isolate : (∑ q : Fin m, signal q * v q) = signal j * v j := by
+      apply Finset.sum_eq_single_of_mem j (Finset.mem_univ _)
+      intro q _ diff
+      by_cases hq : v q = 0
+      · simp [hq]
+      by_cases hd : Disjoint (T q) X
+      · have sub : T q ⊆ T j := by
+          intro p hp
+          by_contra h
+          exact Finset.disjoint_left.mp hd hp (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, h⟩)
+        have cm := minimal q (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hq⟩)
+        exact (diff (inj (Finset.eq_of_subset_of_card_le sub cm))).elim
+      · simp [signal, hd]
+    exact valne (own.symm.trans (isolate.symm.trans mixed))
+
+/-- A zero radix expansion whose signed coefficients are strictly smaller
+than the radix has every coefficient zero. -/
+theorem radixZero {B : ℤ} (positive : 0 < B) (m : ℕ) (d : Fin m → ℤ)
+    (small : ∀ i, |d i| < B) (vanish : (∑ i, B ^ i.val * d i) = 0) :
+    ∀ i, d i = 0 := by
+  induction m with
+  | zero => exact Fin.elim0
+  | succ n ih =>
+    let rest : ℤ := ∑ i : Fin n, B ^ i.val * d i.succ
+    have split : d 0 + B * rest = 0 := by
+      rw [Fin.sum_univ_succ] at vanish
+      simpa [rest, Fin.val_succ, pow_succ, Finset.mul_sum, mul_left_comm,
+        mul_assoc, mul_comm] using vanish
+    have divides : B ∣ d 0 := ⟨-rest, by linarith⟩
+    have first := Int.eq_zero_of_abs_lt_dvd divides (small 0)
+    have tail : rest = 0 := by
+      rw [first, zero_add] at split
+      exact (mul_eq_zero.mp split).resolve_left positive.ne'
+    intro i
+    exact Fin.cases first (ih (fun t => d t.succ) (fun t => small t.succ) tail) i
+
+/-- Complete a list of integer columns by coordinate vectors and maximize the
+number of original columns. Expansion in a remaining coordinate column gives
+an integral annihilator. Ternary entries give the factorial cofactor bound. -/
+theorem columnsOrCofactor {α : Type} [Fintype α] (n : ℕ) (U : α → Fin (n+1) → ℤ) :
+    (∃ f : Fin (n+1) → α,
+      (Matrix.of (fun i j : Fin (n+1) => U (f j) i)).det ≠ 0) ∨
+    (∃ v : Fin (n+1) → ℤ, (∃ i, v i ≠ 0) ∧
+      (∀ a, (∑ i, v i * U a i) = 0) ∧
+      ((∀ a i, |U a i| ≤ 1) → ∀ i, |v i| ≤ (n.factorial : ℤ))) := by
+  classical
+  let I := Fin (n+1)
+  let M (c : I → α ⊕ I) : Matrix I I ℤ :=
+    Matrix.of fun i j => (c j).elim (fun a => U a i) (fun b => if i = b then 1 else 0)
+  let good := Finset.univ.filter (fun c : I → α ⊕ I => (M c).det ≠ 0)
+  let orig (c : I → α ⊕ I) := Finset.univ.filter (fun j => ∃ a, c j = Sum.inl a)
+  have idMat : M (fun j => Sum.inr j) = 1 := by
+    ext i j
+    simp [M, Matrix.one_apply]
+  have nonempty : good.Nonempty := by
+    refine ⟨fun j => Sum.inr j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
+    rw [idMat, Matrix.det_one]
+    exact one_ne_zero
+  obtain ⟨c, hc, maximal⟩ := Finset.exists_max_image good (fun d => (orig d).card) nonempty
+  have detC : (M c).det ≠ 0 := (Finset.mem_filter.mp hc).2
+  by_cases all : ∀ j, ∃ a, c j = Sum.inl a
+  · choose f hf using all
+    left
+    refine ⟨f, ?_⟩
+    have mc : M c = Matrix.of (fun i j : I => U (f j) i) := by
+      ext i j
+      simp [M, hf j]
+    rwa [← mc]
+  · right
+    push_neg at all
+    obtain ⟨t, ht⟩ := all
+    have unused : t ∉ orig c := by simpa [orig] using ht
+    let v (i : I) : ℤ :=
+      (-1) ^ (i.val+t.val) * ((M c).submatrix i.succAbove t.succAbove).det
+    have expansion : (M c).det = ∑ i, v i * M c i t := by
+      rw [Matrix.det_succ_column (M c) t]
+      apply Finset.sum_congr rfl
+      intro i _
+      simp only [v]
+      ring
+    have nz : ∃ i, v i ≠ 0 := by
+      by_contra! hv
+      exact detC (by simpa [hv] using expansion)
+    refine ⟨v, nz, ?_, ?_⟩
+    · intro a
+      let d := Function.update c t (Sum.inl a)
+      have increase : orig d = insert t (orig c) := by
+        ext j
+        by_cases h : j = t
+        · subst j; simp [d, orig]
+        · simp [d, orig, Function.update_of_ne h, h]
+      have singular : (M d).det = 0 := by
+        by_contra hd
+        have cap := maximal d (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hd⟩)
+        rw [increase, Finset.card_insert_of_notMem unused] at cap
+        omega
+      have expansion' := Matrix.det_succ_column (M d) t
+      rw [singular] at expansion'
+      rw [expansion']
+      apply Finset.sum_congr rfl
+      intro i _
+      have minor : (M d).submatrix i.succAbove t.succAbove =
+          (M c).submatrix i.succAbove t.succAbove := by
+        ext p q
+        simp [M, d, Matrix.submatrix_apply, Function.update_of_ne (Fin.succAbove_ne t q)]
+      simp only [minor, v]
+      have entry : M d i t = U a i := by simp [M, d]
+      rw [entry]
+      ring
+    · intro bounded i
+      have bound (p q : Fin n) : |((M c).submatrix i.succAbove t.succAbove) p q| ≤ 1 := by
+        change |(c (t.succAbove q)).elim _ _| ≤ 1
+        cases e : c (t.succAbove q) with
+        | inl a => exact bounded a _
+        | inr b =>
+          change |(if i.succAbove p = b then (1 : ℤ) else 0)| ≤ 1
+          split <;> norm_num
+      have detB := Matrix.det_le (A := (M c).submatrix i.succAbove t.succAbove)
+        (abv := (AbsoluteValue.abs : AbsoluteValue ℤ ℤ)) (x := (1 : ℤ)) bound
+      simpa [v, abs_mul, abs_pow, nsmul_eq_mul] using detB
+
 end PEqualNP.Research.ThresholdRebates
