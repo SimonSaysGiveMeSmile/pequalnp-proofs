@@ -35,6 +35,25 @@ jobs:
         run: |
           lake exe cache get
           lake build checklemma PEqualNP.Defs
+      - name: Verify L-meta-65880
+        id: p65880
+        if: contains(steps.pending.outputs.units, '|L-meta-65880|')
+        continue-on-error: true
+        run: python3 .github/side-five/ci_check.py L-meta-65880
+      - name: Save receipt for L-meta-65880
+        if: steps.p65880.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-L-meta-65880
+          path: ${{ runner.temp }}/side-five-receipts/L-meta-65880/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65880
+        if: steps.p65880.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65880
       - name: Verify L-meta-65876
         id: p65876
         if: contains(steps.pending.outputs.units, '|L-meta-65876|')
