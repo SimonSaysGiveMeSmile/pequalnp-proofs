@@ -1,0 +1,2362 @@
+{
+  "reference_gates": 64,
+  "quadrangles": 234,
+  "common_incident_choices_over_distinct_quadrangles": {
+    "6": 1404,
+    "7": 2808,
+    "8": 351,
+    "9": 6552,
+    "11": 5616,
+    "12": 2106,
+    "13": 2808,
+    "14": 2808,
+    "16": 1404,
+    "18": 1404
+  },
+  "erased_count_over_all_incident_pairs": {
+    "5": 4,
+    "8": 48
+  },
+  "accepted_on_each_output": [
+    180,
+    54
+  ],
+  "accepted_on_both": 0,
+  "best_simultaneous_erasures_by_ordered_accepted_pair": {
+    "8": 9720
+  },
+  "schedules": [
+    {
+      "point": 0,
+      "line": 0,
+      "moves": [
+        [
+          12,
+          4,
+          "OR with zero"
+        ],
+        [
+          35,
+          6,
+          "OR with zero"
+        ],
+        [
+          42,
+          2,
+          "OR with zero"
+        ],
+        [
+          56,
+          1,
+          "OR with zero"
+        ],
+        [
+          59,
+          81,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 1,
+      "line": 0,
+      "moves": [
+        [
+          0,
+          2,
+          "OR with zero"
+        ],
+        [
+          15,
+          5,
+          "OR with zero"
+        ],
+        [
+          38,
+          7,
+          "OR with zero"
+        ],
+        [
+          56,
+          0,
+          "OR with zero"
+        ],
+        [
+          59,
+          81,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 3,
+      "line": 0,
+      "moves": [
+        [
+          4,
+          2,
+          "OR with zero"
+        ],
+        [
+          7,
+          4,
+          "OR with zero"
+        ],
+        [
+          22,
+          7,
+          "OR with zero"
+        ],
+        [
+          57,
+          82,
+          "OR with zero"
+        ],
+        [
+          59,
+          81,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 9,
+      "line": 0,
+      "moves": [
+        [
+          22,
+          47,
+          "OR with zero"
+        ],
+        [
+          28,
+          53,
+          "OR with zero"
+        ],
+        [
+          30,
+          5,
+          "OR with zero"
+        ],
+        [
+          58,
+          83,
+          "OR with zero"
+        ],
+        [
+          59,
+          81,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 1,
+      "line": 1,
+      "moves": [
+        [
+          0,
+          2,
+          "OR with zero"
+        ],
+        [
+          2,
+          1,
+          "AND with zero"
+        ],
+        [
+          0,
+          1,
+          "unused"
+        ],
+        [
+          0,
+          1,
+          "unused"
+        ],
+        [
+          12,
+          5,
+          "OR with zero"
+        ],
+        [
+          35,
+          7,
+          "OR with zero"
+        ],
+        [
+          42,
+          29,
+          "OR with zero"
+        ],
+        [
+          52,
+          0,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 2,
+      "line": 1,
+      "moves": [
+        [
+          0,
+          1,
+          "OR with zero"
+        ],
+        [
+          2,
+          2,
+          "AND with zero"
+        ],
+        [
+          0,
+          2,
+          "unused"
+        ],
+        [
+          0,
+          2,
+          "unused"
+        ],
+        [
+          0,
+          3,
+          "OR with zero"
+        ],
+        [
+          15,
+          6,
+          "OR with zero"
+        ],
+        [
+          38,
+          0,
+          "OR with zero"
+        ],
+        [
+          41,
+          28,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 4,
+      "line": 1,
+      "moves": [
+        [
+          1,
+          26,
+          "OR with zero"
+        ],
+        [
+          2,
+          4,
+          "AND with zero"
+        ],
+        [
+          0,
+          4,
+          "unused"
+        ],
+        [
+          0,
+          4,
+          "unused"
+        ],
+        [
+          4,
+          3,
+          "OR with zero"
+        ],
+        [
+          7,
+          0,
+          "OR with zero"
+        ],
+        [
+          22,
+          8,
+          "OR with zero"
+        ],
+        [
+          41,
+          29,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 10,
+      "line": 1,
+      "moves": [
+        [
+          2,
+          27,
+          "OR with zero"
+        ],
+        [
+          2,
+          10,
+          "AND with zero"
+        ],
+        [
+          0,
+          10,
+          "unused"
+        ],
+        [
+          0,
+          10,
+          "unused"
+        ],
+        [
+          22,
+          47,
+          "OR with zero"
+        ],
+        [
+          28,
+          53,
+          "OR with zero"
+        ],
+        [
+          31,
+          56,
+          "OR with zero"
+        ],
+        [
+          41,
+          29,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 2,
+      "line": 2,
+      "moves": [
+        [
+          0,
+          1,
+          "OR with zero"
+        ],
+        [
+          3,
+          3,
+          "OR with zero"
+        ],
+        [
+          5,
+          2,
+          "AND with zero"
+        ],
+        [
+          3,
+          2,
+          "unused"
+        ],
+        [
+          3,
+          2,
+          "unused"
+        ],
+        [
+          15,
+          6,
+          "OR with zero"
+        ],
+        [
+          38,
+          0,
+          "OR with zero"
+        ],
+        [
+          41,
+          28,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 3,
+      "line": 2,
+      "moves": [
+        [
+          4,
+          2,
+          "OR with zero"
+        ],
+        [
+          6,
+          3,
+          "AND with zero"
+        ],
+        [
+          4,
+          3,
+          "unused"
+        ],
+        [
+          4,
+          3,
+          "unused"
+        ],
+        [
+          4,
+          4,
+          "OR with zero"
+        ],
+        [
+          19,
+          7,
+          "OR with zero"
+        ],
+        [
+          42,
+          29,
+          "OR with zero"
+        ],
+        [
+          53,
+          78,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 5,
+      "line": 2,
+      "moves": [
+        [
+          5,
+          30,
+          "OR with zero"
+        ],
+        [
+          6,
+          5,
+          "AND with zero"
+        ],
+        [
+          4,
+          5,
+          "unused"
+        ],
+        [
+          4,
+          5,
+          "unused"
+        ],
+        [
+          9,
+          34,
+          "OR with zero"
+        ],
+        [
+          11,
+          1,
+          "OR with zero"
+        ],
+        [
+          26,
+          9,
+          "OR with zero"
+        ],
+        [
+          41,
+          29,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 11,
+      "line": 2,
+      "moves": [
+        [
+          6,
+          31,
+          "OR with zero"
+        ],
+        [
+          6,
+          11,
+          "AND with zero"
+        ],
+        [
+          4,
+          11,
+          "unused"
+        ],
+        [
+          4,
+          11,
+          "unused"
+        ],
+        [
+          26,
+          51,
+          "OR with zero"
+        ],
+        [
+          33,
+          58,
+          "OR with zero"
+        ],
+        [
+          35,
+          60,
+          "OR with zero"
+        ],
+        [
+          41,
+          29,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 3,
+      "line": 3,
+      "moves": [
+        [
+          4,
+          2,
+          "OR with zero"
+        ],
+        [
+          7,
+          4,
+          "OR with zero"
+        ],
+        [
+          9,
+          3,
+          "AND with zero"
+        ],
+        [
+          7,
+          3,
+          "unused"
+        ],
+        [
+          7,
+          3,
+          "unused"
+        ],
+        [
+          19,
+          7,
+          "OR with zero"
+        ],
+        [
+          43,
+          68,
+          "OR with zero"
+        ],
+        [
+          53,
+          78,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 4,
+      "line": 3,
+      "moves": [
+        [
+          1,
+          26,
+          "OR with zero"
+        ],
+        [
+          7,
+          3,
+          "OR with zero"
+        ],
+        [
+          9,
+          4,
+          "AND with zero"
+        ],
+        [
+          7,
+          4,
+          "unused"
+        ],
+        [
+          7,
+          4,
+          "unused"
+        ],
+        [
+          7,
+          0,
+          "OR with zero"
+        ],
+        [
+          22,
+          8,
+          "OR with zero"
+        ],
+        [
+          42,
+          67,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 6,
+      "line": 3,
+      "moves": [
+        [
+          9,
+          34,
+          "OR with zero"
+        ],
+        [
+          10,
+          6,
+          "AND with zero"
+        ],
+        [
+          8,
+          6,
+          "unused"
+        ],
+        [
+          8,
+          6,
+          "unused"
+        ],
+        [
+          13,
+          38,
+          "OR with zero"
+        ],
+        [
+          15,
+          2,
+          "OR with zero"
+        ],
+        [
+          30,
+          0,
+          "OR with zero"
+        ],
+        [
+          42,
+          67,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 12,
+      "line": 3,
+      "moves": [
+        [
+          10,
+          35,
+          "OR with zero"
+        ],
+        [
+          10,
+          12,
+          "AND with zero"
+        ],
+        [
+          8,
+          12,
+          "unused"
+        ],
+        [
+          8,
+          12,
+          "unused"
+        ],
+        [
+          30,
+          55,
+          "OR with zero"
+        ],
+        [
+          37,
+          62,
+          "OR with zero"
+        ],
+        [
+          40,
+          65,
+          "OR with zero"
+        ],
+        [
+          42,
+          67,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 0,
+      "line": 4,
+      "moves": [
+        [
+          12,
+          4,
+          "OR with zero"
+        ],
+        [
+          14,
+          0,
+          "AND with zero"
+        ],
+        [
+          12,
+          0,
+          "unused"
+        ],
+        [
+          12,
+          0,
+          "unused"
+        ],
+        [
+          32,
+          6,
+          "OR with zero"
+        ],
+        [
+          39,
+          2,
+          "OR with zero"
+        ],
+        [
+          44,
+          69,
+          "OR with zero"
+        ],
+        [
+          52,
+          1,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 4,
+      "line": 4,
+      "moves": [
+        [
+          1,
+          26,
+          "OR with zero"
+        ],
+        [
+          7,
+          3,
+          "OR with zero"
+        ],
+        [
+          10,
+          0,
+          "OR with zero"
+        ],
+        [
+          12,
+          4,
+          "AND with zero"
+        ],
+        [
+          10,
+          4,
+          "unused"
+        ],
+        [
+          10,
+          4,
+          "unused"
+        ],
+        [
+          22,
+          8,
+          "OR with zero"
+        ],
+        [
+          43,
+          68,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 5,
+      "line": 4,
+      "moves": [
+        [
+          5,
+          30,
+          "OR with zero"
+        ],
+        [
+          12,
+          37,
+          "OR with zero"
+        ],
+        [
+          13,
+          5,
+          "AND with zero"
+        ],
+        [
+          11,
+          5,
+          "unused"
+        ],
+        [
+          11,
+          5,
+          "unused"
+        ],
+        [
+          11,
+          1,
+          "OR with zero"
+        ],
+        [
+          26,
+          9,
+          "OR with zero"
+        ],
+        [
+          43,
+          68,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 7,
+      "line": 4,
+      "moves": [
+        [
+          14,
+          39,
+          "OR with zero"
+        ],
+        [
+          14,
+          7,
+          "AND with zero"
+        ],
+        [
+          12,
+          7,
+          "unused"
+        ],
+        [
+          12,
+          7,
+          "unused"
+        ],
+        [
+          17,
+          42,
+          "OR with zero"
+        ],
+        [
+          19,
+          3,
+          "OR with zero"
+        ],
+        [
+          34,
+          1,
+          "OR with zero"
+        ],
+        [
+          43,
+          68,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 1,
+      "line": 5,
+      "moves": [
+        [
+          0,
+          2,
+          "OR with zero"
+        ],
+        [
+          15,
+          5,
+          "OR with zero"
+        ],
+        [
+          17,
+          1,
+          "AND with zero"
+        ],
+        [
+          15,
+          1,
+          "unused"
+        ],
+        [
+          15,
+          1,
+          "unused"
+        ],
+        [
+          35,
+          7,
+          "OR with zero"
+        ],
+        [
+          45,
+          70,
+          "OR with zero"
+        ],
+        [
+          52,
+          0,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 5,
+      "line": 5,
+      "moves": [
+        [
+          5,
+          30,
+          "OR with zero"
+        ],
+        [
+          12,
+          37,
+          "OR with zero"
+        ],
+        [
+          14,
+          1,
+          "OR with zero"
+        ],
+        [
+          16,
+          5,
+          "AND with zero"
+        ],
+        [
+          14,
+          5,
+          "unused"
+        ],
+        [
+          14,
+          5,
+          "unused"
+        ],
+        [
+          26,
+          9,
+          "OR with zero"
+        ],
+        [
+          44,
+          69,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 6,
+      "line": 5,
+      "moves": [
+        [
+          9,
+          34,
+          "OR with zero"
+        ],
+        [
+          16,
+          41,
+          "OR with zero"
+        ],
+        [
+          17,
+          6,
+          "AND with zero"
+        ],
+        [
+          15,
+          6,
+          "unused"
+        ],
+        [
+          15,
+          6,
+          "unused"
+        ],
+        [
+          15,
+          2,
+          "OR with zero"
+        ],
+        [
+          30,
+          0,
+          "OR with zero"
+        ],
+        [
+          44,
+          69,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 8,
+      "line": 5,
+      "moves": [
+        [
+          18,
+          43,
+          "OR with zero"
+        ],
+        [
+          18,
+          8,
+          "AND with zero"
+        ],
+        [
+          16,
+          8,
+          "unused"
+        ],
+        [
+          16,
+          8,
+          "unused"
+        ],
+        [
+          21,
+          46,
+          "OR with zero"
+        ],
+        [
+          23,
+          4,
+          "OR with zero"
+        ],
+        [
+          39,
+          64,
+          "OR with zero"
+        ],
+        [
+          44,
+          69,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 2,
+      "line": 6,
+      "moves": [
+        [
+          0,
+          1,
+          "OR with zero"
+        ],
+        [
+          3,
+          3,
+          "OR with zero"
+        ],
+        [
+          18,
+          6,
+          "OR with zero"
+        ],
+        [
+          20,
+          2,
+          "AND with zero"
+        ],
+        [
+          18,
+          2,
+          "unused"
+        ],
+        [
+          18,
+          2,
+          "unused"
+        ],
+        [
+          38,
+          0,
+          "OR with zero"
+        ],
+        [
+          45,
+          70,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 6,
+      "line": 6,
+      "moves": [
+        [
+          9,
+          34,
+          "OR with zero"
+        ],
+        [
+          16,
+          41,
+          "OR with zero"
+        ],
+        [
+          18,
+          2,
+          "OR with zero"
+        ],
+        [
+          20,
+          6,
+          "AND with zero"
+        ],
+        [
+          18,
+          6,
+          "unused"
+        ],
+        [
+          18,
+          6,
+          "unused"
+        ],
+        [
+          30,
+          0,
+          "OR with zero"
+        ],
+        [
+          45,
+          70,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 7,
+      "line": 6,
+      "moves": [
+        [
+          14,
+          39,
+          "OR with zero"
+        ],
+        [
+          20,
+          45,
+          "OR with zero"
+        ],
+        [
+          21,
+          7,
+          "AND with zero"
+        ],
+        [
+          19,
+          7,
+          "unused"
+        ],
+        [
+          19,
+          7,
+          "unused"
+        ],
+        [
+          19,
+          3,
+          "OR with zero"
+        ],
+        [
+          34,
+          1,
+          "OR with zero"
+        ],
+        [
+          45,
+          70,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 9,
+      "line": 6,
+      "moves": [
+        [
+          22,
+          47,
+          "OR with zero"
+        ],
+        [
+          22,
+          9,
+          "AND with zero"
+        ],
+        [
+          20,
+          9,
+          "unused"
+        ],
+        [
+          20,
+          9,
+          "unused"
+        ],
+        [
+          25,
+          50,
+          "OR with zero"
+        ],
+        [
+          27,
+          5,
+          "OR with zero"
+        ],
+        [
+          46,
+          71,
+          "OR with zero"
+        ],
+        [
+          54,
+          79,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 3,
+      "line": 7,
+      "moves": [
+        [
+          4,
+          2,
+          "OR with zero"
+        ],
+        [
+          7,
+          4,
+          "OR with zero"
+        ],
+        [
+          22,
+          7,
+          "OR with zero"
+        ],
+        [
+          24,
+          3,
+          "AND with zero"
+        ],
+        [
+          22,
+          3,
+          "unused"
+        ],
+        [
+          22,
+          3,
+          "unused"
+        ],
+        [
+          47,
+          72,
+          "OR with zero"
+        ],
+        [
+          53,
+          78,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 7,
+      "line": 7,
+      "moves": [
+        [
+          14,
+          39,
+          "OR with zero"
+        ],
+        [
+          20,
+          45,
+          "OR with zero"
+        ],
+        [
+          22,
+          3,
+          "OR with zero"
+        ],
+        [
+          24,
+          7,
+          "AND with zero"
+        ],
+        [
+          22,
+          7,
+          "unused"
+        ],
+        [
+          22,
+          7,
+          "unused"
+        ],
+        [
+          34,
+          1,
+          "OR with zero"
+        ],
+        [
+          46,
+          71,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 8,
+      "line": 7,
+      "moves": [
+        [
+          18,
+          43,
+          "OR with zero"
+        ],
+        [
+          24,
+          49,
+          "OR with zero"
+        ],
+        [
+          25,
+          8,
+          "AND with zero"
+        ],
+        [
+          23,
+          8,
+          "unused"
+        ],
+        [
+          23,
+          8,
+          "unused"
+        ],
+        [
+          23,
+          4,
+          "OR with zero"
+        ],
+        [
+          39,
+          64,
+          "OR with zero"
+        ],
+        [
+          46,
+          71,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 10,
+      "line": 7,
+      "moves": [
+        [
+          2,
+          27,
+          "OR with zero"
+        ],
+        [
+          25,
+          50,
+          "OR with zero"
+        ],
+        [
+          25,
+          10,
+          "AND with zero"
+        ],
+        [
+          23,
+          10,
+          "unused"
+        ],
+        [
+          23,
+          10,
+          "unused"
+        ],
+        [
+          28,
+          53,
+          "OR with zero"
+        ],
+        [
+          31,
+          56,
+          "OR with zero"
+        ],
+        [
+          46,
+          71,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 4,
+      "line": 8,
+      "moves": [
+        [
+          1,
+          26,
+          "OR with zero"
+        ],
+        [
+          7,
+          3,
+          "OR with zero"
+        ],
+        [
+          10,
+          0,
+          "OR with zero"
+        ],
+        [
+          25,
+          8,
+          "OR with zero"
+        ],
+        [
+          27,
+          4,
+          "AND with zero"
+        ],
+        [
+          25,
+          4,
+          "unused"
+        ],
+        [
+          25,
+          4,
+          "unused"
+        ],
+        [
+          47,
+          72,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 8,
+      "line": 8,
+      "moves": [
+        [
+          18,
+          43,
+          "OR with zero"
+        ],
+        [
+          24,
+          49,
+          "OR with zero"
+        ],
+        [
+          26,
+          4,
+          "OR with zero"
+        ],
+        [
+          28,
+          8,
+          "AND with zero"
+        ],
+        [
+          26,
+          8,
+          "unused"
+        ],
+        [
+          26,
+          8,
+          "unused"
+        ],
+        [
+          39,
+          64,
+          "OR with zero"
+        ],
+        [
+          47,
+          72,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 9,
+      "line": 8,
+      "moves": [
+        [
+          22,
+          47,
+          "OR with zero"
+        ],
+        [
+          28,
+          53,
+          "OR with zero"
+        ],
+        [
+          29,
+          9,
+          "AND with zero"
+        ],
+        [
+          27,
+          9,
+          "unused"
+        ],
+        [
+          27,
+          9,
+          "unused"
+        ],
+        [
+          27,
+          5,
+          "OR with zero"
+        ],
+        [
+          48,
+          73,
+          "OR with zero"
+        ],
+        [
+          54,
+          79,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 11,
+      "line": 8,
+      "moves": [
+        [
+          6,
+          31,
+          "OR with zero"
+        ],
+        [
+          29,
+          54,
+          "OR with zero"
+        ],
+        [
+          29,
+          11,
+          "AND with zero"
+        ],
+        [
+          27,
+          11,
+          "unused"
+        ],
+        [
+          27,
+          11,
+          "unused"
+        ],
+        [
+          33,
+          58,
+          "OR with zero"
+        ],
+        [
+          35,
+          60,
+          "OR with zero"
+        ],
+        [
+          47,
+          72,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 5,
+      "line": 9,
+      "moves": [
+        [
+          5,
+          30,
+          "OR with zero"
+        ],
+        [
+          12,
+          37,
+          "OR with zero"
+        ],
+        [
+          14,
+          1,
+          "OR with zero"
+        ],
+        [
+          29,
+          9,
+          "OR with zero"
+        ],
+        [
+          31,
+          5,
+          "AND with zero"
+        ],
+        [
+          29,
+          5,
+          "unused"
+        ],
+        [
+          29,
+          5,
+          "unused"
+        ],
+        [
+          48,
+          73,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 9,
+      "line": 9,
+      "moves": [
+        [
+          22,
+          47,
+          "OR with zero"
+        ],
+        [
+          28,
+          53,
+          "OR with zero"
+        ],
+        [
+          30,
+          5,
+          "OR with zero"
+        ],
+        [
+          32,
+          9,
+          "AND with zero"
+        ],
+        [
+          30,
+          9,
+          "unused"
+        ],
+        [
+          30,
+          9,
+          "unused"
+        ],
+        [
+          49,
+          74,
+          "OR with zero"
+        ],
+        [
+          54,
+          79,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 10,
+      "line": 9,
+      "moves": [
+        [
+          2,
+          27,
+          "OR with zero"
+        ],
+        [
+          25,
+          50,
+          "OR with zero"
+        ],
+        [
+          31,
+          56,
+          "OR with zero"
+        ],
+        [
+          32,
+          10,
+          "AND with zero"
+        ],
+        [
+          30,
+          10,
+          "unused"
+        ],
+        [
+          30,
+          10,
+          "unused"
+        ],
+        [
+          31,
+          56,
+          "OR with zero"
+        ],
+        [
+          48,
+          73,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 12,
+      "line": 9,
+      "moves": [
+        [
+          10,
+          35,
+          "OR with zero"
+        ],
+        [
+          33,
+          58,
+          "OR with zero"
+        ],
+        [
+          33,
+          12,
+          "AND with zero"
+        ],
+        [
+          31,
+          12,
+          "unused"
+        ],
+        [
+          31,
+          12,
+          "unused"
+        ],
+        [
+          37,
+          62,
+          "OR with zero"
+        ],
+        [
+          40,
+          65,
+          "OR with zero"
+        ],
+        [
+          48,
+          73,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 0,
+      "line": 10,
+      "moves": [
+        [
+          12,
+          4,
+          "OR with zero"
+        ],
+        [
+          35,
+          6,
+          "OR with zero"
+        ],
+        [
+          37,
+          0,
+          "AND with zero"
+        ],
+        [
+          35,
+          0,
+          "unused"
+        ],
+        [
+          35,
+          0,
+          "unused"
+        ],
+        [
+          39,
+          2,
+          "OR with zero"
+        ],
+        [
+          50,
+          75,
+          "OR with zero"
+        ],
+        [
+          52,
+          1,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 6,
+      "line": 10,
+      "moves": [
+        [
+          9,
+          34,
+          "OR with zero"
+        ],
+        [
+          16,
+          41,
+          "OR with zero"
+        ],
+        [
+          18,
+          2,
+          "OR with zero"
+        ],
+        [
+          33,
+          0,
+          "OR with zero"
+        ],
+        [
+          35,
+          6,
+          "AND with zero"
+        ],
+        [
+          33,
+          6,
+          "unused"
+        ],
+        [
+          33,
+          6,
+          "unused"
+        ],
+        [
+          49,
+          74,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 10,
+      "line": 10,
+      "moves": [
+        [
+          2,
+          27,
+          "OR with zero"
+        ],
+        [
+          25,
+          50,
+          "OR with zero"
+        ],
+        [
+          31,
+          56,
+          "OR with zero"
+        ],
+        [
+          34,
+          59,
+          "OR with zero"
+        ],
+        [
+          35,
+          10,
+          "AND with zero"
+        ],
+        [
+          33,
+          10,
+          "unused"
+        ],
+        [
+          33,
+          10,
+          "unused"
+        ],
+        [
+          49,
+          74,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 11,
+      "line": 10,
+      "moves": [
+        [
+          6,
+          31,
+          "OR with zero"
+        ],
+        [
+          29,
+          54,
+          "OR with zero"
+        ],
+        [
+          36,
+          61,
+          "OR with zero"
+        ],
+        [
+          36,
+          11,
+          "AND with zero"
+        ],
+        [
+          34,
+          11,
+          "unused"
+        ],
+        [
+          34,
+          11,
+          "unused"
+        ],
+        [
+          35,
+          60,
+          "OR with zero"
+        ],
+        [
+          49,
+          74,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 1,
+      "line": 11,
+      "moves": [
+        [
+          0,
+          2,
+          "OR with zero"
+        ],
+        [
+          15,
+          5,
+          "OR with zero"
+        ],
+        [
+          38,
+          7,
+          "OR with zero"
+        ],
+        [
+          40,
+          1,
+          "AND with zero"
+        ],
+        [
+          38,
+          1,
+          "unused"
+        ],
+        [
+          38,
+          1,
+          "unused"
+        ],
+        [
+          51,
+          76,
+          "OR with zero"
+        ],
+        [
+          52,
+          0,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 7,
+      "line": 11,
+      "moves": [
+        [
+          14,
+          39,
+          "OR with zero"
+        ],
+        [
+          20,
+          45,
+          "OR with zero"
+        ],
+        [
+          22,
+          3,
+          "OR with zero"
+        ],
+        [
+          37,
+          1,
+          "OR with zero"
+        ],
+        [
+          39,
+          7,
+          "AND with zero"
+        ],
+        [
+          37,
+          7,
+          "unused"
+        ],
+        [
+          37,
+          7,
+          "unused"
+        ],
+        [
+          50,
+          75,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 11,
+      "line": 11,
+      "moves": [
+        [
+          6,
+          31,
+          "OR with zero"
+        ],
+        [
+          29,
+          54,
+          "OR with zero"
+        ],
+        [
+          36,
+          61,
+          "OR with zero"
+        ],
+        [
+          38,
+          63,
+          "OR with zero"
+        ],
+        [
+          39,
+          11,
+          "AND with zero"
+        ],
+        [
+          37,
+          11,
+          "unused"
+        ],
+        [
+          37,
+          11,
+          "unused"
+        ],
+        [
+          50,
+          75,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 12,
+      "line": 11,
+      "moves": [
+        [
+          10,
+          35,
+          "OR with zero"
+        ],
+        [
+          33,
+          58,
+          "OR with zero"
+        ],
+        [
+          40,
+          65,
+          "OR with zero"
+        ],
+        [
+          40,
+          12,
+          "AND with zero"
+        ],
+        [
+          38,
+          12,
+          "unused"
+        ],
+        [
+          38,
+          12,
+          "unused"
+        ],
+        [
+          40,
+          65,
+          "OR with zero"
+        ],
+        [
+          50,
+          75,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 0,
+      "line": 12,
+      "moves": [
+        [
+          12,
+          4,
+          "OR with zero"
+        ],
+        [
+          35,
+          6,
+          "OR with zero"
+        ],
+        [
+          42,
+          2,
+          "OR with zero"
+        ],
+        [
+          44,
+          0,
+          "AND with zero"
+        ],
+        [
+          42,
+          0,
+          "unused"
+        ],
+        [
+          42,
+          0,
+          "unused"
+        ],
+        [
+          52,
+          77,
+          "OR with zero"
+        ],
+        [
+          52,
+          1,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 2,
+      "line": 12,
+      "moves": [
+        [
+          0,
+          1,
+          "OR with zero"
+        ],
+        [
+          3,
+          3,
+          "OR with zero"
+        ],
+        [
+          18,
+          6,
+          "OR with zero"
+        ],
+        [
+          41,
+          0,
+          "OR with zero"
+        ],
+        [
+          43,
+          2,
+          "AND with zero"
+        ],
+        [
+          41,
+          2,
+          "unused"
+        ],
+        [
+          41,
+          2,
+          "unused"
+        ],
+        [
+          51,
+          76,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 8,
+      "line": 12,
+      "moves": [
+        [
+          18,
+          43,
+          "OR with zero"
+        ],
+        [
+          24,
+          49,
+          "OR with zero"
+        ],
+        [
+          26,
+          4,
+          "OR with zero"
+        ],
+        [
+          42,
+          67,
+          "OR with zero"
+        ],
+        [
+          43,
+          8,
+          "AND with zero"
+        ],
+        [
+          41,
+          8,
+          "unused"
+        ],
+        [
+          41,
+          8,
+          "unused"
+        ],
+        [
+          51,
+          76,
+          "OR with zero"
+        ]
+      ]
+    },
+    {
+      "point": 12,
+      "line": 12,
+      "moves": [
+        [
+          10,
+          35,
+          "OR with zero"
+        ],
+        [
+          33,
+          58,
+          "OR with zero"
+        ],
+        [
+          40,
+          65,
+          "OR with zero"
+        ],
+        [
+          43,
+          68,
+          "OR with zero"
+        ],
+        [
+          43,
+          12,
+          "AND with zero"
+        ],
+        [
+          41,
+          12,
+          "unused"
+        ],
+        [
+          41,
+          12,
+          "unused"
+        ],
+        [
+          51,
+          76,
+          "OR with zero"
+        ]
+      ]
+    }
+  ]
+}
