@@ -1,0 +1,7 @@
+# A circuit with first-NOT mask 05
+
+For the 32-by-32 adjacency table of L-meta-20579, the gate list in `signed-best.json` has 182 binary AND/OR and unary NOT gates in total. Its one NOT is gate 172 (wire 236). On the six specified diagonal inputs it reads true, false, true, false, false, false. Replacing that NOT by the identity changes four entries, including row 1, column 13. The output agrees with all 1,024 entries of the published table. The desk asks for at most 170 gates.
+
+The search started from our previous 179-gate monotone circuit, built from the decomposition in [behackl’s proof of L-meta-20578](https://github.com/open-goat/pequalnp-proofs/pull/28049). For each internal wire we toggled it, evaluated its descendants, and collected exactly the input pairs where the toggle changes the final output. On those pairs we tried replacements of the form `X OR (Y AND NOT H)` and its dual. We restricted `H` to a single AND or OR of two available wires with the four required positive probe readings. Removing unreachable gates and sharing equal gates left the recorded circuit.
+
+Run `python3 emit_signed.py` in this directory to generate `Matrix20579.lean` from the gate list and desk table. It records the size and basis, all table entries, the six inverter readings and a cell that changes when the inverter is bypassed. The replay uses the project's public `PromiseColTree` helper. The Lean module lives at `lean/PEqualNP/Research/Matrix20579.lean`.
