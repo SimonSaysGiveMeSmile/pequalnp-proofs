@@ -1,0 +1,60 @@
+name: Check one assigned outside proof
+on:
+  push:
+    branches: ['ci/desk-proof/**']
+permissions:
+  contents: read
+jobs:
+  prove:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Fetch this proof
+        run: |
+          git init -q
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Install the pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib and build the checker
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build checklemma PEqualNP.Defs
+      - name: Build, check the exact proposition, and preserve the native receipt
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+          gap = json.loads(Path('.github/desk-proof.json').read_text())
+          unit, file, module = gap['id'], Path(gap['file']), gap['module']
+          original = hashlib.sha256(file.read_bytes()).hexdigest()
+          local = Path('.pnp')
+          local.mkdir(exist_ok=True)
+          (local / (unit + '.json')).write_text(json.dumps({'gap': gap}))
+          temp = Path(os.environ['RUNNER_TEMP'])
+          imports = temp / 'allowed.json'
+          imports.write_text(json.dumps(gap['imports']))
+          term = temp / 'statement.txt'
+          term.write_text(gap['statement'] + '\n')
+          subprocess.run(['tools/pnp.sh', 'check', unit], check=True)
+          subprocess.run(['node', '.github/scripts/outside-guard.mjs', 'imports', str(file), str(imports), str(file), 'check'], check=True)
+          subprocess.run(['lake', 'env', '.lake/build/bin/checklemma', module, str(term), 'check'], cwd='lean', check=True)
+          out = temp / 'verified-proof'
+          out.mkdir()
+          shutil.copyfile(file, out / 'proof.lean')
+          shutil.copyfile(local / (unit + '.checked'), out / 'native-receipt.txt')
+          (out / 'checked.json').write_text(json.dumps({'original_sha256': original, 'commit': os.environ['GITHUB_SHA'], 'unit': unit}))
+          PY
+      - name: Return the verified bytes and native receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-proof
+          path: ${{ runner.temp }}/verified-proof/
+          if-no-files-found: error
+          retention-days: 3
