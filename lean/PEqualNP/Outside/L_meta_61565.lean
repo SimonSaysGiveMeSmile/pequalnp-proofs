@@ -1,7 +1,8 @@
 import PEqualNP.Defs
 import Mathlib.Data.List.GetD
-import Mathlib.Tactic.IntervalCases
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
 theorem PEqualNP.Outside.L_meta_61565 : (¬ (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
   PEqualNP.MetaComplexity.Monotone2 C ∧
   PEqualNP.MetaComplexity.NestedCover.ReadsBack 10 C ∧
@@ -19,6 +20,6 @@ theorem PEqualNP.Outside.L_meta_61565 : (¬ (∃ C : PEqualNP.CircuitLowerBounds
   · have atCell := rep (4 : Fin 5) (0 : Fin 5)
     let x := PEqualNP.Represents.oneEach (4 : Fin 5) (0 : Fin 5)
     change x.getD o false = true at atCell
-    have len : x.length = 10 := by decide
+    have len : x.length = 10 := by dsimp only [x] <;> decide
     rw [List.getD_eq_default x false (by omega)] at atCell
     cases atCell
