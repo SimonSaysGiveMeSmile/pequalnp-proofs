@@ -1,0 +1,44 @@
+name: Check the ordered wires for L-meta-7971
+
+on:
+  push:
+    branches: [research/plane-7971]
+    paths:
+      - lean/PEqualNP/Research/Plane7971.lean
+      - research/plane-7971/**
+      - .github/workflows/verify-plane7971.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q .
+          git fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Reproduce the gate list and finite counts
+        working-directory: research/plane-7971
+        run: |
+          python3 star_witnesses.py > "$RUNNER_TEMP/plane7971-circuit.json"
+          diff -u circuit.json "$RUNNER_TEMP/plane7971-circuit.json"
+      - name: Install the pinned Lean toolchain
+        run: |
+          elan_dir="$RUNNER_TEMP/proof-elan"
+          sh .github/scripts/install-elan.sh v4.4.0 \
+            0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2 \
+            "$elan_dir" "$(cat lean/lean-toolchain)"
+          echo "ELAN_HOME=$elan_dir" >> "$GITHUB_ENV"
+          echo "$elan_dir/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Check the wire bounds against the published reduction
+        working-directory: lean
+        run: lake build PEqualNP.Research.Plane7971
