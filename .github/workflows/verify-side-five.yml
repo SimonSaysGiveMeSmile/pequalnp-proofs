@@ -66,3 +66,15 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-61772/
           if-no-files-found: error
           retention-days: 3
+      - name: Verify L-meta-63120
+        id: p63120
+        continue-on-error: true
+        run: python3 .github/side-five/ci_check.py L-meta-63120
+      - name: Save receipt for L-meta-63120
+        if: steps.p63120.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-L-meta-63120
+          path: ${{ runner.temp }}/side-five-receipts/L-meta-63120/
+          if-no-files-found: error
+          retention-days: 3

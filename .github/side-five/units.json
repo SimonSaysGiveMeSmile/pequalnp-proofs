@@ -37,5 +37,18 @@
     },
     "sha256": "a9edcd683f5a704804d7a0b397dd2e46aa16f49583b15d9865bed8f7d3edfa59",
     "public": "95d73e1c79bb005be0148d81ef1ee8936057262c"
+  },
+  "L-meta-63120": {
+    "gap": {
+      "id": "L-meta-63120",
+      "file": "lean/PEqualNP/Outside/L_meta_63120.lean",
+      "module": "PEqualNP.Outside.L_meta_63120",
+      "statement": "∃ C : PEqualNP.CircuitLowerBounds.Circuit,\n  PEqualNP.MetaComplexity.Monotone2 C ∧\n  PEqualNP.MetaComplexity.NestedCover.ReadsBack 10 C ∧\n  C.size ≤ 14 ∧\n  PEqualNP.Represents.Represents (fun (i : Fin 5) (j : Fin 5) => Nat.testBit 11836611 (5 * i.val + j.val)) C",
+      "imports": [
+        "PEqualNP.Defs"
+      ]
+    },
+    "sha256": "39f49fa142706bb69b818cf0a59651ade22de6f44e0540dadd1748c8072c4498",
+    "public": "df28c12da66ef864bb6aac32ac34d7d43a4093ea"
   }
 }
