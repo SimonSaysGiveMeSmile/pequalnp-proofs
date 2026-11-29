@@ -7,7 +7,7 @@ concurrency:
   group: side-five-hosted-lean
   cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   prove:
     if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
@@ -42,6 +42,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-63082/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-63082
+        if: steps.p63082.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-63082
       - name: Verify L-meta-61565
         id: p61565
         continue-on-error: true
@@ -54,6 +60,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-61565/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-61565
+        if: steps.p61565.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-61565
       - name: Verify L-meta-61772
         id: p61772
         continue-on-error: true
@@ -66,6 +78,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-61772/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-61772
+        if: steps.p61772.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-61772
       - name: Verify L-meta-63120
         id: p63120
         continue-on-error: true
@@ -78,6 +96,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-63120/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-63120
+        if: steps.p63120.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-63120
       - name: Verify L-meta-65634
         id: p65634
         continue-on-error: true
@@ -90,6 +114,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65634/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65634
+        if: steps.p65634.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65634
       - name: Verify L-meta-65604
         id: p65604
         continue-on-error: true
@@ -102,6 +132,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65604/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65604
+        if: steps.p65604.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65604
       - name: Verify L-meta-65610
         id: p65610
         continue-on-error: true
@@ -114,6 +150,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65610/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65610
+        if: steps.p65610.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65610
       - name: Verify L-meta-65618
         id: p65618
         continue-on-error: true
@@ -126,6 +168,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65618/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65618
+        if: steps.p65618.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65618
       - name: Verify L-meta-65622
         id: p65622
         continue-on-error: true
@@ -138,6 +186,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65622/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65622
+        if: steps.p65622.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65622
       - name: Verify L-meta-65624
         id: p65624
         continue-on-error: true
@@ -150,6 +204,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65624/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65624
+        if: steps.p65624.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65624
       - name: Verify L-meta-65632
         id: p65632
         continue-on-error: true
@@ -162,6 +222,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65632/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65632
+        if: steps.p65632.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65632
       - name: Verify L-meta-65640
         id: p65640
         continue-on-error: true
@@ -174,6 +240,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65640/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65640
+        if: steps.p65640.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65640
       - name: Verify L-meta-65646
         id: p65646
         continue-on-error: true
@@ -186,6 +258,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65646/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65646
+        if: steps.p65646.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65646
       - name: Verify L-meta-65754
         id: p65754
         continue-on-error: true
@@ -198,6 +276,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65754/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65754
+        if: steps.p65754.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65754
       - name: Verify L-meta-65764
         id: p65764
         continue-on-error: true
@@ -210,6 +294,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65764/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65764
+        if: steps.p65764.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65764
       - name: Verify L-meta-65780
         id: p65780
         continue-on-error: true
@@ -222,6 +312,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65780/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65780
+        if: steps.p65780.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65780
       - name: Verify L-meta-65614
         id: p65614
         continue-on-error: true
@@ -234,6 +330,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65614/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65614
+        if: steps.p65614.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65614
       - name: Verify L-meta-65616
         id: p65616
         continue-on-error: true
@@ -246,6 +348,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65616/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65616
+        if: steps.p65616.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65616
       - name: Verify L-meta-65620
         id: p65620
         continue-on-error: true
@@ -258,6 +366,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65620/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65620
+        if: steps.p65620.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65620
       - name: Verify L-meta-65626
         id: p65626
         continue-on-error: true
@@ -270,6 +384,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65626/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65626
+        if: steps.p65626.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65626
       - name: Verify L-meta-65760
         id: p65760
         continue-on-error: true
@@ -282,6 +402,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65760/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65760
+        if: steps.p65760.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65760
       - name: Verify L-meta-65638
         id: p65638
         continue-on-error: true
@@ -294,6 +420,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65638/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65638
+        if: steps.p65638.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65638
       - name: Verify L-meta-65648
         id: p65648
         continue-on-error: true
@@ -306,6 +438,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65648/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65648
+        if: steps.p65648.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65648
       - name: Verify L-meta-65654
         id: p65654
         continue-on-error: true
@@ -318,6 +456,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65654/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65654
+        if: steps.p65654.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65654
       - name: Verify L-meta-65660
         id: p65660
         continue-on-error: true
@@ -330,6 +474,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65660/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65660
+        if: steps.p65660.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65660
       - name: Verify L-meta-65668
         id: p65668
         continue-on-error: true
@@ -342,6 +492,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65668/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65668
+        if: steps.p65668.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65668
       - name: Verify L-meta-65676
         id: p65676
         continue-on-error: true
@@ -354,6 +510,12 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65676/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65676
+        if: steps.p65676.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65676
       - name: Verify L-meta-65680
         id: p65680
         continue-on-error: true
@@ -366,3 +528,27 @@ jobs:
           path: ${{ runner.temp }}/side-five-receipts/L-meta-65680/
           if-no-files-found: error
           retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65680
+        if: steps.p65680.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65680
+      - name: Verify L-meta-65734
+        id: p65734
+        continue-on-error: true
+        run: python3 .github/side-five/ci_check.py L-meta-65734
+      - name: Save receipt for L-meta-65734
+        if: steps.p65734.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-L-meta-65734
+          path: ${{ runner.temp }}/side-five-receipts/L-meta-65734/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Expose the checked single-file branch for L-meta-65734
+        if: steps.p65734.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/side-five/mark_checked.py L-meta-65734
