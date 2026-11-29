@@ -160,4 +160,63 @@ theorem groupHost {k r : ℕ} (T : Fin r → Ports k) (w : Fin r → ℕ)
     have z := mono zx
     omega
 
+/-- The hypotheses on the listed supports identify exactly (k) singleton
+supports. The remaining supports are precisely the hidden right vertices. -/
+theorem rebateHost {k m : ℕ} (T : Fin m → Ports k) (injective : Function.Injective T)
+    (singletons : ∀ i : Fin k, ∃ j, T j = {i}) (B : ℕ) :
+    Host k (m-k) (rebate T B) := by
+  classical
+  choose f hf using singletons
+  have fi : Function.Injective f := by
+    intro i j h
+    have e := congrArg T h
+    simpa [hf] using e
+  let singles : Finset (Fin m) := Finset.univ.image f
+  let hidden : Finset (Fin m) := Finset.univ \ singles
+  have scard : singles.card = k := by
+    simp [singles, Finset.card_image_of_injective _ fi]
+  have hcard : hidden.card = m-k := by
+    rw [show hidden = Finset.univ \ singles from rfl, Finset.card_sdiff_of_subset
+      (Finset.subset_univ _), scard]
+    simp
+  let e : (↑hidden : Type) ≃ Fin (m-k) := hidden.equivFinOfCardEq hcard
+  let family : Fin (m-k) → Ports k := fun j => T (e.symm j).val
+  let price : Fin (m-k) → ℕ := fun j => B ^ (e.symm j).val.val
+  let sprice : Fin k → ℕ := fun i => B ^ (f i).val
+  have large {j : Fin m} (hj : j ∈ hidden) : (T j).card ≠ 1 := by
+    intro one
+    obtain ⟨i, hi⟩ := Finset.card_eq_one.mp one
+    have ident : f i = j := injective ((hf i).trans hi.symm)
+    exact (Finset.mem_sdiff.mp hj).2 (Finset.mem_image.mpr ⟨i, Finset.mem_univ i, ident⟩)
+  suffices agree : rebate T B = groupRebate family price sprice by
+    rw [agree]
+    exact groupHost family price sprice
+  funext X
+  let term : Fin m → ℕ := fun j => B ^ j.val * atom (T j) X
+  have hsingle : singles.sum term = X.sum sprice := by
+    change (Finset.univ.image f).sum term = _
+    rw [Finset.sum_image (fun i _ j _ hij => fi hij)]
+    calc
+      (∑ i : Fin k, term (f i)) = ∑ i : Fin k, if i ∈ X then sprice i else 0 := by
+        apply Finset.sum_congr rfl
+        intro i _
+        by_cases hi : i ∈ X
+        · simp [term, hf, atom, sprice, hi, Finset.singleton_inter_of_mem hi]
+        · simp [term, hf, atom, sprice, hi, Finset.singleton_inter_of_notMem hi]
+      _ = X.sum sprice := by rw [← Finset.sum_filter]; simp
+  have hh : hidden.sum term = ∑ j : Fin (m-k), price j * ((family j ∩ X).card-1) := by
+    calc
+      hidden.sum term = ∑ j : (↑hidden : Type), term j.val :=
+        Finset.sum_subtype hidden (fun _ => Iff.rfl) term
+      _ = ∑ j : (↑hidden : Type), price (e j) * ((family (e j) ∩ X).card-1) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        simp [term, family, price, atom, large j.property]
+      _ = ∑ j : Fin (m-k), price j * ((family j ∩ X).card-1) :=
+        e.sum_comp (fun j => price j * ((family j ∩ X).card-1))
+  have split : hidden.sum term + singles.sum term = ∑ j, term j :=
+    Finset.sum_sdiff (Finset.subset_univ singles)
+  change (∑ j, term j) = X.sum sprice + _
+  rw [← split, hsingle, hh, Nat.add_comm]
+
 end PEqualNP.Research.ThresholdRebates
