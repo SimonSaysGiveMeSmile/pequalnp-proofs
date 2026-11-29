@@ -24,4 +24,12 @@ c++ -O3 -std=c++20 formula_bound.cpp -o formula_bound
 ./formula_bound --all-single
 ```
 
+A second enumeration excludes every formula with exactly one NOT and at most 15 total gates. It uses the 24 boundary rows plus the empty input and the singleton inputs at vertices 0, 4, 1 and 7. The calculation keeps three families of formulas. The first two contain ordinary AND/OR formulas on raw and complemented inputs respectively. De Morgan duality lets the latter family represent the complement of an entire positive formula with one physical NOT. A positive root above that NOT combines one signed child with one ordinary child. The search finds no 15-gate formula agreeing on all 29 rows. Every circuit computing the graph must agree on those rows. Empty or unary AND/OR gates simplify to constants or wires. A NOT gate reads only its first operand. These conventions give the same lower bound for the project’s fan-in-at-most-two basis. Together with the monotone result, this proves the 16-gate optimum for fan-in-two **formulas with at most one NOT** by exhaustive computation. A 15-gate counterexample in the original circuit problem must reuse an intermediate gate output.
+
+```sh
+./formula_bound --one-not
+```
+
+Finally, grant both an input and its complement as freely reusable wires, then allow 14 positive formula gates. The same 29 rows exclude all eight choices. This calculation examines a circuit whose only shared intermediate wire is a NOT of a raw input. Use `./formula_bound --shared-inverter` to reproduce it.
+
 The Lean file is a research draft pending hosted verification. The branch's CI job builds the imported proof and the new file with the repository's pinned Lean toolchain.
