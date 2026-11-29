@@ -1,0 +1,9 @@
+{
+  "id": "L-lib-2671",
+  "file": "lean/PEqualNP/Outside/L_lib_2671.lean",
+  "module": "PEqualNP.Outside.L_lib_2671",
+  "imports": [
+    "PEqualNP.Defs"
+  ],
+  "statement": "letI : ∀ Q : Prop, Decidable Q := Classical.propDecidable\n∀ k : ℕ,\n  let S := Finset (Fin k)\n  let host := fun (l r : ℕ) (g : S → ℕ) =>\n    ∃ (E : Finset (Fin l × (Fin k ⊕ Fin r))) (u : Fin l → ℕ) (w : Fin r → ℕ) (c : ℕ),\n      ∀ X : S,\n        let legal := fun (A : Finset (Fin l)) (B : Finset (Fin r)) =>\n          ∀ e ∈ E, e.1 ∈ A ∨ e.2.elim (fun i => i ∈ X) (fun h => h ∈ B)\n        let cost := fun (A : Finset (Fin l)) (B : Finset (Fin r)) => A.sum u + B.sum w\n        (∃ A B, legal A B ∧ cost A B + g X = c) ∧\n          ∀ A B, legal A B → c ≤ cost A B + g X\n  ∀ (m : ℕ) (T : Fin m → S), Function.Injective T →\n    (∀ j, (T j).Nonempty) → (∀ i : Fin k, ∃ j, T j = {i}) →\n    let atom := fun (j : Fin m) (X : S) =>\n      if (T j).card = 1 then ((T j) ∩ X).card else ((T j) ∩ X).card - 1\n    ∀ B : ℕ, k * Nat.factorial m < B →\n      let g := fun X : S => ∑ j : Fin m, B ^ j.val * atom j X\n      host k (m-k) g ∧ ∀ l r : ℕ, host l r g → k ≤ l ∧ m ≤ l+r"
+}
