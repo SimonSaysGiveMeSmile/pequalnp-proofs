@@ -1,0 +1,34 @@
+name: Reopened desk rows
+on:
+  push:
+    branches: [ci/reopened-desk-rows-20261130]
+permissions:
+  contents: read
+jobs:
+  regressions:
+    if: github.repository == 'SimonSaysGiveMeSmile/pequalnp-proofs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the pushed source
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD -- .ci/reopened-desk
+      - name: Reproduce the stale rejection on the old monitor
+        working-directory: .ci/reopened-desk
+        run: |
+          cp -R current "$RUNNER_TEMP/before"
+          cp previous.py "$RUNNER_TEMP/before/racemon.py"
+          cd "$RUNNER_TEMP/before"
+          set +e
+          python3 factory/test_fork_submitter.py Submissions.test_reopened_step_is_available_after_foreign_pr_closes_unmerged > "$RUNNER_TEMP/before.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/before.log"
+          test "$status" = 1
+          grep -F 'AssertionError: True is not false' "$RUNNER_TEMP/before.log"
+      - name: Run the full publication regression suite on the corrected monitor
+        working-directory: .ci/reopened-desk/current
+        run: python3 factory/test_fork_submitter.py -v
