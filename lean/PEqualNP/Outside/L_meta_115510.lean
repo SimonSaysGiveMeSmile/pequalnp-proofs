@@ -1,12 +1,8 @@
 import PEqualNP.Defs
 
--- Bit-parallel circuit evaluation from L_meta_18227 by GravityLizard.
--- The fold-to-index lemma is from PEqualNP.MetaComplexity.Helpers.ZeroCompletion.
-
 namespace PEqualNP.Outside.L_meta_115510
 
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
-
 
 def opOf (o : ℕ) : GateOp :=
   if o = 0 then GateOp.and else if o = 1 then GateOp.or else GateOp.not
