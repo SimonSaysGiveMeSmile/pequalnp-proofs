@@ -228,7 +228,10 @@ theorem PEqualNP.Outside.L_meta_115848 : (∀ v : ℕ, ∀ A : Finset (Fin (v * 
     have eq : q = r := by rw [qb,rcs,e]
     exact small (by simpa [eq,Finset.union_assoc] using prBound)
   let w := point (p ∪ q ∪ r)
-  have weight : (List.ofFn w).count true = 3 := by simp [w,cnt,three]
+  have weight : (List.ofFn w).count true = 3 := by
+    change (List.ofFn (point (p ∪ q ∪ r))).count true = 3
+    rw [cnt, suppPoint]
+    exact three
   apply finish w (by simp [w]) weight
   intro yes
   apply excluded
