@@ -2750,7 +2750,7 @@ lemma fs_mem {xs : List X} {a : X} (ha : a ∈ xs) (h : a.w.r ≠ 0) : a ∈ fs 
 lemma pairs_any {h : X → X → Bool} {xs : List X} (hp : pairs h xs = false) {a c : X} (ha : a ∈ xs) (hc : c ∈ xs) (hne : a ≠ c) :
     h a c = false ∨ h c a = false := by
   have hpw := pairs_false hp
-  have : Std.Symm (fun a c : L_meta_48827.X => h a c = false ∨ h c a = false) := ⟨fun a b h => h.symm⟩
+  have : Std.Symm (fun a c : ReferenceProof.X => h a c = false ∨ h c a = false) := ⟨fun a b h => h.symm⟩
   exact (hpw.imp (S := fun a c => h a c = false ∨ h c a = false) fun h => Or.inl h).forall ha hc hne
 lemma pairsN_false {h : X → X → Bool} {xs : List X} (hp : pairsN h xs = false) {a c : X} (ha : a ∈ xs) (hc : c ∈ xs) (hne : a ≠ c)
     (hr : a.w.r = 0 ∨ c.w.r = 0) : h a c = false ∨ h c a = false := by
@@ -3164,7 +3164,7 @@ section sound
 variable {P : List ℕ} {l m g T : ℕ} (X : Ctx P l m g T)
 include X
 lemma node_bi {f : ℕ → List W → Bool} {d : Bool} {e n z t k k' : ℕ} {v : List W} {S S' : Finset ℕ} {x y : ℕ} {d' : Bool}
-    {go : (L_meta_48827.X → L_meta_48827.X → Bool) → List L_meta_48827.X → Bool}
+    {go : (ReferenceProof.X → ReferenceProof.X → Bool) → List ReferenceProof.X → Bool}
     (hs : StOk P T l (k + 1) z v S) (hm : Min R m T (k' + 1) t S) (hk : k' ≤ k) (hd : d = pos' t) (hn : n = v.length)
     (hSe : S'.card ≤ e) (hb : Bi R d' x y S S') (hl : Live R m T k' t S')
     (hgo : ∀ h xs, go h xs = false → ∀ a c : W, a ∈ v → c ∈ v → a.s = x → c.s = y → xs = v.map (mkx d l (wst d l v)) →
@@ -3242,7 +3242,7 @@ lemma gate_soundO {thr : ℕ} {f : ℕ → List W → Bool} {d : Bool} {e n z t 
     have hmid := mid_false (modeF_false hp (fun h => ⟨fa q1, fc q2⟩) (fun h => Or.inl (fa q1))) hguard
     exact fin (fun h => by rw [hput, rm_eq]) (by simpa using c3) c4 ((kids_false hmid).1 (b0 (fa q1)) (b0 (fc q2)))
 lemma nodeO_bi {thr : ℕ} {f : ℕ → List W → Bool} {d : Bool} {e n z t k k' : ℕ} {v : List W} {S S' : Finset ℕ} {x y : ℕ} {d' : Bool}
-    {go : (L_meta_48827.X → L_meta_48827.X → Bool) → List L_meta_48827.X → Bool}
+    {go : (ReferenceProof.X → ReferenceProof.X → Bool) → List ReferenceProof.X → Bool}
     (hs : StOk P T l (k + 1) z v S) (hm : Min R m T (k' + 1) t S) (hk : k' ≤ k) (hd : d = pos' t) (hn : n = v.length)
     (hSe : S'.card ≤ e) (hb : Bi R d' x y S S') (hl : Live R m T k' t S') (hlt : thr < op d' x y)
     (hgo : ∀ h xs, go h xs = false → ∀ a c : W, a ∈ v → c ∈ v → a.s = x → c.s = y → xs = v.map (mkx d l (wst d l v)) →
@@ -3281,7 +3281,7 @@ lemma mv_sound {R : ℕ → ℕ} (hR : RR R) {F : ℕ → ℕ → ℕ → List W
       subst hxs
       refine pairsN_false hp (List.mem_map_of_mem ha) (List.mem_map_of_mem hc) ?_ ?_
       · intro e
-        have : a.s = c.s := congrArg L_meta_48827.X.s e
+        have : a.s = c.s := congrArg ReferenceProof.X.s e
         exact hb.1 (by rw [← hax, ← hcy, this])
       · by_contra hc'
         push Not at hc'
@@ -3536,7 +3536,7 @@ theorem look1_sound {R : ℕ → ℕ} (hR : RR R) (hR2 : ∀ d a b, (R a = 0 ∨
         subst hxs
         have har : wa.r ≠ 0 := by rw [hcod wa hwa, hax]; exact ha
         have hcr : wc.r ≠ 0 := by rw [hcod wc hwc, hcy]; exact hb'
-        exact pairs_any hp (fs_mem (List.mem_map_of_mem hwa) har) (fs_mem (List.mem_map_of_mem hwc) hcr) (fun e => hb.1 (by rw [← hax, ← hcy]; exact congrArg L_meta_48827.X.s e))) hy1
+        exact pairs_any hp (fs_mem (List.mem_map_of_mem hwa) har) (fs_mem (List.mem_map_of_mem hwc) hcr) (fun e => hb.1 (by rw [← hax, ← hcy]; exact congrArg ReferenceProof.X.s e))) hy1
 end sound
 def rawP : List ℕ := [0xfff00000003ffe3ffc4000fff81ffe17ffc06001b00013700c184dc06423bc6129c0d84d5084d5026ba426e0137504dd8000000000000000071638b0c59e2cb162c5a7c5878b13259d96135584e9b0598b6cc58000070efffc3b7fffd80000760000200007fffd00003fffeffffaaaaaaaaaaaaaaaa, 0x1ffe0000003ffe00003ffd000000001ffec000070ffc30002528c08094a20c4912224ca008946c894684a2404a4c252b094a80000000000000000aee5773bb85dccee7bb827ba6f742db8aeea2fbb096f5c9772cbb80007060fffd8300001bfffd06ffffaffff000017fffbfffeffffcccccccccccccccc, 0x3ffc0000007ff80003ffe80001ffe0000c00007ffd00ffd80004a9801292a64e0924a44b265412a1412a98954e495344a9212a7000000000000000010bae5d52ea9756ba92e8d6ea8dd44eea33a349e955bd4825d652ebfff006e0001b800001bfffd7000002ffff7fffd7fff80000fffff0f0f0f0f0f0f0f0, 0x7ff80000000007ffbffe800000001ffefffa000007ffd7600000008cd154023346a91c6c08c345d23398233111988519b88cdc233400000000000000001d4c8a6653329974cdd329930b26157335cc8563216ce5daa609533fff77000001bb7fffc0000176ffff80000000017fffbfffe0000ff00ff00ff00ff00, 0x7ffbffdffefff0000000000000001ffefffadffed0000000000000f0e19db3c38001e0700f03859bc3e0bc3e1e1f01e1c0f0e03c3800000000000000001e70f3879c3ce1870e1c0e1c0c38067c39f0b67c358f010338419c3fff776efffc00000000000176ffffaffff7fffc0000000000000ffff0000ffff0000, 0x7ffbffdffefff7ffbffebffebffd40000000000000000000000000ff01d9bbfc06cdff806ffc0003fc003fc01fe001fe00ff003fc000000000000000001f80fc07e03f01f80fe02fe02fc057803e00078001f00013c001e03fff776efffdbb7fffdbfffc00000000000000000000000000000ffffffff00000000]
 def xw (e : ℕ × ℕ) : ℕ := rawP.getD e.1 0 ||| rawP.getD e.2 0
@@ -3907,11 +3907,11 @@ lemma topC_sound (hR : RR R) (hR2 : ∀ d a b, (R a = 0 ∨ R b = 0) → Al R d 
       have har : wa.r ≠ 0 := by rw [hcod wa hwa, hax]; exact ha
       have hcr : wc.r ≠ 0 := by rw [hcod wc hwc, hcy]; exact hb'
       have hpw := pairsC_false hp
-      have : Std.Symm (fun u w : L_meta_48827.X => hb p.1 (u.s + w.s) = true → (h u w = false ∨ h w u = false)) :=
+      have : Std.Symm (fun u w : ReferenceProof.X => hb p.1 (u.s + w.s) = true → (h u w = false ∨ h w u = false)) :=
         ⟨fun u w h e => (h (by rw [Nat.add_comm]; exact e)).symm⟩
       exact (hpw.imp (S := fun u w => hb p.1 (u.s + w.s) = true → (h u w = false ∨ h w u = false)) fun h e => Or.inl (h e)).forall
         (fs_mem (List.mem_map_of_mem hwa) har) (fs_mem (List.mem_map_of_mem hwc) hcr)
-        (fun e => hbi.1 (by rw [← hax, ← hcy]; exact congrArg L_meta_48827.X.s e)) (by change hb p.1 (wa.s + wc.s) = true; rw [hax, hcy]; exact hpb)) (or_false' X (un2 p hpM)).1
+        (fun e => hbi.1 (by rw [← hax, ← hcy]; exact congrArg ReferenceProof.X.s e)) (by change hb p.1 (wa.s + wc.s) = true; rw [hax, hcy]; exact hpb)) (or_false' X (un2 p hpM)).1
 end sound
 def WZ (E : List (ℕ × ℕ)) (Z : ℕ) : Set ℕ := {x | ∃ w ∈ rawL E, x = w &&& mz Z}
 def Imp (E : List (ℕ × ℕ)) (Z L : ℕ) : Prop := ∀ q < L, ¬ Sol Z0 (mz Z) (tz Z) q (C (mz Z) (WZ E Z))
@@ -5197,7 +5197,7 @@ section sound
 variable {P : List ℕ} {l m g T : ℕ} (X : Ctx P l m g T)
 include X
 lemma node_bi {f : ℕ → List W → Bool} {d : Bool} {e n z t k k' : ℕ} {v : List W} {S S' : Finset ℕ} {x y : ℕ} {d' : Bool}
-    {go : (L_meta_48827.X → L_meta_48827.X → Bool) → List L_meta_48827.X → Bool}
+    {go : (ReferenceProof.X → ReferenceProof.X → Bool) → List ReferenceProof.X → Bool}
     (hs : StOk P T l (k + 1) t z v S) (hm : Min R m T (k' + 1) t S) (hk : k' ≤ k) (hd : d = pos' t) (hn : n = v.length)
     (hSe : S'.card ≤ e) (hb : Bi R d' x y S S') (hl : Live R m T k' t S')
     (hgo : ∀ h xs, go h xs = false → ∀ a c : W, a ∈ v → c ∈ v → a.s = x → c.s = y → xs = v.map (mkx d l (wst d l v)) →
@@ -5275,7 +5275,7 @@ lemma gate_soundO {thr : ℕ} {f : ℕ → List W → Bool} {d : Bool} {e n z t 
     have hmid := mid_false (modeF_false hp (fun h => ⟨fa q1, fc q2⟩) (fun h => Or.inl (fa q1))) hguard
     exact fin (fun h => by rw [hput, rm_eq]) (by simpa using c3) c4 ((kids_false hmid).1 (b0 (fa q1)) (b0 (fc q2)))
 lemma nodeO_bi {thr : ℕ} {f : ℕ → List W → Bool} {d : Bool} {e n z t k k' : ℕ} {v : List W} {S S' : Finset ℕ} {x y : ℕ} {d' : Bool}
-    {go : (L_meta_48827.X → L_meta_48827.X → Bool) → List L_meta_48827.X → Bool}
+    {go : (ReferenceProof.X → ReferenceProof.X → Bool) → List ReferenceProof.X → Bool}
     (hs : StOk P T l (k + 1) t z v S) (hm : Min R m T (k' + 1) t S) (hk : k' ≤ k) (hd : d = pos' t) (hn : n = v.length)
     (hSe : S'.card ≤ e) (hb : Bi R d' x y S S') (hl : Live R m T k' t S') (hlt : thr < op d' x y)
     (hgo : ∀ h xs, go h xs = false → ∀ a c : W, a ∈ v → c ∈ v → a.s = x → c.s = y → xs = v.map (mkx d l (wst d l v)) →
@@ -5314,7 +5314,7 @@ lemma mv_sound {R : ℕ → ℕ} (hR : RR R) {F : ℕ → ℕ → ℕ → List W
       subst hxs
       refine pairsN_false hp (List.mem_map_of_mem ha) (List.mem_map_of_mem hc) ?_ ?_
       · intro e
-        have : a.s = c.s := congrArg L_meta_48827.X.s e
+        have : a.s = c.s := congrArg ReferenceProof.X.s e
         exact hb.1 (by rw [← hax, ← hcy, this])
       · by_contra hc'
         push Not at hc'
@@ -5561,7 +5561,7 @@ theorem look1_sound {R : ℕ → ℕ} (hR : RR R) (hR2 : ∀ d a b, (R a = 0 ∨
         subst hxs
         have har : wa.r ≠ 0 := by rw [hcod wa hwa, hax]; exact ha
         have hcr : wc.r ≠ 0 := by rw [hcod wc hwc, hcy]; exact hb'
-        exact pairs_any hp (fs_mem (List.mem_map_of_mem hwa) har) (fs_mem (List.mem_map_of_mem hwc) hcr) (fun e => hb.1 (by rw [← hax, ← hcy]; exact congrArg L_meta_48827.X.s e))) hy1
+        exact pairs_any hp (fs_mem (List.mem_map_of_mem hwa) har) (fs_mem (List.mem_map_of_mem hwc) hcr) (fun e => hb.1 (by rw [← hax, ← hcy]; exact congrArg ReferenceProof.X.s e))) hy1
 end sound
 noncomputable section
 end
@@ -5618,11 +5618,11 @@ lemma topC_sound (hR : RR R) (hR2 : ∀ d a b, (R a = 0 ∨ R b = 0) → Al R d 
       have har : wa.r ≠ 0 := by rw [hcod wa hwa, hax]; exact ha
       have hcr : wc.r ≠ 0 := by rw [hcod wc hwc, hcy]; exact hb'
       have hpw := pairsC_false hp
-      have : Std.Symm (fun u w : L_meta_48827.X => hb p.1 (u.s + w.s) = true → (h u w = false ∨ h w u = false)) :=
+      have : Std.Symm (fun u w : ReferenceProof.X => hb p.1 (u.s + w.s) = true → (h u w = false ∨ h w u = false)) :=
         ⟨fun u w h e => (h (by rw [Nat.add_comm]; exact e)).symm⟩
       exact (hpw.imp (S := fun u w => hb p.1 (u.s + w.s) = true → (h u w = false ∨ h w u = false)) fun h e => Or.inl (h e)).forall
         (fs_mem (List.mem_map_of_mem hwa) har) (fs_mem (List.mem_map_of_mem hwc) hcr)
-        (fun e => hbi.1 (by rw [← hax, ← hcy]; exact congrArg L_meta_48827.X.s e)) (by change hb p.1 (wa.s + wc.s) = true; rw [hax, hcy]; exact hpb)) (or_false' X (un2 p hpM)).1
+        (fun e => hbi.1 (by rw [← hax, ← hcy]; exact congrArg ReferenceProof.X.s e)) (by change hb p.1 (wa.s + wc.s) = true; rw [hax, hcy]; exact hpb)) (or_false' X (un2 p hpM)).1
 end sound
 noncomputable def chk (E Q : List (ℕ × ℕ)) (Z K t H ph : ℕ) : Bool :=
   (fun l => (fun m => (fun P => (fun g => (fun B => (fun p =>
